@@ -1,0 +1,99 @@
+/* Open reading arrangements share a measure, optical quiet and generous rhythm. */
+.is-reading { --reading-gap: clamp(32px, 4vw, 64px); }
+.is-reading .reading-region { width: 100%; max-width: 1440px; margin-inline: auto; }
+.is-reading .reading-content { animation: none; }
+.is-reading .reading-heading h1 { margin-bottom: 40px; }
+.is-reading .inline-link { font-size: 13px; }
+
+[data-section='capacidades'] .skill-groups {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px var(--reading-gap);
+  margin: 0 0 24px;
+  max-width: 1100px;
+}
+[data-section='capacidades'] .skill-group { margin: 0; padding: 0; min-width: 0; }
+[data-section='capacidades'] .skill-group h2 { font: 400 clamp(25px, 2.35vw, 34px)/1.2 var(--display); margin-bottom: 22px; letter-spacing: -.025em; }
+[data-section='capacidades'] .skill-group ul { display: grid; grid-template-columns: 1fr 1fr; gap: 8px 20px; color: var(--ink); font-size: 15px; }
+[data-section='capacidades'] .skill-group li::after { display: none; }
+[data-section='capacidades'] .reading-content > .inline-link { margin-top: 12px; }
+
+[data-section='experiencia'] .work-timeline { margin: 40px 0 32px; }
+[data-section='experiencia'] .timeline-entry { display: grid; grid-template-columns: .95fr 1.05fr; column-gap: var(--reading-gap); border: 0; padding: 0; margin: 0; }
+[data-section='experiencia'] .timeline-entry::before { display: none; }
+[data-section='experiencia'] .entry-period { grid-column: 1 / -1; display: flex; align-items: center; gap: 18px; font-size: 15px; margin-bottom: 30px; }
+[data-section='experiencia'] .entry-period::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--point); box-shadow: 0 0 20px rgb(var(--star-violet) / .3); }
+[data-section='experiencia'] .entry-identity { padding: 0 0 30px 24px; border-left: 1px solid var(--line); }
+[data-section='experiencia'] .entry-identity h2 { font-size: clamp(38px, 4.5vw, 66px); margin: 0 0 20px; }
+[data-section='experiencia'] .entry-role { font-size: 22px; }
+[data-section='experiencia'] .entry-location { font-size: 14px; }
+[data-section='experiencia'] .detail-list { list-style: none; padding: 0; margin: 0; max-width: 53ch; }
+[data-section='experiencia'] .detail-list li { padding: 0; margin-bottom: 28px; font-size: clamp(16px, 1.3vw, 19px); line-height: 1.8; }
+
+[data-section='formacion'] .education-timeline { margin-top: 48px; }
+[data-section='formacion'] .timeline-entry { display: grid; grid-template-columns: minmax(140px, .5fr) 1fr 1fr; gap: 24px var(--reading-gap); margin: 0; padding: 30px 0 44px; border: 0; border-top: 1px solid var(--line); }
+[data-section='formacion'] .timeline-entry::before { top: -3px; left: 0; }
+[data-section='formacion'] .entry-period { font-size: 16px; }
+[data-section='formacion'] .entry-identity h2 { font-size: clamp(25px, 2.5vw, 36px); margin: 0 0 16px; max-width: 20ch; }
+[data-section='formacion'] .entry-role { color: var(--muted); }
+[data-section='formacion'] .entry-description { max-width: 46ch; }
+[data-section='formacion'] .certification { padding-bottom: 16px; }
+[data-section='formacion'] .certification .entry-identity { grid-column: 2 / -1; }
+[data-section='formacion'] .certification h2 { max-width: 30ch; font-size: clamp(25px, 2.3vw, 32px); }
+[data-section='formacion'] .certification .entry-period { font-size: 14px; }
+.certification .entry-period span { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
+
+[data-section='sobre-mi'] .about-narrative { max-width: 760px; margin-top: 40px; }
+[data-section='sobre-mi'] .about-narrative p:first-child { font: 400 clamp(24px, 2.3vw, 32px)/1.45 var(--display); letter-spacing: -.02em; max-width: 42ch; }
+[data-section='sobre-mi'] .about-narrative p + p { margin-top: 24px; max-width: 64ch; font-size: 17px; line-height: 1.8; }
+[data-section='contacto'] .reading-region { display: flex; flex-direction: column; justify-content: center; align-items: center; padding-top: 48px; padding-bottom: 64px; }
+[data-section='contacto'] .reading-heading h1 { font-size: clamp(42px, 5vw, 72px); }
+[data-section='contacto'] .reading-content { width: min(100%, 780px); text-align: center; }
+[data-section='contacto'] .email-link { font-size: clamp(25px, 4vw, 58px); }
+[data-section='contacto'] .contact-actions { justify-content: center; }
+[data-section='contacto'] .copy-status, [data-section='contacto'] .location { margin-inline: auto; }
+
+/* Continuous reading keeps the complete factual text in a single readable measure. */
+.is-complete .reading-region { max-width: 1120px; }
+.is-complete .complete-content { margin-inline: auto; }
+.is-complete .complete-section { margin-block: 48px 64px; }
+.is-complete .complete-section h3 { font-weight: 400; }
+
+@media (max-width: 1000px) {
+  .is-reading { --reading-gap: 36px; }
+  [data-section='formacion'] .timeline-entry { grid-template-columns: 155px 1fr; gap: 12px 36px; }
+  [data-section='formacion'] .entry-description { grid-column: 2; }
+  [data-section='formacion'] .certification { grid-template-columns: 155px 1fr; }
+}
+@media (max-width: 760px) {
+  .is-reading .reading-heading h1 { margin-bottom: 32px; }
+  .is-reading:not(.is-creations) .organic-field { opacity: .28; }
+  [data-section='capacidades'] .skill-groups { display: block; margin-bottom: 12px; }
+  [data-section='capacidades'] .skill-group,
+  [data-section='capacidades'] .skill-group:nth-child(n) { padding: 0 0 36px; }
+  [data-section='capacidades'] .skill-group h2 { font-size: 27px; margin-bottom: 18px; }
+  [data-section='capacidades'] .skill-group ul { gap: 10px 18px; font-size: 14px; }
+  [data-section='capacidades'] .skill-group:nth-child(3) ul,
+  [data-section='capacidades'] .skill-group:nth-child(4) ul { grid-template-columns: 1fr; }
+  [data-section='experiencia'] .work-timeline { margin-top: 40px; }
+  [data-section='experiencia'] .timeline-entry { display: block; }
+  [data-section='experiencia'] .entry-period { font-size: 13px; margin-bottom: 24px; }
+  [data-section='experiencia'] .entry-identity { padding-bottom: 16px; }
+  [data-section='experiencia'] .entry-identity h2 { font-size: 42px; }
+  [data-section='experiencia'] .detail-list { margin-top: 26px; }
+  [data-section='experiencia'] .detail-list li { font-size: 16px; }
+  [data-section='formacion'] .education-timeline { margin-top: 40px; }
+  [data-section='formacion'] .timeline-entry,
+  [data-section='formacion'] .certification { display: block; padding: 24px 0 30px; }
+  [data-section='formacion'] .entry-period { margin-bottom: 18px; font-size: 14px; }
+  [data-section='formacion'] .entry-identity h2 { font-size: 28px; max-width: 24ch; }
+  [data-section='formacion'] .entry-description { margin-top: 22px; }
+  [data-section='sobre-mi'] .about-narrative { display: block; margin-top: 36px; }
+  [data-section='sobre-mi'] .about-narrative p:first-child { font-size: 26px; }
+  [data-section='sobre-mi'] .about-narrative p + p { margin-top: 24px; font-size: 16px; }
+  [data-section='contacto'] .reading-region { padding-block: 48px; }
+}
+@media print {
+  .is-reading .reading-region { padding: 0; display: block; }
+  .is-complete .complete-section { margin-block: 24px 36px; }
+}
