@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState } from 'react';
 import type { KeyboardEvent } from 'react';
-import { profile } from '../content/profile';
+import { useLanguage, useProfile, useWords } from '../content/language';
 import { signalField, signalSuture } from '../interaction/signals';
 import ProjectDetails from './ProjectDetails';
 import ProjectDependencies from './ProjectDependencies';
@@ -12,6 +12,7 @@ const topics: Record<string, string[]> = {
   sage: ['Acceso', 'Sincronización', 'Seguridad', 'Operación'],
 };
 const corners = [{ x: 18, y: 20 }, { x: 82, y: 20 }, { x: 18, y: 82 }, { x: 82, y: 82 }];
+const topicsEn: Record<string, string[]> = { sage: ['Access', 'Synchronization', 'Security', 'Operations'] };
 const exploration: Record<string, string> = {
   sage: 'Elegí una órbita para explorar mi aporte al backend.',
   ceartrack: 'Ejemplo conceptual: elegí una orden o cambiá la materia prima.',
@@ -22,13 +23,23 @@ const introductions: Record<string, string> = {
   ceartrack: 'Propuestas de interfaz y navegación para órdenes, pedidos, materia prima y estados de máquinas.',
   navi: 'Desarrollo experimental de una presencia visual nativa para Windows, reactiva a acciones del usuario y eventos del entorno.',
 };
+const explorationEn: Record<string, string> = {
+  sage: 'Choose an orbit to explore my backend contributions.',
+  ceartrack: 'Conceptual example: choose an order or change raw material availability.',
+  navi: 'Visual study: call or redirect the presence. Rest resets its state.',
+};
+const introductionsEn: Record<string, string> = {
+  sage: 'Backend and integrations for guests, accreditation, security, and event operations.',
+  ceartrack: 'Interface and navigation concepts for orders, sales, raw materials, and machine status.',
+  navi: 'Experimental development of a native visual presence for Windows, responsive to user actions and environmental events.',
+};
 
 function initialProject() {
   try {
     const stored = sessionStorage.getItem('santiago-project-focus');
-    if (profile.projects.some(project => project.id === stored)) return stored!;
+    if (['sage', 'ceartrack', 'navi'].includes(stored || '')) return stored!;
   } catch { /* Selection also works without storage. */ }
-  return profile.projects[0].id;
+  return 'sage';
 }
 
 function bringIntoView(element: HTMLElement | null) {
@@ -42,6 +53,9 @@ function bringIntoView(element: HTMLElement | null) {
 }
 
 export default function ProjectConstellation() {
+  const profile = useProfile();
+  const words = useWords();
+  const language = useLanguage();
   const [selected, setSelected] = useState(initialProject);
   const [activeDetail, setActiveDetail] = useState<number | null>(null);
   const [opened, setOpened] = useState(false);
@@ -56,7 +70,9 @@ export default function ProjectConstellation() {
   const projectFocusFrame = useRef(0);
   const lens = useRef({ x: 0, y: 0, frame: 0, bounds: null as DOMRect | null });
   const project = profile.projects.find(item => item.id === selected) ?? profile.projects[0];
-  const labels = topics[project.id] ?? [];
+  const labels = (language === 'en' ? topicsEn : topics)[project.id] ?? [];
+  const intro = (language === 'en' ? introductionsEn : introductions)[project.id];
+  const exploring = (language === 'en' ? explorationEn : exploration)[project.id];
   const satellites = labels.map((label, index) => ({
     label, index,
     position: corners[index],
@@ -196,7 +212,7 @@ export default function ProjectConstellation() {
 
   return <div className="project-constellation" data-project={project.id} data-suture={opened ? 'open' : 'closed'} data-region={region}
     onKeyDown={event => { if (event.key === 'Escape' && opened) { event.stopPropagation(); event.nativeEvent.stopImmediatePropagation(); closeDetail(); } }}>
-    <div className="project-switcher" role="tablist" aria-label="Elegir proyecto">{profile.projects.map((item, index) =>
+    <div className="project-switcher" role="tablist" aria-label={words.projects}>{profile.projects.map((item, index) =>
       <button className="project-switch" type="button" role="tab" id={`project-tab-${item.id}`} key={item.id}
         ref={element => { buttons.current[index] = element; }} aria-selected={item.id === project.id}
         aria-controls="constellation-project-reading" tabIndex={item.id === project.id ? 0 : -1}
@@ -211,13 +227,13 @@ export default function ProjectConstellation() {
       <h2>{project.title}<span>{project.subtitle}</span></h2>
       <p className="project-context-role">{project.role}</p>
       </div>
-      <div className="project-brief"><p>{introductions[project.id]}</p>
+      <div className="project-brief"><p>{intro}</p>
       {'scope' in project && <p className="project-context-scope">{project.scope}</p>}</div>
     </div>
-    <p className="project-exploration">{exploration[project.id]}</p>
+    <p className="project-exploration">{exploring}</p>
     <div className="suture-space">
     <div ref={stage} className="project-interaction" tabIndex={-1}>
-    {project.id === 'sage' ? <><div className="constellation-stage" role="group" aria-label="Órbitas funcionales de SAGE"
+    {project.id === 'sage' ? <><div className="constellation-stage" role="group" aria-label={language === 'en' ? 'SAGE feature orbits' : 'Órbitas funcionales de SAGE'}
       onPointerEnter={event => { lens.current.bounds = event.currentTarget.getBoundingClientRect(); }}
       onPointerMove={event => { if (event.pointerType === 'mouse') refract(event.clientX, event.clientY); }}
       onPointerLeave={() => refract()}>
@@ -229,14 +245,14 @@ export default function ProjectConstellation() {
             d={`M320 130 C${320 + (x - 320) * .45} ${130 + (index % 2 ? 35 : -35)}, ${x} ${y + (y < 130 ? 32 : -32)}, ${x} ${y}`} />;
         })}
       </svg>
-      <button className={`project-core core-${project.id}`} type="button" aria-label={`Leer la contribución en ${project.title}`}
+      <button className={`project-core core-${project.id}`} type="button" aria-label={`${language === 'en' ? 'Read contribution for' : 'Leer la contribución en'} ${project.title}`}
         aria-controls="constellation-project-reading" onFocus={event => signalField('focus', event.currentTarget, project.id)}
         onClick={event => openDetail(null, event.currentTarget)}>
         <span className="project-core-sphere" key={project.id} aria-hidden="true"><i /><i /><i /></span><span>{project.title}</span>
       </button>
       {satellites.map(({ label, index, position }) => <button type="button" className="project-satellite" key={`${project.id}-${label}`}
         style={{ left: `${position.x}%`, top: `${position.y}%` }} aria-pressed={activeDetail === index}
-        aria-controls="suture-reading" aria-label={`${label}: ver aporte de ${project.title}`}
+        aria-controls="suture-reading" aria-label={`${label}: ${language === 'en' ? 'view contribution for' : 'ver aporte de'} ${project.title}`}
         onFocus={event => signalField('focus', event.currentTarget, project.id)} onClick={event => openDetail(index, event.currentTarget)}>
         <span className="satellite-dot" aria-hidden="true" /><span className="satellite-label">{label}</span>
       </button>)}
@@ -244,18 +260,18 @@ export default function ProjectConstellation() {
     </>
     : project.id === 'ceartrack' ? <ProjectDependencies onDetail={openDetail} />
     : <ProjectPresence onDetail={openDetail} onRest={() => closeDetail(false)} />}
-    {project.id !== 'sage' && <button type="button" className="suture-overview" aria-controls="suture-reading" onClick={event => openDetail(null, event.currentTarget)}>Leer la contribución en {project.title}</button>}
-    {opened && <div className="suture-selection" role="status">{selectionLabel || 'Contribución completa'}
-      <button type="button" onClick={() => { reader.current?.focus({ preventScroll: true }); reader.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>Leer detalle</button>
+    {project.id !== 'sage' && <button type="button" className="suture-overview" aria-controls="suture-reading" onClick={event => openDetail(null, event.currentTarget)}>{language === 'en' ? 'Read contribution for' : 'Leer la contribución en'} {project.title}</button>}
+    {opened && <div className="suture-selection" role="status">{selectionLabel || (language === 'en' ? 'Full contribution' : 'Contribución completa')}
+      <button type="button" onClick={() => { reader.current?.focus({ preventScroll: true }); reader.current?.scrollIntoView({ block: 'start', behavior: 'instant' }); }}>{language === 'en' ? 'Read details' : 'Leer detalle'}</button>
     </div>}
     </div>
     <section ref={readingSpace} hidden={!opened} className="constellation-reader" id="suture-reading" aria-labelledby="suture-heading">
       <div className="constellation-reader-header"><h2 ref={reader} tabIndex={-1}>{project.title}</h2>
-        <button type="button" className="constellation-return" aria-label="Cerrar detalle" onClick={() => closeDetail()}>Cerrar <span aria-hidden="true">×</span></button>
+        <button type="button" className="constellation-return" aria-label={language === 'en' ? 'Close details' : 'Cerrar detalle'} onClick={() => closeDetail()}>{language === 'en' ? 'Close' : 'Cerrar'} <span aria-hidden="true">×</span></button>
       </div>
-      <h3 id="suture-heading" className="suture-topic">{selectionLabel || 'Contribución'}</h3>
+      <h3 id="suture-heading" className="suture-topic">{selectionLabel || (language === 'en' ? 'Contribution' : 'Contribución')}</h3>
       {dependencyDetail ? <div className="project-reading-body dependency-reading">
-        <p className="project-role">Ejemplo conceptual de dependencias</p>
+        <p className="project-role">{language === 'en' ? 'Conceptual dependency example' : 'Ejemplo conceptual de dependencias'}</p>
         <p>{dependencyDetail.representation}</p><p>{dependencyDetail.relationship}</p>
       </div> : <ProjectDetails project={project} activeDetail={activeDetail} focused />}
       {activeDetail !== null && <button type="button" className="suture-back" onClick={() => {
@@ -263,7 +279,7 @@ export default function ProjectConstellation() {
         selectionSource.current?.removeAttribute('data-suture-active');
         selectionSource.current?.setAttribute('aria-expanded', 'false');
         reader.current?.focus({ preventScroll: true });
-      }}>Ver toda la contribución</button>}
+      }}>{language === 'en' ? 'View full contribution' : 'Ver toda la contribución'}</button>}
     </section>
     </div>
     </div>

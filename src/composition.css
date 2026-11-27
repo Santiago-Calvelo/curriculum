@@ -35,11 +35,13 @@
 [data-section='formacion'] .timeline-entry::before { top: -3px; left: 0; }
 [data-section='formacion'] .entry-period { font-size: 16px; }
 [data-section='formacion'] .entry-identity h2 { font-size: clamp(25px, 2.5vw, 36px); margin: 0 0 16px; max-width: 20ch; }
+[data-section='formacion'] .entry-original-title { margin: -8px 0 16px; color: var(--muted); font-size: 13px; line-height: 1.5; }
 [data-section='formacion'] .entry-role { color: var(--muted); }
 [data-section='formacion'] .entry-description { max-width: 46ch; }
 [data-section='formacion'] .certification { padding-bottom: 16px; }
 [data-section='formacion'] .certification .entry-identity { grid-column: 2 / -1; }
 [data-section='formacion'] .certification h2 { max-width: 30ch; font-size: clamp(25px, 2.3vw, 32px); }
+[data-section='formacion'] .certification .entry-original-title { margin-top: -8px; }
 [data-section='formacion'] .certification .entry-period { font-size: 14px; }
 .certification .entry-period span { display: block; color: var(--muted); font-size: 12px; margin-top: 8px; }
 

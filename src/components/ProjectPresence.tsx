@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import type { CSSProperties } from 'react';
 import { signalField } from '../interaction/signals';
+import { useLanguage } from '../content/language';
 import './project-presence.css';
 
 interface ProjectPresenceProps {
@@ -23,6 +24,7 @@ const fragments = [
 
 /** A local, bounded visual response; it does not impersonate the desktop assistant. */
 export default function ProjectPresence({ onDetail, onRest }: ProjectPresenceProps) {
+  const language = useLanguage();
   const [manifestation, setManifestation] = useState<Manifestation>('rest');
   const [attended, setAttended] = useState(false);
   const [response, setResponse] = useState(0);
@@ -56,17 +58,17 @@ export default function ProjectPresence({ onDetail, onRest }: ProjectPresencePro
     setResponse(previous => next === 'rest' ? 0 : previous + 1);
     signalField(next === 'rest' ? 'leave' : 'open', element, 'navi');
     if (next === 'rest') onRest();
-    else onDetail(1, element, next === 'gathered' ? 'Reacciones · Llamar' : 'Reacciones · Desviar');
+    else onDetail(1, element, next === 'gathered' ? (language === 'en' ? 'Reactions · Call' : 'Reacciones · Llamar') : (language === 'en' ? 'Reactions · Redirect' : 'Reacciones · Desviar'));
   }
 
-  const status = manifestation === 'gathered' ? 'La señal se reúne.'
-    : manifestation === 'displaced' ? 'La señal se desdobla.'
-    : attended ? 'La presencia atiende.' : 'La presencia espera.';
+  const status = language === 'en'
+    ? manifestation === 'gathered' ? 'The signal gathers.' : manifestation === 'displaced' ? 'The signal unfolds.' : attended ? 'The presence is attentive.' : 'The presence is waiting.'
+    : manifestation === 'gathered' ? 'La señal se reúne.' : manifestation === 'displaced' ? 'La señal se desdobla.' : attended ? 'La presencia atiende.' : 'La presencia espera.';
 
   return <div className="project-presence" data-manifestation={manifestation} data-attended={attended}
     onFocusCapture={() => setAttended(true)}
     onBlurCapture={event => { if (!event.currentTarget.contains(event.relatedTarget as Node | null)) setAttended(false); }}>
-    <button className="presence-surface" ref={surface} type="button" aria-label="Llamar a la presencia de NAVI"
+    <button className="presence-surface" ref={surface} type="button" aria-label={language === 'en' ? 'Call NAVI presence' : 'Llamar a la presencia de NAVI'}
       onPointerEnter={event => {
         pointer.current.bounds = event.currentTarget.getBoundingClientRect();
         setAttended(true);
@@ -88,16 +90,16 @@ export default function ProjectPresence({ onDetail, onRest }: ProjectPresencePro
     </button>
     <div className="presence-response">
       <p role="status" aria-live="polite" aria-atomic="true">{status}</p>
-      <div className="presence-actions" aria-label="Interactuar con la presencia">
-        <button type="button" aria-pressed={manifestation === 'gathered'} onClick={event => manifest('gathered', event.currentTarget)}>Llamar</button>
-        <button type="button" aria-pressed={manifestation === 'displaced'} onClick={event => manifest('displaced', event.currentTarget)}>Desviar</button>
-        <button type="button" aria-pressed={manifestation === 'rest'} onClick={event => manifest('rest', event.currentTarget)}>Reposo</button>
+      <div className="presence-actions" aria-label={language === 'en' ? 'Interact with the presence' : 'Interactuar con la presencia'}>
+        <button type="button" aria-pressed={manifestation === 'gathered'} onClick={event => manifest('gathered', event.currentTarget)}>{language === 'en' ? 'Call' : 'Llamar'}</button>
+        <button type="button" aria-pressed={manifestation === 'displaced'} onClick={event => manifest('displaced', event.currentTarget)}>{language === 'en' ? 'Redirect' : 'Desviar'}</button>
+        <button type="button" aria-pressed={manifestation === 'rest'} onClick={event => manifest('rest', event.currentTarget)}>{language === 'en' ? 'Rest' : 'Reposo'}</button>
       </div>
     </div>
-    <div className="presence-contributions" role="group" aria-label="Explorar aportes de NAVI">
-      {['Renderizado', 'Reacciones', 'Sistemas'].map((label, index) =>
+    <div className="presence-contributions" role="group" aria-label={language === 'en' ? 'Explore NAVI contributions' : 'Explorar aportes de NAVI'}>
+      {(language === 'en' ? ['Rendering', 'Reactions', 'Systems'] : ['Renderizado', 'Reacciones', 'Sistemas']).map((label, index) =>
         <button type="button" key={label} aria-controls="suture-reading"
-          aria-label={`${label}: ver aporte de NAVI`}
+          aria-label={`${label}: ${language === 'en' ? 'view NAVI contribution' : 'ver aporte de NAVI'}`}
           onFocus={event => signalField('focus', event.currentTarget, 'navi')}
           onClick={event => onDetail(index, event.currentTarget, label)}>{label}</button>)}
     </div>

@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react'
 import type { MouseEvent } from 'react'
 import { profile } from '../content/profile'
 import { signalField } from '../interaction/signals'
+import { getDestinations, useLanguage } from '../content/language'
 import './route-memory.css'
 
 const sections: Record<string, string> = {
@@ -18,7 +19,9 @@ const RECENT_KEY = 'santiago-route-recent-v1'
 const SAVED_KEY = 'santiago-route-saved-v1'
 const isProject = (key: string) => key.startsWith('project:')
 const identifier = (key: string) => key.slice(key.indexOf(':') + 1)
-const label = (key: string) => (isProject(key) ? projectNames : sections)[identifier(key)]
+const label = (key: string, language: 'es' | 'en') => isProject(key)
+  ? projectNames[identifier(key)]
+  : Object.fromEntries(getDestinations(language).map(item => [item.id, item.title]))[identifier(key)] ?? (language === 'en' ? 'Full résumé' : 'CV completo')
 const valid = (key: unknown): key is string => typeof key === 'string'
   && (key.startsWith('section:') && Object.hasOwn(sections, identifier(key))
     || key.startsWith('project:') && Object.hasOwn(projectNames, identifier(key)))
@@ -38,6 +41,11 @@ function writeRoutes(key: string, values: string[]) {
 
 /** A local record of actual navigation. Only validated destination IDs persist. */
 export default function RouteMemory({ destination }: { destination: string }) {
+  const language = useLanguage()
+  const en = language === 'en'
+  const text = en
+    ? { route: 'Your path', close: 'Close path', saved: 'Saved', recent: 'Recent', empty: 'Your path begins when you choose a destination.', remove: 'Remove shortcut to', savedStatus: 'Shortcut saved in this browser.', temporaryStatus: 'Shortcut available while this page is open.', removedStatus: 'Shortcut removed.', removeTempStatus: 'Removed from this page; browser storage could not be updated.', savedAlready: 'already saved', save: 'Save this destination', savedDestination: 'Destination saved', makeRoom: 'Remove a shortcut to save another.', note: 'Only stored in this browser.' }
+    : { route: 'Tu recorrido', close: 'Cerrar recorrido', saved: 'Guardados', recent: 'Recientes', empty: 'Tu recorrido empieza al elegir un destino.', remove: 'Quitar atajo a', savedStatus: 'Atajo guardado en este navegador.', temporaryStatus: 'Atajo disponible mientras esta página esté abierta.', removedStatus: 'Atajo eliminado.', removeTempStatus: 'Quitado de esta página; no se pudo actualizar el navegador.', savedAlready: 'ya está guardado', save: 'Guardar este destino', savedDestination: 'Destino guardado', makeRoom: 'Quitá un atajo para guardar otro.', note: 'Sólo se guarda en este navegador.' }
   const [open, setOpen] = useState(false)
   const [recent, setRecent] = useState(() => readRoutes(RECENT_KEY, 6))
   const [saved, setSaved] = useState(() => readRoutes(SAVED_KEY, 4))
@@ -125,7 +133,7 @@ export default function RouteMemory({ destination }: { destination: string }) {
     const next = [...saved, current]
     const persisted = writeRoutes(SAVED_KEY, next)
     setSaved(next)
-    setStatus(persisted ? 'Atajo guardado en este navegador.' : 'Atajo disponible mientras esta página esté abierta.')
+    setStatus(persisted ? text.savedStatus : text.temporaryStatus)
     signalField('save', element, isProject(current) ? identifier(current) : undefined)
     setArrival(value => value + 1)
   }
@@ -134,7 +142,7 @@ export default function RouteMemory({ destination }: { destination: string }) {
     const next = saved.filter(item => item !== key)
     const persisted = writeRoutes(SAVED_KEY, next)
     setSaved(next)
-    setStatus(persisted ? 'Atajo eliminado.' : 'Quitado de esta página; no se pudo actualizar el navegador.')
+    setStatus(persisted ? text.removedStatus : text.removeTempStatus)
   }
 
   const close = () => {
@@ -148,22 +156,22 @@ export default function RouteMemory({ destination }: { destination: string }) {
   return <div className="route-memory" ref={wrapper} data-open={open} onBlur={event => {
     if (event.relatedTarget instanceof Node && !event.currentTarget.contains(event.relatedTarget)) setOpen(false)
   }}>
-    <button ref={trigger} className="route-memory-toggle" aria-label="Tu recorrido" aria-expanded={open} aria-controls="route-memory-panel" aria-haspopup="dialog" title="Tu recorrido" onClick={() => setOpen(value => !value)}>
+    <button ref={trigger} className="route-memory-toggle" aria-label={text.route} aria-expanded={open} aria-controls="route-memory-panel" aria-haspopup="dialog" title={text.route} onClick={() => setOpen(value => !value)}>
       <svg key={arrival} className={`route-memory-glyph${arrival ? ' has-arrived' : ''}`} viewBox="0 0 28 28" fill="none" aria-hidden="true">
         <path d="M5 19 12 7l10 5-5 10L5 19Z" />
         <path d="m12 7 5 15" />
         <circle cx="5" cy="19" r="1.7" /><circle cx="12" cy="7" r="2" /><circle cx="22" cy="12" r="1.5" /><circle cx="17" cy="22" r="1.2" />
       </svg>
-      <span>Recorrido</span>
+      <span>{en ? 'Path' : 'Recorrido'}</span>
     </button>
     {open && <div className="route-memory-panel" id="route-memory-panel" role="dialog" aria-modal="false" aria-labelledby="route-memory-title">
-      <div className="route-memory-heading"><h2 id="route-memory-title" ref={panelHeading} tabIndex={-1}>Tu recorrido</h2><button className="route-memory-close" aria-label="Cerrar recorrido" onClick={close}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></div>
-      {saved.length > 0 && <section className="route-memory-group" aria-labelledby="route-memory-saved"><h3 id="route-memory-saved">Guardados</h3><ul>{saved.map(key => <li key={key}><a href={isProject(key) ? '#creaciones' : `#${identifier(key)}`} onClick={event => navigate(key, event)}><i aria-hidden="true" /><span>{label(key)}</span></a><button className="route-memory-remove" aria-label={`Quitar atajo a ${label(key)}`} onClick={() => remove(key)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" /></svg></button></li>)}</ul></section>}
-      {recentOnly.length > 0 && <section className="route-memory-group" aria-labelledby="route-memory-recent"><h3 id="route-memory-recent">Recientes</h3><ul>{recentOnly.map(key => <li key={key}><a href={isProject(key) ? '#creaciones' : `#${identifier(key)}`} onClick={event => navigate(key, event)}><i aria-hidden="true" /><span>{label(key)}</span></a></li>)}</ul></section>}
-      {saved.length === 0 && recentOnly.length === 0 && <p className="route-memory-empty">Tu recorrido empieza al elegir un destino.</p>}
-      {current && <div className="route-memory-save"><button disabled={alreadySaved || full} aria-label={alreadySaved ? `${label(current)} ya está guardado` : `Guardar atajo a ${label(current)}`} onClick={event => save(event.currentTarget)}>{alreadySaved ? 'Destino guardado' : 'Guardar este destino'}<span aria-hidden="true">{alreadySaved ? '✓' : '+'}</span></button>{full && !alreadySaved && <p>Quitá un atajo para guardar otro.</p>}</div>}
+      <div className="route-memory-heading"><h2 id="route-memory-title" ref={panelHeading} tabIndex={-1}>{text.route}</h2><button className="route-memory-close" aria-label={text.close} onClick={close}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="m5 5 10 10M15 5 5 15" /></svg></button></div>
+      {saved.length > 0 && <section className="route-memory-group" aria-labelledby="route-memory-saved"><h3 id="route-memory-saved">{text.saved}</h3><ul>{saved.map(key => <li key={key}><a href={isProject(key) ? '#creaciones' : `#${identifier(key)}`} onClick={event => navigate(key, event)}><i aria-hidden="true" /><span>{label(key, language)}</span></a><button className="route-memory-remove" aria-label={`${text.remove} ${label(key, language)}`} onClick={() => remove(key)}><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M5 10h10" /></svg></button></li>)}</ul></section>}
+      {recentOnly.length > 0 && <section className="route-memory-group" aria-labelledby="route-memory-recent"><h3 id="route-memory-recent">{text.recent}</h3><ul>{recentOnly.map(key => <li key={key}><a href={isProject(key) ? '#creaciones' : `#${identifier(key)}`} onClick={event => navigate(key, event)}><i aria-hidden="true" /><span>{label(key, language)}</span></a></li>)}</ul></section>}
+      {saved.length === 0 && recentOnly.length === 0 && <p className="route-memory-empty">{text.empty}</p>}
+      {current && <div className="route-memory-save"><button disabled={alreadySaved || full} aria-label={alreadySaved ? `${label(current, language)} ${text.savedAlready}` : `${text.save}: ${label(current, language)}`} onClick={event => save(event.currentTarget)}>{alreadySaved ? text.savedDestination : text.save}<span aria-hidden="true">{alreadySaved ? '✓' : '+'}</span></button>{full && !alreadySaved && <p>{text.makeRoom}</p>}</div>}
       <p className="route-memory-status" role="status">{status}</p>
-      <p className="route-memory-note">Sólo se guarda en este navegador.</p>
+      <p className="route-memory-note">{text.note}</p>
     </div>}
   </div>
 }
