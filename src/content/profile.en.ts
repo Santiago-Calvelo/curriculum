@@ -17,8 +17,9 @@ export const profile = {
   experience: [{
     company: 'CEARCA S.A.', role: 'IT Technician', period: 'April 2025 — Present', location: 'La Tablada, Buenos Aires',
     details: [
-      'Provide IT support and maintain computing infrastructure, troubleshooting hardware, software, and business system issues.',
-      'Build and maintain internal management tools using SQL Server and other business systems.',
+      'Diagnose and resolve network connectivity issues, provide user support, and troubleshoot hardware, software, and business system incidents.',
+      'Assist with maintaining and expanding the company network infrastructure.',
+      'Build and maintain internal applications. Independently designed and developed CEARTrack end to end, from its Next.js frontend and NestJS backend to its integration with company systems.',
     ],
   }],
   education: [
@@ -39,7 +40,7 @@ export const profile = {
       scope: 'My contributions included sage-agent integrations and targeted changes to frontend-backend contracts. I did not build the production frontend or AI system.',
     },
     {
-      ...spanish.projects[1], subtitle: 'Industrial production management', role: 'Full-stack developer',
+      ...spanish.projects[1], subtitle: 'Industrial production management', role: 'Sole author and full-stack developer',
       summary: 'Designed and built a web platform now used by the Production team. It brings existing systems together to track production orders and products from planning through manufacturing and delivery.',
       details: [
         'Tracks production orders by finished product and links them to customer orders, manufacturing stages, machines, customers, and progress.',
@@ -48,7 +49,7 @@ export const profile = {
         'Integrated and synchronized SQL Server with external systems. Server-Sent Events (SSE) report sync progress and completion, then trigger order and maintenance updates. The platform also includes machine maintenance and laboratory modules.',
         'Role-based permissions, custom folders for organizing orders, and containerized deployment.',
       ],
-      scope: 'Owned the full implementation, from frontend and backend to operational data integration and rollout, based on requirements gathered with the Production team.',
+      scope: 'Sole author and developer of the complete product, from requirements gathering and design through frontend, backend, operational data integration, and rollout.',
     },
     {
       ...spanish.projects[2], subtitle: 'Native Windows desktop assistant', role: 'Personal project · Native Windows application',

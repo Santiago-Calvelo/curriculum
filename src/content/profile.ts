@@ -32,8 +32,9 @@ export const profile = {
       period: 'Abril de 2025 — Actualidad',
       location: 'La Tablada, Buenos Aires',
       details: [
-        'Soporte técnico y mantenimiento de infraestructura informática. Resolución de incidencias de hardware, software y sistemas empresariales.',
-        'Desarrollo y mantenimiento de herramientas internas de gestión, con SQL Server y sistemas empresariales.',
+        'Diagnóstico y resolución de problemas de conectividad, soporte técnico a usuarios y atención de incidencias de hardware, software y sistemas empresariales.',
+        'Colaboración en el mantenimiento y la expansión de la infraestructura de red empresarial.',
+        'Desarrollo y mantenimiento de aplicaciones internas. Diseñé y desarrollé CEARTrack de forma integral, desde el frontend en Next.js y el backend en NestJS hasta su integración con los sistemas de la empresa.',
       ],
     },
   ],
@@ -79,7 +80,7 @@ export const profile = {
       id: 'ceartrack',
       title: 'CEARTrack',
       subtitle: 'Gestión de producción industrial',
-      role: 'Desarrollo individual full-stack',
+      role: 'Autor y desarrollador full-stack',
       summary: 'Diseñé y desarrollé una plataforma web, hoy utilizada por Producción, que integra información de los sistemas existentes para seguir órdenes, productos y pedidos desde la planificación hasta la fabricación y entrega.',
       details: [
         'Trazabilidad de órdenes agrupadas por producto final, vinculadas con pedidos, etapas de fabricación, máquinas, clientes y avance.',
@@ -88,7 +89,7 @@ export const profile = {
         'Integración y sincronización con SQL Server y sistemas externos; eventos SSE notifican el estado y fin de las sincronizaciones y disparan la actualización de órdenes y mantenimiento. Incluye módulos de mantenimiento de máquinas y laboratorio.',
         'Permisos por usuario y rol, carpetas personalizadas para organizar órdenes y despliegue con contenedores.',
       ],
-      scope: 'Diseño e implementación integral a partir de necesidades relevadas en el área de Producción, desde el frontend y backend hasta la integración con datos operativos y la puesta en funcionamiento.',
+      scope: 'Autoría y desarrollo individual de punta a punta, desde el relevamiento de necesidades y el diseño hasta el frontend, backend, integración con datos operativos y puesta en funcionamiento.',
       technologies: ['Next.js', 'React', 'TypeScript', 'NestJS', 'TypeORM', 'SQL Server', 'React Query', 'Podman Compose'],
     },
     {
