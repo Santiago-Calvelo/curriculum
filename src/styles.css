@@ -121,6 +121,9 @@ svg { width: 20px; height: 20px; flex: 0 0 auto; }
 .profession { font: 350 clamp(25px, 2.7vw, 43px)/1.25 'DM Sans Variable', sans-serif; font-style: normal; letter-spacing: -.025em; margin: 0; }
 [data-theme='dark'] .profession { font-family: 'DM Sans Variable', sans-serif; font-style: normal; font-size: clamp(27px, 2.65vw, 43px); font-weight: 300; letter-spacing: -.045em; }
 .intro-description { font-size: 15px; line-height: 1.8; color: var(--muted); margin: 22px 0 0; }
+.github-profile { display: inline-flex; align-items: center; gap: 8px; min-height: 44px; margin-top: 12px; color: var(--muted); font-size: 12px; transition: color .2s; }
+.github-profile svg { width: 17px; height: 17px; }
+.github-profile:hover { color: var(--accent); }
 .portals { position: absolute; inset: 0; pointer-events: none; }
 .portal { position: absolute; display: flex; flex-direction: column; align-items: center; min-width: 180px; padding: 10px 15px; pointer-events: auto; transform: translate(-50%, -35%); }
 .portal-explore { left: 28%; top: 59%; }

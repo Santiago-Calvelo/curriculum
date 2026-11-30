@@ -105,6 +105,9 @@ export default function App() {
         <h1>Santiago<span className="name-dot" aria-hidden="true">.</span></h1>
         <p className="profession">{words.profession}</p>
         <p className="intro-description">{words.intro}</p>
+        <a className="github-profile" href="https://github.com/Santiago-Calvelo" target="_blank" rel="noreferrer" aria-label="Abrir perfil de GitHub de Santiago Calvelo">
+          <Icon name="github" /><span>GitHub</span>
+        </a>
       </div>
       <div className="portals" aria-label={words.explore}>
         <a className="portal portal-explore" href="#sobre-mi" onFocus={fieldFocus}><span className="portal-orbit" aria-hidden="true"><i /></span><span className="portal-name">{words.about}</span></a>
