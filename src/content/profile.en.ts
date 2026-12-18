@@ -23,7 +23,7 @@ export const profile = {
     ],
   }],
   education: [
-    { title: 'Higher Technical Degree in IT Systems', originalTitle: 'Tecnicatura superior en Sistemas IT', institution: 'Sistema dual AHK', period: '2025 — Present', details: ['Coursework includes programming, databases, networking, operating systems, PLCs, and industrial automation.'] },
+    { title: 'Higher Technical Degree in IT Systems', originalTitle: 'Tecnicatura superior en Sistemas IT', institution: 'Sistema dual AHK', period: '2025 — 2026', details: ['Coursework includes programming, databases, networking, operating systems, PLCs, and industrial automation.'] },
     { title: 'Computer Technician', originalTitle: 'Técnico en Computación', institution: 'Escuela Técnica N.º 35 Ing. Eduardo Latzina', period: '2019 — 2024', details: ['Training in programming, IT support, and infrastructure.', 'Recognized for an outstanding project in the 2024 Generación T program. Final average: 7.91/10.'] },
   ],
   certification: { title: 'Industrial Automation and Control Techniques', originalTitle: 'Técnicas de Automatización y Control Industrial', institution: 'Centro de e-Learning UTN FRBA', date: 'May 20, 2026' },
