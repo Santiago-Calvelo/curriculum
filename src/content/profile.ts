@@ -42,7 +42,7 @@ export const profile = {
     {
       title: 'Tecnicatura superior en Sistemas IT',
       institution: 'Sistema dual AHK',
-      period: '2025 — Actualidad',
+      period: '2025 — 2026',
       details: ['Programación, bases de datos, redes, sistemas operativos, PLC y automatización industrial.'],
     },
     {
