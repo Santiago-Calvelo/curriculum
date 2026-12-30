@@ -3,13 +3,13 @@ import { readdirSync, readFileSync } from 'node:fs'
 // The model is a set of illustrations. Its geometry does not define the
 // number, order or titles of the editorial chapters.
 export const scenes = {
-  cearca: { level: 1, from: 'home', shadow: -10 },
-  sage:   { level: 2, from: 'cearca', shadow: -12 },
-  navi:   { level: 3, from: 'sage', shadow: -8 }
+  cearca: { block: 1, from: 'home' },
+  sage:   { block: 2, from: 'cearca' },
+  navi:   { block: 3, from: 'sage' }
 }
 
 const source = new URL('./projects/', import.meta.url)
-const reserved = new Set(['home','overview','about','contact','navigation','viewer','case-dialog','name','profile','view-title','contact-title'])
+const reserved = new Set(['home','overview','about','contact','navigation','viewer','case-dialog','name','profile','view-title','contact-title','city-map','project-index','map-title'])
 
 export function readProjects(folder = source) {
   const records = readdirSync(folder).filter(file => file.endsWith('.json')).map(file => {

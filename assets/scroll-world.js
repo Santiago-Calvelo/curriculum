@@ -27,7 +27,7 @@
     const posters = panels.map(el => Array.from(el.querySelectorAll(':scope > [data-poster]')))
     const last = panels.length - 1
     const callouts = root.querySelector('.callouts')
-    const floors = Array.from(root.querySelectorAll('.floors a'))
+    const route = Array.from(root.querySelectorAll('[data-stop]'))
     const next = root.querySelector('.quick-next')
     const explore = next.lastElementChild.textContent
     const plate = root.querySelector('.plate')
@@ -148,9 +148,14 @@
       if (active === i) return
       active = i
       root.dataset.active = String(i)
-      floors.forEach((link,n) => {
-        if (i === n) link.setAttribute('aria-current','location')
+      const start = Math.max(0, Math.min(i-2, route.length-3))
+      const end = Math.min(start+2,route.length-1)
+      route.forEach((link,n) => {
+        if (i === n+1) link.setAttribute('aria-current','location')
         else link.removeAttribute('aria-current')
+        link.hidden = n < start || n > end
+        link.classList.toggle('edge-start',n===start)
+        link.classList.toggle('edge-end',n===end)
       })
       const target = panels[i+1]
       next.href = '#' + (target?.id || 'about')
@@ -179,14 +184,11 @@
 
     function pose(i, t) {
       const position = i + t
-      const home = clamp(1 - position * 8)
+      const home = clamp(1 - position * 6.5)
       plate.style.setProperty('--intro', String(1 - ease(clamp(position * 2.5))))
       callouts.classList.toggle('inactive', home < .4)
       callouts.style.opacity = String(home)
-      const altitude = n => Number(panels[n].dataset.shadow || 0)
-      const dy = altitude(i) + (altitude(i+1) - altitude(i)) * ease(t)
-      shadow.style.transform = 'translateY(' + dy / .27 + '%)'
-      shadow.style.opacity = panels[active].dataset.from || !active ? String(1 - Math.sin(t * Math.PI) ** 2) : '0'
+      shadow.style.opacity = String(home)
     }
     function measure() {
       stops = panels.map(panel => panel.getBoundingClientRect().top + scrollY)

@@ -1,6 +1,7 @@
 // Icons live on a 24-unit grid. The signature is drawn separately.
 const icons = {
-  chevron: 'm5 9 7 7 7-7',
+  map: 'M2 5.5 8 3l8 2.5L22 3v15.5L16 21l-8-2.5L2 21ZM8 3v15.5M16 5.5V21',
+  pin: 'M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z',
   down: 'M12 3v18m-8-8 8 8 8-8',
   up: 'M12 21V3M4 11l8-8 8 8',
   right: 'M3 12h18m-8-8 8 8-8 8',

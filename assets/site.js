@@ -20,23 +20,11 @@
   const navigation = all(':scope > a:not([data-locale])', nav)
   const toggle = one('.menu-toggle')
   const openLabel = toggle.getAttribute('aria-label')
-  const directory = one('.directory')
-  const indexToggle = one('.directory-toggle')
-  const indexLinks = all('.menu-projects a')
+  const indexLinks = all('#city-map a')
   const languages = all('[data-locale]')
   const languageBase = languages[0].getAttribute('href')
   const about = one('#about')
   const contact = one('#contact')
-
-  function projectIndex(show) {
-    indexToggle.setAttribute('aria-expanded',String(show))
-    directory.classList.toggle('expanded',show)
-    if (show) indexLinks[0].focus({preventScroll:true})
-  }
-  indexToggle.addEventListener('click', () => projectIndex(!directory.classList.contains('expanded')))
-  directory.addEventListener('focusout', e => {
-    if (!directory.contains(e.relatedTarget)) projectIndex(false)
-  })
 
   function menu(show) {
     toggle.setAttribute('aria-expanded',String(show))
@@ -49,10 +37,6 @@
     if (show) navigation[0].focus({preventScroll:true})
   })
   document.addEventListener('keydown', event => {
-    if (event.key === 'Escape' && directory.classList.contains('expanded')) {
-      projectIndex(false)
-      indexToggle.focus()
-    }
     if (event.key === 'Escape' && header.classList.contains('open')) {
       menu(false)
       toggle.focus()
@@ -60,13 +44,11 @@
   })
   document.addEventListener('click', event => {
     if (!toggle.contains(event.target)) menu(false)
-    if (!indexToggle.contains(event.target)) projectIndex(false)
   })
   document.addEventListener('focusin', event => {
     if (!header.contains(event.target)) menu(false)
   })
   matchMedia('(max-width: 930px)').addEventListener('change', () => {
-    projectIndex(false)
     menu(false)
   })
 
@@ -200,6 +182,54 @@
     dialog.scrollTop = 0
   }
 
+  const map = one('#city-map')
+  const lots = all('[data-lot]',map)
+  const addresses = all('[data-address]',map)
+  html.classList.add('has-atlas')
+  function highlightAddress(id,from) {
+    for (const a of [...addresses,...lots]) {
+      const hit = a.hash === '#' + id
+      a.classList.toggle('marked',hit)
+      if (!hit || a === from) continue
+      const box = a.parentNode
+      const scroller = a.dataset.lot ? box.parentNode : box
+      if (scroller.scrollHeight <= scroller.clientHeight + 1) continue
+      const view = scroller.getBoundingClientRect()
+      const rect = a.getBoundingClientRect()
+      if (rect.top < view.top || rect.bottom > view.bottom) {
+        scroller.scrollTop += rect.top-view.top + (rect.height-view.height)/2
+      }
+    }
+  }
+  for (const a of [...addresses,...lots]) {
+    a.addEventListener('focus',()=>highlightAddress(a.hash.slice(1),a))
+    a.addEventListener('pointerenter',event=>{
+      if (event.pointerType!=='touch') highlightAddress(a.hash.slice(1),a)
+    })
+  }
+  for (const button of all('[data-open-map]')) {
+    button.setAttribute('aria-haspopup','dialog')
+    button.setAttribute('aria-controls',map.id)
+    button.setAttribute('aria-label',one('#map-title',map).textContent)
+    button.addEventListener('click',event=>{
+      if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return
+      event.preventDefault()
+      if (header.classList.contains('open')) {
+        menu(false)
+        toggle.focus({preventScroll:true})
+      }
+      reveal(map)
+      const active = pageState()[1]
+      highlightAddress(addresses.some(a=>a.hash==='#'+active) ? active : addresses[0].hash.slice(1))
+    })
+  }
+  map.addEventListener('click',event=>{
+    const link = event.target.closest('a')
+    if (!link || event.ctrlKey || event.metaKey || event.shiftKey || event.altKey) return
+    map.close()
+    html.classList.remove('locked')
+  })
+
   const sheet = one('#case-dialog')
   const stage = one('[data-world]')
   const next = one('.quick-next', stage)
@@ -226,7 +256,11 @@
       sheet.setAttribute('aria-labelledby', one('h3',body).id)
       sheet.addEventListener('close',()=>{
         details.append(body)
-        summary.focus({preventScroll:true})
+        // Browsers generally restore focus themselves, before the asynchronous
+        // close event. Respect a Tab press that already moved to the next case.
+        if (document.activeElement===document.body || sheet.contains(document.activeElement)) {
+          summary.focus({preventScroll:true})
+        }
       },{once:true})
       reveal(sheet)
     })
@@ -238,25 +272,43 @@
   const picture = one('[data-fallback]',viewer)
   const message = one('.view-status',viewer)
   const canvas = one('canvas',viewer)
-  const choices = all('[data-floor]',viewer)
+  const choices = all('[data-block]',viewer)
+  const placeSelect = one('.place-select',viewer)
   const visit = one('.view-link',viewer)
   const original = visit.firstChild.nodeValue
-  let model, ready, floor = 0
+  let model, ready, place = 0
   function pick(i) {
-    floor = i
+    place = i
+    if (placeSelect) placeSelect.value=choices[i].dataset.block
     choices.forEach((control,k)=>control.setAttribute('aria-pressed',String(k===i)))
     const target = choices[i].dataset.project
     const index = panels.findIndex(panel => panel.id === target)
-    const image = world.posters[index][html.dataset.theme === 'dark' ? 1 : 0].querySelector('img')
-    picture.src = image.currentSrc || image.src
-    picture.alt = image.alt
+    const group = world.posters[index<0?0:index]
+    const art = group[html.dataset.theme === 'dark' ? 1 : 0] || group[0]
+    const image = art.querySelector('img')
+    one('.still-stage :is(.diagram,.elevation)',viewer)?.remove()
+    if (image) {
+      picture.src = image.currentSrc || image.src
+      picture.alt = image.alt
+      picture.classList.toggle('plaza-detail',target==='about')
+      picture.hidden = !canvas.hidden && !!model && !model.unavailable
+    } else {
+      const diagram = art.cloneNode(true)
+      diagram.classList.remove('show')
+      picture.parentNode.append(diagram)
+      picture.hidden=true
+    }
     visit.href = '#' + target
-    visit.firstChild.nodeValue = i ? visit.dataset.label + ' ' : original
-    if (model) model.select(Number(choices[i].dataset.floor))
+    const label = target==='about' ? visit.dataset.about : visit.dataset.label + ' ' + choices[i].textContent
+    visit.firstChild.nodeValue = i ? label + ' ' : original
+    if (model && !model.unavailable) {
+      model.select(Number(choices[i].dataset.block))
+      message.textContent = i ? message.dataset.inspectLabel : message.dataset.ready
+    }
   }
   function fallback() {
     canvas.hidden = true
-    picture.hidden = false
+    picture.hidden = !!one('.still-stage :is(.diagram,.elevation)',viewer)
     one('.orbit',viewer).hidden = true
     message.textContent = message.dataset.unavailable
   }
@@ -277,20 +329,27 @@
   openView.addEventListener('click',async()=>{
     pick(Math.max(0,choices.findIndex(button => button.dataset.project === panels[world.current()].id)))
     reveal(viewer)
-    if (!model) picture.hidden = false
+    if (!model) picture.hidden = !!one('.still-stage :is(.diagram,.elevation)',viewer)
     try {
       model = await loadViewer()
       if (!model || model.unavailable || !viewer.open) return
-      model.select(Number(choices[floor].dataset.floor))
+      model.select(Number(choices[place].dataset.block))
       picture.hidden = true
       canvas.hidden = false
-      message.textContent = message.dataset.ready
+      message.textContent = place ? message.dataset.inspectLabel : message.dataset.ready
       model.render()
     } catch {
       fallback()
     }
   })
+  viewer.addEventListener('chooseblock',e=>{
+    const i=choices.findIndex(button=>Number(button.dataset.block)===e.detail)
+    if (i>=0) pick(i)
+  })
+  placeSelect?.addEventListener('change',()=>pick(choices.findIndex(el=>el.dataset.block===placeSelect.value)))
   choices.forEach((choice,i)=>choice.addEventListener('click',()=>pick(i)))
   visit.addEventListener('click',()=>viewer.close())
-  viewer.addEventListener('close',()=>openView.focus({preventScroll:true}))
+  viewer.addEventListener('close',()=>{
+    if (document.activeElement===document.body) openView.focus({preventScroll:true})
+  })
 })()

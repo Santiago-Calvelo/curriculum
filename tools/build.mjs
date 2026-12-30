@@ -24,7 +24,7 @@ if (!process.argv.includes('--pages-only')) {
   await mkdir('dist/en',{recursive:true})
   await Promise.all([
     copyFile('index.html','dist/index.html'),copyFile('en/index.html','dist/en/index.html'),
-    cp('assets','dist/assets',{recursive:true,filter:path => !/[\\/](to|back)-(cearca|sage|navi)(-m)?\.mp4$/.test(path)})
+    cp('assets','dist/assets',{recursive:true})
   ])
   if (publicBase) {
     const urls=[publicBase,publicBase+'en/'].map(u=>`<url><loc>${u.replaceAll('&','&amp;')}</loc></url>`)

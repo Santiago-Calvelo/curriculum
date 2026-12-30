@@ -20,7 +20,7 @@
     "date": "Abril 2025 – Actualidad",
     "subtitle": "Trazabilidad de producción",
     "intro": "Integré el ERP y las bases heredadas en una plataforma web. Producción y contabilidad pueden seguir el avance de cada pedido con los mismos datos.",
-    "image": "Planta industrial en corte con bobinas y una zona de despacho.",
+    "image": "Fábrica de techos en dientes de sierra, con bobinas y una zona de despacho.",
     "story": "Soy el único responsable técnico de la plataforma. Diseñé y desarrollé el backend y la interfaz, y me ocupo de mantenerlos en producción. El laboratorio está incorporándose al sistema.",
     "choice": {
       "name": "¿Qué pasa si el ERP no devuelve datos?",
@@ -67,7 +67,7 @@
     "date": "April 2025 – Present",
     "subtitle": "Production traceability",
     "intro": "I brought the ERP and legacy databases together in a web application. Production and accounting now track each order using the same data.",
-    "image": "A cutaway factory with cable reels and a shipping area.",
+    "image": "A sawtooth-roof factory with cable reels and a shipping area.",
     "story": "I’m the sole technical owner of the platform. I designed and built the backend and interface, and I keep both running in production. The lab is now joining the teams that use it.",
     "choice": {
       "name": "What if the ERP returns no records?",

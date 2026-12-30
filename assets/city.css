@@ -1,0 +1,239 @@
+/* City overview. Plot coordinates refer to the square render, with the same
+   center in both the desktop and the taller phone image. */
+.callouts {
+  position: absolute; inset-inline: 0; top: 50%; transform: translateY(-50%);
+  pointer-events: none; container-type: inline-size; aspect-ratio: 1; z-index: 3;
+}
+.callouts.inactive {visibility: hidden}
+.marker, .leader {position: absolute; inset: 0; width: 100%; height: 100%}
+.leader path {vector-effect: non-scaling-stroke; stroke-width: 1; stroke: var(--faint)}
+.leader path:first-child {stroke: var(--paper); stroke-width: 3; opacity: .77}
+.point {
+  position: absolute; transform: translate(-50%,-50%); min-height: 44px;
+  display: flex; align-items: center; pointer-events: auto; outline-offset: -3px;
+}
+.sign {
+  display: flex; align-items: center; padding: 6px 8px; gap: 7px; white-space: nowrap;
+  font-weight: 590; font-size: clamp(.83rem,2.18cqw,1.07rem); line-height: 1.1;
+  letter-spacing: -.03em; background: var(--paper);
+}
+.ordinal {font: 500 clamp(.67rem,1.69cqw,.81rem)/1 var(--mono); color: var(--rust)}
+.sign .icon {color: var(--rust)}
+.plot {
+  position: absolute; display: grid; place-items: center; cursor: pointer;
+  top: calc(50% + var(--dy)); left: calc(50% + var(--dx));
+  transform: translate(-50%,-50%); width: 21cqw; height: 14cqw;
+}
+.plot::before {
+  content: ""; width: clamp(8px,1.36cqw,13px); aspect-ratio: 1; border-radius: 50%;
+  background: var(--signal); box-shadow: 0 0 0 2px var(--paper),0 0 0 3px #16161785;
+}
+.point:is(:hover,:focus-visible) .plot::before {box-shadow: 0 0 0 2px var(--paper),0 0 0 5px var(--signal)}
+.point:is(:hover,:focus-visible) .sign {color: var(--rust); text-decoration: underline; text-underline-offset: 4px}
+.marker:has(.point:is(:hover,:focus-visible)) .leader path:last-child {stroke: var(--rust); stroke-width: 2}
+@container (max-width: 465px) {
+  .sign {font-size: clamp(.74rem,3.3cqw,.88rem); padding: 4px 5px; gap: 3px}
+  .sign .ordinal {display: none}
+  .sign .icon {height: 13px; width: 13px}
+}
+@container (max-width: 257px) {
+  .sign {font-size: .69rem; padding: 3px 4px}
+  .sign .icon {display: none}
+  .plot {min-width: 38px; min-height: 36px}
+}
+
+/* The route replaces the local clock while the reader is in the district. */
+.route-nav {
+  position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--base);
+  display: flex; align-items: center; height: 50px; gap: 22px; pointer-events: auto;
+}
+.journey[data-active="0"] .route-nav:not(:focus-within),
+.journey:has(.route-nav:focus-within) .drawing .location,
+.journey:not([data-active="0"]) .drawing .location {visibility: hidden}
+.route-map {
+  display: flex; align-items: center; gap: 8px; min-height: 44px;
+  font-size: 1rem; font-weight: 555; letter-spacing: -.03em;
+}
+.stops {display: flex; align-items: center; font: var(--caps); text-align: center}
+.stops a {
+  position: relative; display: grid; place-items: center; min-height: 50px;
+  width: clamp(78px,7.4vw,117px); color: var(--soft);
+}
+.stops a::before, .stops a::after {position: absolute; content: ""; top: 14px; transform: translateY(-50%)}
+.stops a::before {left: 0; right: 0; height: 1px; background: var(--rule)}
+.stops a.edge-start::before {left: 50%}
+.stops a.edge-end::before {right: 50%}
+.stops a::after {width: 9px; height: 9px; border: 1px solid var(--soft); border-radius: 50%; background: var(--paper)}
+.stops span {margin-top: 20px; max-width: 94%; white-space: nowrap; overflow: hidden; text-overflow: ellipsis}
+.stops a[aria-current] {color: var(--ink)}
+.stops a[aria-current]::after {width: 12px; height: 12px; border-color: var(--signal); background: var(--signal)}
+.stops a:hover::after {box-shadow: 0 0 0 3px var(--paper),0 0 0 4px var(--rust)}
+.route-map:hover, .stops a:hover {color: var(--rust)}
+.quick-next {max-width: min(27vw,460px)}
+.quick-next > span:first-child {flex-shrink: 0}
+.quick-next > span:last-child {overflow: hidden; text-overflow: ellipsis; white-space: nowrap}
+@media (max-width: 960px) {
+  .route-nav {gap: 10px}
+  .route-map span {display: none}
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .route-nav {height: 46px; left: 54%}
+  .route-map {width: 44px; justify-content: center}
+  .stops {display: none}
+  .quick-next {max-width: 45vw}
+  .journey[data-active="0"] .quick-next {max-width: 60vw}
+}
+@media (prefers-reduced-motion:no-preference) {
+  .plot::before {transition: box-shadow .16s}
+}
+
+/* A drawn plan, paired with a readable list in the order of the tour. */
+.city-map {
+  width: min(94vw,1340px); max-width: none; max-height: 94dvh; padding: 0;
+  overflow: auto; margin: auto;
+}
+.map-sheet {
+  padding: clamp(24px,4.1vw,68px); display: grid;
+  grid-template-columns: minmax(0,.85fr) minmax(0,1.15fr);
+  grid-template-areas: "heading heading" "list plan" "legend legend";
+  gap: clamp(17px,3.3svh,42px) clamp(30px,5.5vw,92px);
+}
+.map-heading, .map-legend {display: flex; justify-content: space-between; align-items: center; gap: 12px}
+.map-heading {grid-area: heading}
+.map-heading h2 {font-size: clamp(2.4rem,min(4.9vw,8svh),5rem)}
+.map-heading .dismiss {flex-shrink: 0}
+.map-legend {grid-area: legend; border-top: 1px solid var(--line); padding-top: 12px}
+.map-legend a, .map-legend button {
+  display: flex; align-items: center; gap: 11px; min-height: 42px;
+  font-weight: 550; letter-spacing: -.025em;
+}
+.map-legend a:hover {color: var(--rust)}
+.address-list, .map-window {min-width: 0; max-height: clamp(270px,55svh,614px); overflow: auto; overscroll-behavior: contain}
+.address-list {grid-area: list; align-self: center; scrollbar-width: thin}
+.address-list a {
+  position: relative; display: grid; align-items: center; outline-offset: -3px;
+  grid-template-columns: 2rem minmax(0,1fr) auto; gap: .7em;
+  padding: clamp(12px,2.35svh,26px) 6px; overflow-wrap: anywhere;
+}
+.address-list a + a {border-top: 1px solid var(--line)}
+.address-list a > span:first-child {font: var(--caps); color: var(--soft)}
+.address-list :is(small,strong) {display: block}
+.address-list strong {font-size: clamp(1.6rem,min(2.68vw,4.8svh),3rem); letter-spacing: -.047em; font-weight: 530; line-height: 1.05}
+.address-list small {color: var(--soft); font-size: clamp(.935rem,1.16vw,1.14rem); margin-top: 4px; letter-spacing: -.024em}
+.address-list :is(a.marked,a:hover,a:focus-visible) :is(strong,.icon,span:first-child) {color: var(--rust)}
+.address-list [aria-current] .icon-external {transform: rotate(45deg)}
+.map-window {
+  grid-area: plan; width: 100%; align-self: center; justify-self: center;
+  max-width: min(100%,67svh); scrollbar-width: thin; background-color: var(--panel);
+  background-image: radial-gradient(var(--line) .8px,transparent 1px);
+  background-size: 13px 13px; container-type: inline-size;
+}
+.map-grid {display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 5.8cqw; padding: 5.8cqw}
+.map-lot {display: grid; position: relative; color: var(--soft); line-height: 1}
+.map-lot svg {width: 100%; overflow: visible}
+.map-lot::before,.map-lot::after {
+  content: ""; position: absolute; pointer-events: none;
+  background: repeating-linear-gradient(90deg, var(--rule) 0 8px, transparent 8px 14px);
+}
+.map-lot::before {top: -2.9cqw; height: 1px; inset-inline: .1cqw}
+.map-lot::after {left: -2.9cqw; width: 1px; inset-block: .1cqw; background: repeating-linear-gradient(var(--rule) 0 8px, transparent 8px 14px)}
+.map-lot .curb {fill: var(--paper); stroke: var(--rule)}
+.map-lot .roof {fill: var(--panel)}
+.map-lot .focus {fill: var(--paper)}
+.map-lot .fine {opacity: .5}
+.map-lot span {
+  display: flex; gap: .6em; align-items: center; position: absolute; left: 8%; bottom: 11%; max-width: 86%;
+  background: var(--ink); color: var(--paper); padding: .55em .72em; overflow-wrap: anywhere;
+  font: 500 clamp(.7rem,2.5cqw,1rem)/1.1 var(--mono);
+}
+.map-lot span::before {content: ""; width: .45em; height: .45em; border: 1px solid; flex-shrink: 0}
+.map-lot:is(:hover,.marked,:focus-visible) {color: var(--rust)}
+.map-lot:is(:hover,.marked,:focus-visible) span {background: var(--signal); color: #121315}
+.map-lot:is(:hover,.marked,:focus-visible) .focus {fill: var(--signal)}
+.map-lot:is(:hover,.marked,:focus-visible) .curb {stroke: currentColor; stroke-width: 2}
+@media (max-width: 800px) {
+  .city-map {width: 100%; height: 100dvh; max-height: none}
+  .map-sheet {
+    display: flex; flex-direction: column; min-height: 100%; gap: 15px;
+    padding: 0 6% max(18px,env(safe-area-inset-bottom));
+  }
+  .map-heading {position: sticky; top: 0; z-index: 1; background: var(--paper); padding-block: max(14px,env(safe-area-inset-top)) 7px}
+  .map-heading h2 {font-size: clamp(1.6rem,6.63vw,2.8rem)}
+  .map-heading .dismiss {width: 42px; height: 42px}
+  .map-window {order: 1; width: 100%; max-width: 510px; max-height: min(78vw,50svh); overscroll-behavior: auto}
+  .address-list {order: 2; max-height: none; width: 100%; overflow: visible}
+  .address-list a {padding: 14px 0; grid-template-columns: 1.25rem 1fr auto}
+  .address-list strong {font-size: 1.47rem}
+  .address-list small {font-size: .88rem}
+  .map-legend {order: 3; margin-top: auto; padding-top: 7px}
+  .map-legend a {font-size: .94rem; gap: 8px}
+}
+@media (max-height: 540px) and (min-width: 801px) {
+  .city-map {height: 100dvh; max-height: none; width: 100%}
+  .map-sheet {padding-block: 14px}
+  .map-heading h2 {font-size: 1.9rem}
+  .address-list, .map-window {max-height: max(165px,100svh - 170px)}
+  .address-list a {padding-block: 10px}
+  .address-list strong {font-size: 1.35rem}
+}
+
+
+/* Block selection can also be performed without tapping a precise 3D target. */
+.model-stage canvas.over-block {cursor: pointer}
+.model-tools button.marked {color: var(--rust); border-color: currentColor}
+.model-places:has(+ .place-select) {display: none}
+.place-select {
+  font: inherit; font-weight: 550; color: var(--ink); background: var(--paper); cursor: pointer;
+  height: 46px; padding: 0 15px; border: 1px solid var(--rule); max-width: min(25vw,270px);
+}
+.still-stage {position: absolute; inset: 0 0 40px; overflow: hidden; pointer-events: none; container-type: size}
+.still-stage img {height: 100%}
+.still-stage img.plaza-detail {transform: scale(2.24); transform-origin: 60% 76%}
+.still-stage .diagram {width: min(100cqw,100cqh); position: relative; top: 50%; transform: translateY(-50%)}
+.model-stage:has(canvas:not([hidden])) .still-stage {display: none}
+.view-link {overflow-wrap: anywhere}
+@media (max-width: 1100px) {
+  .place-select {order: -1; max-width: 52%; margin-right: auto}
+  .model-tools:has(.place-select) .view-link {max-width: 42%}
+}
+@media (max-width: 760px), (max-width:1024px) and (orientation: portrait) {
+  .place-select {width: 100%; max-width: none}
+  .model-tools:has(.place-select) .view-link {max-width: 100%}
+  .model-places button {padding-inline: 3px}
+  .model-tools {min-width: 0}
+}
+
+
+/* A longer catalogue exposes its full map directly from the overview. */
+.route-map strong {display: none; font-weight: 550}
+.journey[data-expanded][data-active="0"] .route-nav {visibility: visible}
+.journey[data-expanded][data-active="0"] :is(.drawing .location,.stops,.route-map span) {display: none}
+.journey[data-expanded][data-active="0"] .route-map strong {display: inline}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  .journey[data-expanded][data-active="0"] .route-map strong {display: none}
+  .journey[data-expanded][data-active="0"] .quick-next {max-width: 45vw}
+}
+.elevation {aspect-ratio: 1; width: 100%; margin: auto}
+.elevation svg {width: 100%; height: 100%; stroke: var(--soft); stroke-width: .77}
+.elevation .survey {stroke: var(--faint); stroke-dasharray: 3 7; opacity: .6; fill: none}
+.elevation .wall {fill: var(--paper)}
+.elevation .shaded {fill: var(--line)}
+.elevation .slab {fill: var(--panel)}
+.elevation .pane {fill: var(--soft)}
+.elevation .shade-pane {fill: var(--ink)}
+.elevation .tape {fill: var(--signal); stroke: var(--rust)}
+.elevation .copper {fill: var(--rust); stroke: var(--rust)}
+html[data-theme="dark"] .elevation .wall {fill: #505963}
+html[data-theme="dark"] .elevation .slab {fill: #646e79}
+html[data-theme="dark"] .elevation .shaded {fill: #353b42}
+html[data-theme="dark"] .elevation .pane {fill: #ffdfb5}
+html[data-theme="dark"] .elevation .shade-pane {fill: #e89b5c}
+html[data-theme="dark"] .elevation .tape {fill: #ff652c}
+html[data-theme="dark"] .elevation .copper {fill: #d34204}
+.sequence .elevation {position: absolute; inset: 0}
+.sequence:has(.elevation.show) {mask-image: none; mix-blend-mode: normal}
+.still-stage .elevation {width: min(100cqw,100cqh); position: relative; top: 50%; transform: translateY(-50%)}
+@media (min-width: 1025px), (min-width:761px) and (orientation:landscape) {
+  html:not(.has-world) .panel > :is(.diagram,.elevation) {position:absolute; width: 53%; top:50%; left:44%; transform:translateY(-50%)}
+}
+

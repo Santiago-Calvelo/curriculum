@@ -15,7 +15,7 @@
     "date": "Proyecto personal",
     "subtitle": "Un asistente en el escritorio",
     "intro": "Con NAVI exploro la programación de sistemas en Rust. Es un asistente visual de escritorio para Windows. Mi objetivo es minimizar su consumo de recursos en reposo.",
-    "image": "Detalle de una placa con un procesador, módulos de memoria y disipadores.",
+    "image": "Laboratorio con un procesador, módulos de memoria y disipadores en el techo.",
     "story": "En el backend suelo pensar en lo que cuesta atender una solicitud. En el escritorio me pregunto cuántos recursos necesita una aplicación que queda abierta entre una interacción y la siguiente.",
     "choice": {
       "name": "Dos momentos de una aplicación nativa",
@@ -54,7 +54,7 @@
     "date": "Personal project",
     "subtitle": "A desktop companion",
     "intro": "NAVI is a visual desktop assistant for Windows and my way of exploring systems programming in Rust. My goal is to keep resource use low while it’s idle.",
-    "image": "A close look at a circuit board with a processor, memory modules and heat sinks.",
+    "image": "A lab with a rooftop circuit board, processor, memory modules and heat sinks.",
     "story": "On the backend I often think about the cost of handling a request. On the desktop I ask a different question. How many resources does an application need to stay open between interactions?",
     "choice": {
       "name": "Two states of a native application",

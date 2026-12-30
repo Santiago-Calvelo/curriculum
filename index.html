@@ -15,7 +15,7 @@
   <meta property="og:image:type" content="image/png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
-  <meta property="og:image:alt" content="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja.">
+  <meta property="og:image:alt" content="Ciudad en miniatura con una fábrica, un escenario, un laboratorio de computación y una plaza con el Obelisco.">
   <meta name="twitter:card" content="summary_large_image">
   
   <link rel="alternate" hreflang="es" href="./index.html">
@@ -30,6 +30,7 @@
     l.href='./assets/world/'+(t==='dark'?'night/':'')+(matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)').matches?'overview-m.webp':'overview.webp');
     d.head.append(l)})()</script>
   <link rel="stylesheet" href="./assets/site.css">
+  <link rel="stylesheet" href="./assets/city.css">
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Santiago Calvelo Falduti","jobTitle":"Backend Engineer","email":"mailto:scalvelo15@gmail.com","sameAs":["https://www.linkedin.com/in/santiago-calvelo-falduti-4a78913b3/","https://github.com/Santiago-Calvelo"],"homeLocation":{"@type":"City","name":"Buenos Aires, Argentina"},"knowsAbout":["Node.js","TypeScript","DevOps","SQL Server","PostgreSQL","Rust"],"worksFor":{"@type":"Organization","name":"CEARCA S.A."}}</script>
   <script src="./assets/world/index.js" defer></script>
   <script src="./assets/frames.js" defer></script>
@@ -45,13 +46,10 @@
 <path d="m1 18.4 8.6 4.65L1 27.7Zm48 0-8.55 4.65L49 27.7Z"/>
 </svg></a>
       <nav id="navigation" aria-label="Navegación principal">
-        <a href="#home" aria-current="location">Inicio</a><a href="#cearca">Proyectos</a>
-        <div class="directory">
-          <button class="directory-toggle" type="button" aria-controls="project-index" aria-expanded="false" aria-label="Índice de proyectos" title="Índice de proyectos"><svg class="icon icon-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></button>
-          <div class="menu-projects" id="project-index" role="group" aria-label="Índice de proyectos">
-            <a href="#cearca"><span>01</span><b>CEARCA</b><small>Trazabilidad de producción</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="#sage"><span>02</span><b>SAGE</b><small>Del QR al mapa del evento</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="#navi"><span>03</span><b>NAVI</b><small>Un asistente en el escritorio</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
-          </div>
-        </div><a href="#about">Sobre mí</a><a href="#contact">Contacto</a>
+        <a href="#home" aria-current="location">Inicio</a>
+        <a href="#cearca" class="directory-toggle" data-open-map>Proyectos<svg class="icon icon-map" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5.5 8 3l8 2.5L22 3v15.5L16 21l-8-2.5L2 21ZM8 3v15.5M16 5.5V21"/></svg></a>
+        <a href="#about">Sobre mí</a>
+        <a href="#contact">Contacto</a>
         <a class="menu-language" lang="en" hreflang="en" data-locale href="en/index.html">Read in English</a>
       </nav>
       <div class="utilities">
@@ -76,21 +74,55 @@
     <div class="drawing">
       <div class="plate">
         <div class="projection" aria-hidden="true"></div>
-        <div class="sequence" data-sequence data-folder="./assets/world/" role="img" aria-label="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja."></div>
-        <nav class="callouts" aria-label="Niveles de la maqueta">
-          <a class="point point-1" href="#cearca" aria-label="01 · CEARCA">
-            <span class="leader"></span><span class="point-index">01</span><span class="tip">CEARCA</span>
-          </a><a class="point point-2" href="#sage" aria-label="02 · SAGE">
-            <span class="leader"></span><span class="point-index">02</span><span class="tip">SAGE</span>
-          </a><a class="point point-3" href="#navi" aria-label="03 · NAVI">
-            <span class="leader"></span><span class="point-index">03</span><span class="tip">NAVI</span>
-          </a>
+        <div class="sequence" data-sequence data-folder="./assets/world/" role="img" aria-label="Ciudad en miniatura con una fábrica, un escenario, un laboratorio de computación y una plaza con el Obelisco."></div>
+        <nav class="callouts" aria-label="Lugares de la ciudad">
+          <div class="marker">
+    <svg aria-hidden="true" class="leader" viewBox="0 0 1000 1000" fill="none">
+      <path d="M200 155V215L424 384"/><path d="M200 155V215L424 384"/>
+    </svg>
+    <a class="point point-1" href="#cearca"
+       style="left:20%;top:15.5%;--dx:22.40cqw;--dy:22.90cqw">
+      <span class="plot" aria-hidden="true"></span>
+      <span class="sign"><span class="ordinal">01</span>CEARCA</span>
+    </a>
+  </div><div class="marker">
+    <svg aria-hidden="true" class="leader" viewBox="0 0 1000 1000" fill="none">
+      <path d="M865 245V305L709 452"/><path d="M865 245V305L709 452"/>
+    </svg>
+    <a class="point point-2" href="#sage"
+       style="left:86.5%;top:24.5%;--dx:-15.60cqw;--dy:20.70cqw">
+      <span class="plot" aria-hidden="true"></span>
+      <span class="sign"><span class="ordinal">02</span>SAGE</span>
+    </a>
+  </div><div class="marker">
+    <svg aria-hidden="true" class="leader" viewBox="0 0 1000 1000" fill="none">
+      <path d="M120 770V710L301 517"/><path d="M120 770V710L301 517"/>
+    </svg>
+    <a class="point point-3" href="#navi"
+       style="left:12%;top:77%;--dx:18.10cqw;--dy:-25.30cqw">
+      <span class="plot" aria-hidden="true"></span>
+      <span class="sign"><span class="ordinal">03</span>NAVI</span>
+    </a>
+  </div>
+          <div class="marker">
+    <svg aria-hidden="true" class="leader" viewBox="0 0 1000 1000" fill="none">
+      <path d="M825 828V768L551 647"/><path d="M825 828V768L551 647"/>
+    </svg>
+    <a class="point point-about" href="#about"
+       style="left:82.5%;top:82.8%;--dx:-27.40cqw;--dy:-18.10cqw">
+      <span class="plot" aria-hidden="true"></span>
+      <span class="sign"><svg class="icon icon-pin" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20 10c0 5.3-8 12-8 12S4 15.3 4 10a8 8 0 1 1 16 0ZM15 10a3 3 0 1 1-6 0 3 3 0 1 1 6 0Z"/></svg>Sobre mí</span>
+    </a>
+  </div>
         </nav>
       </div>
-      <nav class="floors" aria-label="Ir a un proyecto">
-        <a href="#home" aria-current="location"><span class="floor-name">Inicio</span><span>00</span></a><a href="#cearca"><span class="floor-name">CEARCA</span><span>01</span></a><a href="#sage"><span class="floor-name">SAGE</span><span>02</span></a><a href="#navi"><span class="floor-name">NAVI</span><span>03</span></a>
+      <nav class="route-nav" aria-label="Recorrido de proyectos">
+        <button type="button" class="route-map" data-open-map aria-haspopup="dialog" aria-controls="city-map" aria-label="Mapa de proyectos"><svg class="icon icon-map" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M2 5.5 8 3l8 2.5L22 3v15.5L16 21l-8-2.5L2 21ZM8 3v15.5M16 5.5V21"/></svg><span>Mapa</span></button>
+        <div class="stops">
+          <a href="#cearca" data-stop="1" title="CEARCA"><span>CEARCA</span></a><a href="#sage" data-stop="2" title="SAGE"><span>SAGE</span></a><a href="#navi" data-stop="3" title="NAVI"><span>NAVI</span></a>
+        </div>
       </nav>
-      <a class="quick-next" href="#cearca" data-next="Siguiente" data-end="Sobre mí"><span><svg class="icon icon-down" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span><span>Explorar proyectos</span></a>
+      <a class="quick-next" href="#cearca" data-next="Siguiente" data-end="Sobre mí"><span><svg class="icon icon-down" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span><span>Recorrer la ciudad</span></a>
       <button class="inspect" type="button" data-inspect aria-haspopup="dialog">
         <svg class="icon icon-cube" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.6 22 7v10L12 22.4 2 17V7L12 1.6ZM2 7l10 5.4L22 7M12 12.4v10"/></svg><span>Ver en 3D</span>
       </button>
@@ -104,16 +136,16 @@
     </div>
     <picture class="day" data-poster="overview">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/overview-m.webp" width="768" height="832">
-    <img src="./assets/world/overview.webp" width="1664" height="1664" alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." loading="lazy" decoding="async">
+    <img src="./assets/world/overview.webp" width="1664" height="1664" alt="Ciudad en miniatura con una fábrica, un escenario, un laboratorio de computación y una plaza con el Obelisco." loading="lazy" decoding="async">
   </picture><picture class="night" data-poster="overview">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/overview-m.webp" width="768" height="832">
-    <img src="./assets/world/night/overview.webp" width="1664" height="1664" alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." loading="lazy" decoding="async">
+    <img src="./assets/world/night/overview.webp" width="1664" height="1664" alt="Ciudad en miniatura con una fábrica, un escenario, un laboratorio de computación y una plaza con el Obelisco." loading="lazy" decoding="async">
   </picture>
-    <a href="#cearca" class="explore"><span><svg class="icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span>Explorar proyectos</a>
+    <a href="#cearca" class="explore"><span><svg class="icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span>Recorrer la ciudad</a>
     <span class="location"><svg class="icon icon-globe" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.6 4.2 5.6 15.8 0 20-5.6-4.2-5.6-15.8 0-20Z"/></svg>Buenos Aires, Argentina<span class="clock" hidden><span aria-hidden="true">/</span>
     <time aria-label="Hora local en Buenos Aires"></time></span></span>
   </section>
-        <article class="panel project" id="cearca" data-panel data-from="home" data-shadow="-10" aria-labelledby="title-cearca" tabindex="-1">
+        <article class="panel project" id="cearca" data-panel data-from="home" aria-labelledby="title-cearca" tabindex="-1">
     <div class="chapter">
       <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>01<span>/</span>Experiencia profesional</div>
       <h2 id="title-cearca">CEARCA</h2>
@@ -150,14 +182,14 @@
     </div>
     <picture class="day" data-poster="cearca">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/cearca-m.webp" width="768" height="832">
-    <img src="./assets/world/cearca.webp" width="1664" height="1664" alt="Planta industrial en corte con bobinas y una zona de despacho." loading="lazy" decoding="async">
+    <img src="./assets/world/cearca.webp" width="1664" height="1664" alt="Fábrica de techos en dientes de sierra, con bobinas y una zona de despacho." loading="lazy" decoding="async">
   </picture><picture class="night" data-poster="cearca">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/cearca-m.webp" width="768" height="832">
-    <img src="./assets/world/night/cearca.webp" width="1664" height="1664" alt="Planta industrial en corte con bobinas y una zona de despacho." loading="lazy" decoding="async">
+    <img src="./assets/world/night/cearca.webp" width="1664" height="1664" alt="Fábrica de techos en dientes de sierra, con bobinas y una zona de despacho." loading="lazy" decoding="async">
   </picture>
     <a class="advance" href="#sage"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>SAGE</a>
   </article>
-<article class="panel project" id="sage" data-panel data-from="cearca" data-shadow="-12" aria-labelledby="title-sage" tabindex="-1">
+<article class="panel project" id="sage" data-panel data-from="cearca" aria-labelledby="title-sage" tabindex="-1">
     <div class="chapter">
       <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>02<span>/</span>Proyecto académico</div>
       <h2 id="title-sage">SAGE</h2>
@@ -273,7 +305,7 @@
   </picture>
     <a class="advance" href="#navi"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>NAVI</a>
   </article>
-<article class="panel project" id="navi" data-panel data-from="sage" data-shadow="-8" aria-labelledby="title-navi" tabindex="-1">
+<article class="panel project" id="navi" data-panel data-from="sage" aria-labelledby="title-navi" tabindex="-1">
     <div class="chapter">
       <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>03<span>/</span>Proyecto personal</div>
       <h2 id="title-navi">NAVI</h2>
@@ -310,10 +342,10 @@
     </div>
     <picture class="day" data-poster="navi">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/navi-m.webp" width="768" height="832">
-    <img src="./assets/world/navi.webp" width="1664" height="1664" alt="Detalle de una placa con un procesador, módulos de memoria y disipadores." loading="lazy" decoding="async">
+    <img src="./assets/world/navi.webp" width="1664" height="1664" alt="Laboratorio con un procesador, módulos de memoria y disipadores en el techo." loading="lazy" decoding="async">
   </picture><picture class="night" data-poster="navi">
     <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/navi-m.webp" width="768" height="832">
-    <img src="./assets/world/night/navi.webp" width="1664" height="1664" alt="Detalle de una placa con un procesador, módulos de memoria y disipadores." loading="lazy" decoding="async">
+    <img src="./assets/world/night/navi.webp" width="1664" height="1664" alt="Laboratorio con un procesador, módulos de memoria y disipadores en el techo." loading="lazy" decoding="async">
   </picture>
     <a class="advance" href="#about"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>Sobre mí</a>
   </article>
@@ -358,24 +390,108 @@
       </div>
     </div>
   </footer>
+  <dialog id="city-map" class="city-map" aria-labelledby="map-title">
+    <div class="map-sheet">
+      <div class="map-heading">
+        <h2 id="map-title">Mapa de proyectos</h2>
+        <button type="button" class="dismiss" data-close-dialog aria-label="Cerrar" autofocus><svg class="icon icon-close" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+      </div>
+      <nav class="address-list" id="project-index" aria-labelledby="map-title"><a href="#cearca" data-address="cearca">
+    <span>01</span>
+    <span><strong>CEARCA</strong><small>Trazabilidad de producción</small></span><svg class="icon icon-external" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+  </a><a href="#sage" data-address="sage">
+    <span>02</span>
+    <span><strong>SAGE</strong><small>Del QR al mapa del evento</small></span><svg class="icon icon-external" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+  </a><a href="#navi" data-address="navi">
+    <span>03</span>
+    <span><strong>NAVI</strong><small>Un asistente en el escritorio</small></span><svg class="icon icon-external" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+  </a><a href="#about" data-address="about">
+    <span><svg class="icon icon-globe" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.6 4.2 5.6 15.8 0 20-5.6-4.2-5.6-15.8 0-20Z"/></svg></span>
+    <span><strong>Sobre mí</strong><small>Buenos Aires, Argentina</small></span><svg class="icon icon-external" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg>
+  </a></nav>
+      <div class="map-window">
+        <div class="map-grid"><a href="#cearca" class="map-lot" tabindex="-1" data-lot="cearca" aria-label="CEARCA">
+    <svg viewBox="0 0 238 176" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 9l9-9H229l9 9V167l-9 9H9l-9-9Z" class="curb"/>
+      <g class="footprint"><path class="roof" d="M30 27H203V120H30Z"/>
+    <path d="M147 26v94M153 34h42v79h-42zM209 67h8v72h-56v-8h48Z"/>
+    <path d="M36 34h106v19h-106ZM36 61h106v19h-106ZM36 88h106v19h-106Z"/><path d="M36 56h106v3h-106ZM36 83h106v3h-106ZM36 110h106v3h-106Z"/>
+    <path class="fine" d="M39 34v19m0 8v19m0 8v19M44 34v19m0 8v19m0 8v19M49 34v19m0 8v19m0 8v19M54 34v19m0 8v19m0 8v19M59 34v19m0 8v19m0 8v19M64 34v19m0 8v19m0 8v19M69 34v19m0 8v19m0 8v19M74 34v19m0 8v19m0 8v19M79 34v19m0 8v19m0 8v19M84 34v19m0 8v19m0 8v19M89 34v19m0 8v19m0 8v19M94 34v19m0 8v19m0 8v19M99 34v19m0 8v19m0 8v19M104 34v19m0 8v19m0 8v19M109 34v19m0 8v19m0 8v19M114 34v19m0 8v19m0 8v19M119 34v19m0 8v19m0 8v19M124 34v19m0 8v19m0 8v19M129 34v19m0 8v19m0 8v19M134 34v19m0 8v19m0 8v19M139 34v19m0 8v19m0 8v19"/>
+    <g transform="translate(174 54)"><circle r="15"/><circle r="12"/>
+      <circle r="3"/><path d="M0 -3L3 -11" transform="rotate(0)"/><path d="M0 -3L3 -11" transform="rotate(60)"/><path d="M0 -3L3 -11" transform="rotate(120)"/><path d="M0 -3L3 -11" transform="rotate(180)"/><path d="M0 -3L3 -11" transform="rotate(240)"/><path d="M0 -3L3 -11" transform="rotate(300)"/></g><g transform="translate(174 92)"><circle r="15"/><circle r="12"/>
+      <circle r="3"/><path d="M0 -3L3 -11" transform="rotate(0)"/><path d="M0 -3L3 -11" transform="rotate(60)"/><path d="M0 -3L3 -11" transform="rotate(120)"/><path d="M0 -3L3 -11" transform="rotate(180)"/><path d="M0 -3L3 -11" transform="rotate(240)"/><path d="M0 -3L3 -11" transform="rotate(300)"/></g>
+    <circle class="focus" cx="40" cy="28" r="12"/><circle cx="40" cy="28" r="7"/>
+    <circle cx="70" cy="24" r="6"/><circle cx="85" cy="24" r="6"/><circle cx="100" cy="24" r="6"/>
+    <path d="M31 126h13v14h-13ZM48 126h13v14h-13ZM65 126h13v14h-13ZM82 126h13v14h-13ZM99 126h13v14h-13Z"/><path d="M132 120v26h25v-26"/></g>
+    </svg>
+    <span>CEARCA</span>
+  </a><a href="#sage" class="map-lot" tabindex="-1" data-lot="sage" aria-label="SAGE">
+    <svg viewBox="0 0 238 176" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 9l9-9H229l9 9V167l-9 9H9l-9-9Z" class="curb"/>
+      <g class="footprint"><path class="roof" d="M59 26h113v47H59zM22 48h34v83H22zM186 36h24v91h-24Z"/>
+    <path d="M63 31h105v5h-105ZM63 41h105v5h-105ZM63 51h105v5h-105ZM63 61h105v5h-105Z"/><path d="M25 52h27v2h-27ZM25 58h27v2h-27ZM25 64h27v2h-27ZM25 70h27v2h-27ZM25 76h27v2h-27ZM25 82h27v2h-27ZM25 88h27v2h-27ZM25 94h27v2h-27ZM25 100h27v2h-27ZM25 106h27v2h-27ZM25 112h27v2h-27ZM25 118h27v2h-27ZM25 124h27v2h-27Z"/>
+    <path d="M188 39h19v2h-19ZM188 44h19v2h-19ZM188 49h19v2h-19ZM188 54h19v2h-19ZM188 59h19v2h-19ZM188 64h19v2h-19ZM188 69h19v2h-19ZM188 74h19v2h-19ZM188 79h19v2h-19ZM188 84h19v2h-19Z"/>
+    <path d="M101 74h32v8h-32zM101 78h32M63 30v84h106V30M186 94h24v33h-24Z"/>
+    <path class="fine" d="M60 88h112m-112 4h112m-112 4h112M68 147v17m97-17v17"/>
+    <path class="focus" d="M71 107h90v40H71Z"/><path d="M72 116h6v22h-6ZM92 116h6v22h-6ZM112 116h6v22h-6ZM132 116h6v22h-6ZM152 116h6v22h-6Z"/>
+    <path d="M81 131l4 -5 4 5m-4-5v10"/><path d="M101 131l4 -5 4 5m-4-5v10"/><path d="M121 131l4 -5 4 5m-4-5v10"/><path d="M141 131l4 -5 4 5m-4-5v10"/></g>
+    </svg>
+    <span>SAGE</span>
+  </a><a href="#navi" class="map-lot" tabindex="-1" data-lot="navi" aria-label="NAVI">
+    <svg viewBox="0 0 238 176" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 9l9-9H229l9 9V167l-9 9H9l-9-9Z" class="curb"/>
+      <g class="footprint"><path class="roof" d="M18 20h204v130H18z"/><path d="M24 26h12v13h-12ZM24 43h12v13h-12ZM24 60h12v13h-12ZM24 77h12v13h-12ZM24 94h12v13h-12ZM24 111h12v13h-12ZM24 128h12v13h-12Z"/>
+    <path class="focus" d="M57 52h74v66H57z"/><path d="M64 59h60v52H64Z"/>
+    <path d="M69 63h3v44h-3ZM76 63h3v44h-3ZM83 63h3v44h-3ZM90 63h3v44h-3ZM97 63h3v44h-3ZM104 63h3v44h-3ZM111 63h3v44h-3ZM118 63h3v44h-3Z"/><path d="M144 36h8v90h-8ZM157 36h8v90h-8ZM170 36h8v90h-8ZM183 36h8v90h-8Z"/><path d="M198 35h14v18h-14ZM198 57h14v18h-14ZM198 79h14v18h-14ZM198 101h14v18h-14ZM198 123h14v18h-14Z"/>
+    <path d="M52 25h19v14h-19ZM73 25h19v14h-19ZM94 25h19v14h-19ZM115 25h19v14h-19Z"/><path d="M53 128h11v12h-11ZM67 128h11v12h-11ZM81 128h11v12h-11ZM95 128h11v12h-11ZM109 128h11v12h-11ZM123 128h11v12h-11Z"/>
+    <path class="fine" d="M40 62h17m74 0h11M40 66h17m74 0h11M40 70h17m74 0h11M40 74h17m74 0h11M40 78h17m74 0h11M40 82h17m74 0h11M40 86h17m74 0h11M40 90h17m74 0h11M40 94h17m74 0h11M40 98h17m74 0h11M40 102h17m74 0h11M40 106h17m74 0h11M40 110h17m74 0h11M68 41v10m0 68v8M72 41v10m0 68v8M76 41v10m0 68v8M80 41v10m0 68v8M84 41v10m0 68v8M88 41v10m0 68v8M92 41v10m0 68v8M96 41v10m0 68v8M100 41v10m0 68v8M104 41v10m0 68v8M108 41v10m0 68v8M112 41v10m0 68v8M116 41v10m0 68v8"/>
+    <path d="M44 145v13h25m69-14h56"/></g>
+    </svg>
+    <span>NAVI</span>
+  </a><a href="#about" class="map-lot" tabindex="-1" data-lot="about" aria-label="Sobre mí">
+    <svg viewBox="0 0 238 176" fill="none" stroke="currentColor" aria-hidden="true">
+      <path d="M0 9l9-9H229l9 9V167l-9 9H9l-9-9Z" class="curb"/>
+      <g class="footprint"><path d="M8 12l221 148m0-148L8 160M8 86h221M118 6v160" stroke-dasharray="4 3"/>
+    <g transform="translate(118 86) rotate(0)">
+      <path class="roof" d="M-37 -72h74v19L0 -30l-37-23Z"/>
+      <circle cx="-28" cy="-58" r="5"/><circle cx="-14" cy="-58" r="5"/><circle cx="0" cy="-58" r="5"/><circle cx="14" cy="-58" r="5"/><circle cx="28" cy="-58" r="5"/></g><g transform="translate(118 86) rotate(90)">
+      <path class="roof" d="M-37 -72h74v19L0 -30l-37-23Z"/>
+      <circle cx="-28" cy="-58" r="5"/><circle cx="-14" cy="-58" r="5"/><circle cx="0" cy="-58" r="5"/><circle cx="14" cy="-58" r="5"/><circle cx="28" cy="-58" r="5"/></g><g transform="translate(118 86) rotate(180)">
+      <path class="roof" d="M-37 -72h74v19L0 -30l-37-23Z"/>
+      <circle cx="-28" cy="-58" r="5"/><circle cx="-14" cy="-58" r="5"/><circle cx="0" cy="-58" r="5"/><circle cx="14" cy="-58" r="5"/><circle cx="28" cy="-58" r="5"/></g><g transform="translate(118 86) rotate(270)">
+      <path class="roof" d="M-37 -72h74v19L0 -30l-37-23Z"/>
+      <circle cx="-28" cy="-58" r="5"/><circle cx="-14" cy="-58" r="5"/><circle cx="0" cy="-58" r="5"/><circle cx="14" cy="-58" r="5"/><circle cx="28" cy="-58" r="5"/></g>
+    <circle class="focus" cx="118" cy="86" r="27"/><circle cx="118" cy="86" r="22"/>
+    <path d="M110 78h16v16h-16ZM110 78l16 16m0-16l-16 16"/></g>
+    </svg>
+    <span>Sobre mí</span>
+  </a></div>
+      </div>
+      <div class="map-legend">
+        <a href="#home"><svg class="icon icon-left" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Ir al inicio</a>
+        <a href="#contact">Contacto <svg class="icon icon-right" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      </div>
+    </div>
+  </dialog>
   <dialog id="case-dialog" class="case-dialog">
     <div class="dialog-shell"><button type="button" class="dismiss" data-close-dialog aria-label="Cerrar" autofocus><svg class="icon icon-close" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button><div data-slot></div></div>
   </dialog>
   <dialog id="viewer" class="viewer-dialog" aria-labelledby="view-title" data-model="./assets/world/model.js">
     <div class="model-room">
       <button type="button" class="dismiss" data-close-dialog aria-label="Cerrar" autofocus><svg class="icon icon-close" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
-      <h2 id="view-title">Explorar la maqueta</h2>
+      <h2 id="view-title">Ciudad en 3D</h2>
       <div class="model-stage">
-        <img data-fallback alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." hidden>
-        <canvas tabindex="0" role="img" aria-label="Maqueta interactiva. Usá las flechas para girar y las teclas más y menos para cambiar el zoom."></canvas>
-        <p class="view-status" role="status" data-ready="Arrastrá para girar o usá las flechas del teclado." data-unavailable="Vista estática. Podés elegir un nivel para verlo en detalle.">Preparando la vista 3D…</p>
+        <div class="still-stage"><img data-fallback alt="Ciudad en miniatura con una fábrica, un escenario, un laboratorio de computación y una plaza con el Obelisco." hidden></div>
+        <canvas tabindex="0" role="img" aria-label="Ciudad interactiva. Usá las flechas para girar, más y menos para cambiar el zoom. También podés elegir un lugar con los botones." hidden></canvas>
+        <p class="view-status" role="status" data-ready="Elegí una manzana o arrastrá para girar la ciudad." data-inspect-label="Arrastrá o usá las flechas para girar. Con + y − cambiás el zoom." data-unavailable="Vista estática. Elegí un lugar para ver su imagen.">Preparando la vista 3D…</p>
       </div>
       <div class="model-tools">
-        <div class="model-levels" role="group" aria-label="Niveles de la maqueta">
-          <button type="button" data-floor="0" data-project="home" aria-pressed="true">Vista general</button><button type="button" data-floor="1" data-project="cearca" aria-pressed="false">CEARCA</button><button type="button" data-floor="2" data-project="sage" aria-pressed="false">SAGE</button><button type="button" data-floor="3" data-project="navi" aria-pressed="false">NAVI</button>
+        <div class="model-places" role="group" aria-label="Lugares de la ciudad">
+          <button type="button" data-block="0" data-project="home" aria-pressed="true">Ciudad</button><button type="button" data-block="1" data-project="cearca" aria-pressed="false">CEARCA</button><button type="button" data-block="2" data-project="sage" aria-pressed="false">SAGE</button><button type="button" data-block="3" data-project="navi" aria-pressed="false">NAVI</button><button type="button" data-block="4" data-project="about" aria-pressed="false">Plaza</button>
         </div>
+        
         <div class="orbit"><button type="button" data-view="left" aria-label="Girar a la izquierda" title="Girar a la izquierda"><svg class="icon icon-left" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button type="button" data-view="right" aria-label="Girar a la derecha" title="Girar a la derecha"><svg class="icon icon-right" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><button type="button" data-view="up" aria-label="Ver desde arriba" title="Ver desde arriba"><svg class="icon icon-up" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button type="button" data-view="down" aria-label="Bajar la cámara" title="Bajar la cámara"><svg class="icon icon-down" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button type="button" data-view="zoomOut" aria-label="Alejar" title="Alejar"><svg class="icon icon-minus" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18"/></svg></button><button type="button" data-view="zoomIn" aria-label="Acercar" title="Acercar"><svg class="icon icon-plus" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></button><button type="button" data-view="reset" aria-label="Restablecer vista" title="Restablecer vista"><svg class="icon icon-reset" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></svg></button></div>
-        <a class="view-link" href="#home" data-label="Ir al proyecto">Ir al inicio <svg class="icon icon-right" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+        <a class="view-link" href="#home" data-label="Ir a" data-about="Sobre mí">Ir al inicio <svg class="icon icon-right" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
       </div>
     </div>
   </dialog>

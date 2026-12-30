@@ -8,12 +8,12 @@ export default {
   navName: 'Main navigation', skip: 'Skip to content', home: 'Back to the start',
   menu: 'Menu', closeMenu: 'Close menu', cv: 'Download CV', pdf: 'in English, PDF',
   here: 'Local time in Buenos Aires', place: 'Buenos Aires, Argentina',
-  explore: 'Explore projects', sample: 'Illustrative example', detail: 'View case',
-  detailsEnd: 'Back to the tour', projectNav: 'Model levels', floorNav: 'Go to a project', theme: 'Dark mode', next: 'Next',
-  close: 'Close', technologies: 'Technologies', view: 'View in 3D', index: 'Overview',
-  modelAlt: 'An architectural model of a factory floor, an event entrance and a computer board joined by orange cables.',
+  explore: 'Tour the city', sample: 'Illustrative example', detail: 'View case',
+  detailsEnd: 'Back to the tour', projectNav: 'Places in the city', route: 'Project route', theme: 'Dark mode', next: 'Next',
+  close: 'Close', technologies: 'Technologies', view: 'View in 3D', index: 'City', map: 'Map', plaza: 'Plaza',
+  modelAlt: 'A miniature city with a factory, a concert venue, a computer lab and a plaza with the Buenos Aires Obelisk.',
   projects: projectsFor('en'),
-  directory: 'Project index',
+  directory: 'Project map', allProjects: 'View all {} projects',
   profile: 'About me',
   bio: [
     'I’m Santiago, a backend engineer based in Buenos Aires. I like to start with a question someone needs to answer at work. On the factory floor it was as concrete as finding out what stood between an order and its delivery.',
@@ -37,10 +37,10 @@ export default {
   contact: 'Contact', write: 'Email me', top: 'Back to top',
   copy: 'Copy email', copied: 'Email copied', copyFail: 'Select the address to copy it',
   viewer: {
-    title: 'Explore the model', rotate: 'Drag to rotate or use the arrow keys.',
+    title: 'City in 3D', rotate: 'Select a block or drag to rotate the city.', inspect: 'Drag or use the arrow keys to rotate. Press + or − to zoom.',
     zoomIn: 'Zoom in', zoomOut: 'Zoom out', reset: 'Reset view', left: 'Rotate left',
-    right: 'Rotate right', up: 'View from above', down: 'Lower camera', open: 'Go to project',
-    loading: 'Preparing the 3D view…', unavailable: 'Static view. Choose a level to see it in detail.',
-    canvas: 'Interactive model. Use the arrow keys to rotate and the plus and minus keys to zoom.'
+    right: 'Rotate right', up: 'View from above', down: 'Lower camera', open: 'Go to',
+    loading: 'Preparing the 3D view…', unavailable: 'Static view. Choose a place to see its image.',
+    canvas: 'Interactive city. Use arrow keys to rotate, plus and minus to zoom, or the buttons to choose a place.'
   }
 }

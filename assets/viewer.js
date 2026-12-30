@@ -22,7 +22,7 @@
     const bytes = await new Response(stream).arrayBuffer()
     const [signature, count, ...layers] = new Uint32Array(bytes,0,7)
     const indexStart = 28 + 12 * count
-    if (signature !== 0x31464353 || indexStart + layers.reduce((a,b)=>a+b*4,0) !== bytes.byteLength) {
+    if (signature !== 0x32464353 || indexStart + layers.reduce((a,b)=>a+b*4,0) !== bytes.byteLength) {
       throw new Error('Invalid SCF mesh')
     }
     return {
@@ -32,11 +32,103 @@
     }
   }
 
+  // Entries added to the catalogue receive plots on the next street, in
+  // the same two-column order as the plan. Mesh coordinates stay local to
+  // the lot so a long street never runs out of signed 16-bit positions.
+  function extendCity(mesh, controls) {
+    const blocks = [
+      [1,-7.35,6.1,1.93],[2,7.35,6.1,1.1],[3,-7.35,-6.1,1.89],
+      [4,7.35,-6.1,1.36],[0,0,0,0]
+    ]
+    const extras = controls.filter(place=>Number(place.dataset.block)>4)
+    const rows = Math.ceil(extras.length / 2)
+    mesh.blocks = blocks
+    mesh.extension = rows ? 12.2*rows+1.46 : 0
+    if (!rows) return
+
+    const vertices = [], indices = []
+    const start = mesh.vertices.length / 12
+    const enamel = 0xe2e5e6, steel = 0x687078, concrete = 0xc9cccb
+    const orange = 0xfe5c0e, dark = 0x282d32, glass=0x41494f, window=0x7c8587
+    const directions = [[1,2,0],[2,0,1],[0,1,2]]
+    function box(x,y,z,w,d,h,color) {
+      const center=[x,y,z], half=[w/2,d/2,h/2]
+      for (const [u,v,axis] of directions) for (const side of [-1,1]) {
+        const first = start + vertices.length / 12
+        for (const [a,b] of [[-1,-1],[1,-1],[1,1],[-1,1]]) {
+          const point=[...center],normal=[0,0,0]
+          point[u]+=half[u]*a*side
+          point[v]+=half[v]*b
+          point[axis]+=half[axis]*side
+          normal[axis]=side*127
+          for (const p of point) {
+            const n=Math.round(p*1024)
+            vertices.push(n&255,(n>>8)&255)
+          }
+          vertices.push(...normal,color>>16,(color>>8)&255,color&255)
+        }
+        indices.push(first,first+1,first+2,first,first+2,first+3)
+      }
+    }
+    let previous=0
+    for (const [n,place] of extras.entries()) {
+      const roofs=JSON.parse(place.dataset.roofs)
+      const x = n%2 ? 7.35 : -7.35
+      const y = -19.76-Math.floor(n/2)*12.2
+      const height = Math.max(...roofs.map(roof=>roof[4]))
+      blocks.push([Number(place.dataset.block),x,y,height*.32])
+      // Pavement, street markings, entry plaza and external services.
+      box(0,0,-.72,14.7,12.2,1.23,0x787f82)
+      box(0,0,-.045,12.47,9.83,.12,0xe1e0db)
+      box(0,0,-1.21,14.72,12.23,.15,enamel)
+      box(0,0,-1.03,14.72,12.22,.12,steel)
+      for (let i=0;i<12;++i) {
+        box(i-5.5,-6.018,-.095,.49,.06,.018,enamel)
+        box(-7.275,i*.79-4.4,-.095,.06,.38,.018,enamel)
+      }
+      function hall(cx,cy,w,d,h) {
+        box(cx,cy,h/2,w,d,h,enamel)
+        const levels=Math.round(h/.88)
+        for(let i=0;i<levels;i++) {
+          const z=h*(i+.45)/levels
+          box(cx,cy,z,w+.04,d+.04,.42,i%3===1 ? glass:window)
+        }
+        for (const side of [-1,1]) {
+          for(let i=0;i<w;i++) box(cx-w/2+.5+i,cy+side*d/2,h/2,.074,.121,h,concrete)
+          for(let i=0;i<d;i++) box(cx+side*w/2,cy-d/2+.5+i,h/2,.121,.074,h,concrete)
+        }
+        box(cx,cy,h+.066,w+.24,d+.24,.135,concrete)
+        box(cx,cy,h+.161,w-.35,d-.35,.096,dark)
+        box(cx,cy,h+.37,w*.55,d*.5,.4,steel)
+        for (let i=0;i<8;i++) box(cx+(i-3.5)*w*.06,cy,h+.611,.08,d*.49,.11,enamel)
+        box(cx,cy-d/2-.26,1.01,w*.74,.629,.148,orange)
+        box(cx,cy-d/2-.06,.48,1.22,.14,.956,dark)
+      }
+      for (const roof of roofs) hall(...roof)
+      for (let i=0;i<3;i++) {
+        box(5.49+i*.184,.03,.37, .106,6.24,.126,orange)
+        box(5.49+i*.184,-3.04,.23,.115,.126,.48,orange)
+      }
+      mesh.layers.push(indices.length-previous)
+      previous=indices.length
+    }
+    const combined = new Uint8Array(mesh.vertices.length+vertices.length)
+    combined.set(mesh.vertices)
+    combined.set(vertices,mesh.vertices.length)
+    mesh.vertices=combined
+    const elements = new Uint32Array(mesh.indices.length+indices.length)
+    elements.set(mesh.indices)
+    elements.set(indices,mesh.indices.length)
+    mesh.indices=elements
+  }
+
   const meshVertex = `#version 300 es
     layout(location=0) in vec3 point;
     layout(location=1) in vec3 normal;
     layout(location=2) in vec3 albedo;
     uniform vec3 center;
+    uniform vec3 translate;
+    uniform float depthSpan;
     uniform vec2 scale;
     uniform mat3 camera;
     out vec3 viewNormal;
@@ -44,7 +136,7 @@
     out vec3 world;
     flat out int material;
     void main() {
-      world = point / 2048.0;
+      world = point / 1024.0 + translate;
       vec3 p = camera * (world - center);
       viewNormal = camera * normal;
       paint = albedo;
@@ -52,18 +144,23 @@
       ivec3 rgb = ivec3(round(255.0 * albedo));
       material = rgb == ivec3(65,73,79) ? 1 :
                  rgb == ivec3(254,92,14) ? 2 :
-                 rgb == ivec3(148,159,160) ? 3 : 0;
-      gl_Position = vec4(p.xy * scale, -p.z / 24.0, 1.0);
+                 rgb == ivec3(148,159,160) ? 3 :
+                 rgb == ivec3(255,243,220) ? 4 :
+                 rgb == ivec3(124,133,135) ? 5 : 0;
+      gl_Position = vec4(p.xy * scale, -p.z * 2.0 / depthSpan, 1.0);
     }`
 
   const meshFragment = `#version 300 es
     precision highp float;
+    precision highp int;
     in vec3 viewNormal;
     in vec3 paint;
     in vec3 world;
     flat in int material;
     uniform bool night;
-    uniform int floorId;
+    uniform int blockId;
+    uniform vec3 blockCenter;
+    uniform int marked;
     layout(location=0) out vec4 color;
     layout(location=1) out vec4 surface;
     void main() {
@@ -74,26 +171,33 @@
       float reflection = pow(max(dot(n,normalize(sun + vec3(0,0,1))), 0.0), 28.0);
       vec3 lit = paint * (skylight + direct*.36) + reflection*.105;
       if (night) {
-        // Work lights are fixed to the floors, so pools of light stay put
-        // when the reader orbits the camera.
-        float pool = 0.;
-        if (floorId == 1) {
-          vec3 v = (world-vec3(-1.65,-1.5,8.55))/vec3(5.,3.5,1.7);
-          pool = 1.-smoothstep(.27,1.22,length(v));
-        } else if (floorId == 2) {
-          vec3 v = (world-vec3(-.5,-1.1,4.2))/vec3(4.7,4.7,3.);
-          pool = 1.-smoothstep(.15,1.2,length(v));
-        } else if (floorId == 3) {
-          vec3 v = (world-vec3(-.9,-.2,.9))/vec3(4.,3.4,1.3);
-          pool = 1.-smoothstep(.1,1.3,length(v));
+        // Keep the pools of light anchored to the streets and façades.
+        vec3 pos = world - vec3(blockCenter.xy,0.);
+        vec3 pointLight = vec3(0.,0.,1.6);
+        vec3 spread = vec3(5.1,4.7,2.1);
+        if (blockId == 1) pointLight = vec3(-1.65,-2.,.83);
+        if (blockId == 2) pointLight = vec3(-.5,-1.1,.58);
+        if (blockId == 3) pointLight = vec3(-.9,-.2,2.43);
+        if (blockId == 4) spread = vec3(2.3,2.3,3.9);
+        float pool = 1. - smoothstep(.18,1.25,length((pos-pointLight)/spread));
+        if (blockId == 0) {
+          vec2 street = abs(mod(world.xy+vec2(7.35,6.1),vec2(14.7,12.2))-vec2(7.35,6.1));
+          pool = .32*(1.-smoothstep(.2,1.85,min(street.x,street.y)))*(1.-smoothstep(.2,1.7,world.z));
         }
         lit = lit*vec3(.49,.56,.66) + pool*paint*vec3(.56,.35,.18);
         if (material == 1) lit = vec3(1.,.82,.56);
         if (material == 2) lit = vec3(1.,.36,.09);
         if (material == 3) lit = vec3(.91,.43,.22);
+        if (material == 4) lit = vec3(1.,.91,.74);
+        if (material == 5) lit = vec3(.28,.32,.37);
+      }
+      if (marked > 0) {
+        if (blockId == marked) lit += vec3(.11,.044,.018);
+        else lit *= .78;
       }
       color = vec4(lit,1);
-      surface = vec4(n*.5+.5, 1);
+      // A single pixel from the normals attachment also identifies a block.
+      surface = vec4(n*.5+.5, float(min(blockId,255))/255.);
     }`
 
   const screenVertex = `#version 300 es
@@ -105,9 +209,10 @@
     }`
 
   // Short-range contact shadows in screen space keep the small components
-  // legible when the assembly is turned or a single level is isolated.
+  // legible when the assembly is turned or a single city block is isolated.
   const screenFragment = `#version 300 es
     precision highp float;
+    precision highp int;
     precision highp sampler2D;
     in vec2 coord;
     out vec4 result;
@@ -116,6 +221,7 @@
     uniform sampler2D depth;
     uniform vec2 worldToUV;
     uniform vec3 paper;
+    uniform float depthSpan;
     void main(){
       float z = texture(depth,coord).r;
       if (z >= 1.0) {result = vec4(paper,1); return;}
@@ -127,7 +233,7 @@
         float f = (float(i)+1.0)/16.0;
         vec2 delta = dir * (.033 + .47*f*f);
         float nearby = texture(depth,coord+delta*worldToUV).r;
-        vec3 sampleOffset = vec3(delta,(z-nearby)*48.0);
+        vec3 sampleOffset = vec3(delta,(z-nearby)*depthSpan);
         float d = max(.002,length(sampleOffset));
         float side = max(0.0,dot(n,sampleOffset/d)-.085);
         blocked += side * (1.0-smoothstep(.09,1.5,d));
@@ -205,14 +311,32 @@
       })
       if (gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE) throw Error('Incomplete model framebuffer')
     }
-    return function draw(yaw,pitch,zoom,layer) {
+    const pixel = new Uint8Array(4)
+    function hit(x,y) {
+      const bounds=gl.canvas.getBoundingClientRect()
+      const px=Math.floor((x-bounds.left)*width/bounds.width)
+      const py=height-1-Math.floor((y-bounds.top)*height/bounds.height)
+      if(px<0 || py<0 || px>=width || py>=height || gl.isContextLost()) return 0
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER,target)
+      gl.readBuffer(gl.COLOR_ATTACHMENT1)
+      gl.readPixels(px,py,1,1,gl.RGBA,gl.UNSIGNED_BYTE,pixel)
+      gl.readBuffer(gl.COLOR_ATTACHMENT0)
+      gl.bindFramebuffer(gl.READ_FRAMEBUFFER,null)
+      return pixel[3]===255 ? 0 : pixel[3]
+    }
+    const extension=mesh.extension
+    function draw(yaw,pitch,zoom,layer,marked) {
       const {clientWidth:w, clientHeight:h} = gl.canvas
       if (!w || !h || gl.isContextLost()) return
       const budget = matchMedia('(pointer: coarse)').matches ? 1350000 : 2400000
       const dpr = Math.min(Math.max(devicePixelRatio,1.55),2.25,Math.sqrt(budget/(w*h)),4096/w,4096/h)
       gl.bindFramebuffer(gl.FRAMEBUFFER,target)
       resize(Math.max(1,Math.round(w*dpr)),Math.max(1,Math.round(h*dpr)))
-      const fit = zoom*Math.min(width/(layer?15.4:16.7),height/(layer?11.8:17.2))
+      const selected=mesh.blocks.find(b=>b[0]===layer)
+      const focus=layer ? selected.slice(1) : [-1.42,1.48-extension/2,2.14]
+      const fit=zoom*Math.min(width/(layer?(layer>4?20.7:17.82):50.76+extension*.73),
+                               height/(layer?15.88:40.1+extension*.65))
+      const depthSpan=66+extension*1.52
       gl.clearColor(1,1,1,1)
       gl.enable(gl.DEPTH_TEST)
       gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT)
@@ -222,24 +346,33 @@
       gl.bindVertexArray(vao)
       const night = document.documentElement.dataset.theme === 'dark'
       gl.uniform1i(model('night'),night ? 1 : 0)
-      gl.uniform3f(model('center'),0,0,[4.73,8.59,4.45,.38][layer])
+      gl.uniform1i(model('marked'),marked)
+      gl.uniform1f(model('depthSpan'),depthSpan)
+      gl.uniform3fv(model('center'),focus)
       gl.uniform2f(model('scale'),2*fit/width,2*fit/height)
       gl.uniformMatrix3fv(model('camera'),false,[cy,-sy*sp,sy*cp,sy,cy*sp,-cy*cp,0,cp,sp])
       let start = 0
       mesh.layers.forEach((length,i)=>{
-        gl.uniform1i(model('floorId'),i+1)
-        if (!layer || layer === i+1) gl.drawElements(gl.TRIANGLES,length,gl.UNSIGNED_INT,start*4)
+        const [id,x,y,z]=mesh.blocks[i]
+        if (!layer || layer===id) {
+          gl.uniform1i(model('blockId'),id)
+          gl.uniform3f(model('blockCenter'),x,y,z)
+          gl.uniform3f(model('translate'),id>4?x:0,id>4?y:0,0)
+          gl.drawElements(gl.TRIANGLES,length,gl.UNSIGNED_INT,start*4)
+        }
         start+=length
       })
       gl.bindVertexArray(null)
       gl.disable(gl.DEPTH_TEST)
       gl.bindFramebuffer(gl.FRAMEBUFFER,null)
       gl.useProgram(shade.handle)
+      gl.uniform1f(shade('depthSpan'),depthSpan)
       gl.uniform2f(shade('worldToUV'),fit/width,fit/height)
       // By day the stylesheet multiplies the plate over the page. By night it is opaque.
       gl.uniform3fv(shade('paper'),night ? [20/255,21/255,23/255] : [1,1,1])
       gl.drawArrays(gl.TRIANGLES,0,3)
     }
+    return {draw,hit}
   }
 
   async function openModelViewer(viewer,fallback) {
@@ -251,7 +384,7 @@
       fallback()
       return null
     }
-    let lost = false, draw, mesh
+    let lost = false, city, mesh
     const fail = () => {
       lost = true
       fallback()
@@ -261,20 +394,30 @@
       fail()
     })
     mesh = await loadGeometry(viewer.dataset.model)
-    draw = renderer(gl,mesh)
-    let layer=0, yaw=35, pitch=24, zoom=1, scheduled=0
+    const controls=[...viewer.querySelectorAll('[data-block]')]
+    extendCity(mesh,controls)
+    city = renderer(gl,mesh)
+    let layer=0, yaw=36, pitch=38, zoom=1, scheduled=0, marked=0
     function render() {
       if (scheduled || lost || !viewer.open) return
       scheduled = requestAnimationFrame(()=>{
         scheduled=0
         if (lost || !viewer.open) return
-        try { draw(yaw,pitch,zoom,layer) } catch { fail() }
+        try { city.draw(yaw,pitch,zoom,layer,marked) } catch { fail() }
       })
+    }
+    function mark(block) {
+      if (marked===block) return
+      marked=block
+      canvas.classList.toggle('over-block',!!block)
+      for (const button of controls) button.classList.toggle('marked',!!block && Number(button.dataset.block)===block)
+      render()
     }
     function select(index) {
       layer = index
-      yaw = [35,24,-19,38][layer]
-      pitch = [24,28,29,45][layer]
+      mark(0)
+      yaw = [36,25,-18,32,35][layer] ?? 35
+      pitch = [38,34,31,38,36][layer] ?? 35
       zoom = 1
       render()
     }
@@ -304,25 +447,53 @@
       adjust(0,0,Math.exp(-clamp(event.deltaY,-120,120)*.0018))
     },{passive:false})
     const pointers = new Map()
+    let tap=null, hovering=0, sample
+    function hover(event) {
+      sample=event
+      if (hovering || event.pointerType!=='mouse' || lost || layer) return
+      hovering=requestAnimationFrame(()=>{
+        hovering=0
+        if (sample && !pointers.size && !lost && !layer && viewer.open) {
+          mark(city.hit(sample.clientX,sample.clientY))
+        }
+      })
+    }
+    canvas.addEventListener('pointerleave',()=>{ sample=null; mark(0) })
     const distance = ([a,b])=> Math.hypot(a.x-b.x,a.y-b.y)
     canvas.addEventListener('pointerdown',event=>{
       if (event.button !== 0) return
       canvas.setPointerCapture(event.pointerId)
+      tap = pointers.size===0 ? event : null
       pointers.set(event.pointerId,event)
       canvas.focus({preventScroll:true})
     })
     canvas.addEventListener('pointermove',event=>{
       const prev = pointers.get(event.pointerId)
-      if (!prev) return
+      if (!prev) return hover(event)
+      if (tap && Math.hypot(event.x-tap.x,event.y-tap.y)<5) return
+      tap = null
+      mark(0)
       const old = [...pointers.values()]
       pointers.set(event.pointerId,event)
       if (pointers.size===1) adjust((prev.x-event.x)*.38,(event.y-prev.y)*.28)
       if (pointers.size===2) adjust(0,0,distance([...pointers.values()])/Math.max(1,distance(old)))
     })
     for (const end of ['pointerup','pointercancel','lostpointercapture']) {
-      canvas.addEventListener(end,event=>pointers.delete(event.pointerId))
+      canvas.addEventListener(end,event=>{
+        if (!pointers.delete(event.pointerId)) return
+        const click = end==='pointerup' && tap && !layer && !lost
+        tap = null
+        if (!click) return
+        const id = city.hit(event.clientX,event.clientY)
+        if (id) viewer.dispatchEvent(new CustomEvent('chooseblock',{detail:id}))
+      })
     }
-    viewer.addEventListener('close',()=>pointers.clear())
+    viewer.addEventListener('close',()=>{
+      tap=null
+      sample=null
+      mark(0)
+      pointers.clear()
+    })
     document.addEventListener('themechange',render)
     new ResizeObserver(render).observe(canvas)
     return { select,render, get unavailable() {return lost} }

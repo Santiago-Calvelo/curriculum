@@ -1,4 +1,6 @@
 import { icon, mark, signal } from './icons.mjs'
+import { atlas } from './atlas.mjs'
+import { elevation, layoutFor } from './neighborhood.mjs'
 import { plateFor, routeExample } from './illustrations.mjs'
 
 const name = 'Santiago Calvelo Falduti'
@@ -7,7 +9,7 @@ const github = 'https://github.com/Santiago-Calvelo'
 const linkedin = 'https://www.linkedin.com/in/santiago-calvelo-falduti-4a78913b3/'
 const links = { LinkedIn: linkedin, GitHub: github }
 const first = t => t.projects[0].id
-const rooms = t => t.projects.filter(p => p.scene).sort((a,b) => a.scene.level - b.scene.level)
+const blocks = t => t.projects.filter(p => p.scene).sort((a,b) => a.scene.block - b.scene.block)
 const other = t => t.lang === 'es' ? 'en/index.html' : '../index.html'
 const num = n => String(n).padStart(2, '0')
 const BASE = 'assets/world/'
@@ -58,6 +60,7 @@ function meta(t, base, origin) {
   <link rel="preload" as="font" href="${base}assets/fonts/spacegrotesk.woff2" type="font/woff2" crossorigin>
   <script>${boot(base)}</script>
   <link rel="stylesheet" href="${base}assets/site.css">
+  <link rel="stylesheet" href="${base}assets/city.css">
   <script type="application/ld+json">${JSON.stringify(person)}</script>
   <script src="${base}assets/world/index.js" defer></script>
   <script src="${base}assets/frames.js" defer></script>
@@ -76,13 +79,10 @@ function header(t, base) {
     <div class="wrap masthead-layout">
       <a href="#home" class="brand" aria-label="${name} · ${t.home}">${mark}</a>
       <nav id="navigation" aria-label="${t.navName}">
-        ${['home',first(t),'about','contact'].map((id,i)=>`<a href="#${id}"${i===0?' aria-current="location"':''}>${t.nav[i]}</a>${i===1?`
-        <div class="directory">
-          <button class="directory-toggle" type="button" aria-controls="project-index" aria-expanded="false" aria-label="${t.directory}" title="${t.directory}">${icon('chevron',16)}</button>
-          <div class="menu-projects" id="project-index" role="group" aria-label="${t.directory}">
-            ${t.projects.map((p,n)=>`<a href="#${p.id}"><span>${num(n+1)}</span><b>${p.title}</b><small>${p.subtitle}</small>${icon('external',15)}</a>`).join('')}
-          </div>
-        </div>`:''}`).join('')}
+        <a href="#home" aria-current="location">${t.nav[0]}</a>
+        <a href="#${first(t)}" class="directory-toggle" data-open-map>${t.nav[1]}${icon('map',16)}</a>
+        <a href="#about">${t.nav[2]}</a>
+        <a href="#contact">${t.nav[3]}</a>
         <a class="menu-language" lang="${t.target}" hreflang="${t.target}" data-locale href="${other(t)}">${t.changeLang}</a>
       </nav>
       <div class="utilities">
@@ -113,6 +113,30 @@ function picture(base, id, alt) {
   </picture>`}).join('')
 }
 
+// Sign positions and plot targets on the square orthographic overview.
+// The mobile version has identical horizontal coordinates with 32px gutters.
+const signposts = {
+  cearca:[20,15.5,42.4,38.4],
+  sage:[86.5,24.5,70.9,45.2],
+  navi:[12,77,30.1,51.7],
+  about:[82.5,82.8,55.1,64.7]
+}
+
+function signpost(p,i) {
+  const [x,y,tx,ty]=signposts[p.id]
+  const d=`M${x*10} ${y*10}V${(y+Math.sign(ty-y)*6)*10}L${tx*10} ${ty*10}`
+  return `<div class="marker">
+    <svg aria-hidden="true" class="leader" viewBox="0 0 1000 1000" fill="none">
+      <path d="${d}"/><path d="${d}"/>
+    </svg>
+    <a class="point point-${p.scene?.block || 'about'}" href="#${p.id}"
+       style="left:${x}%;top:${y}%;--dx:${(tx-x).toFixed(2)}cqw;--dy:${(ty-y).toFixed(2)}cqw">
+      <span class="plot" aria-hidden="true"></span>
+      <span class="sign">${p.scene?`<span class="ordinal">${num(i+1)}</span>`:icon('pin',15)}${p.title}</span>
+    </a>
+  </div>`
+}
+
 function world(t, base) {
   return `<div class="stage" data-world>
     <div class="drawing">
@@ -120,14 +144,16 @@ function world(t, base) {
         <div class="projection" aria-hidden="true"></div>
         <div class="sequence" data-sequence data-folder="${base + BASE}" role="img" aria-label="${t.modelAlt}"></div>
         <nav class="callouts" aria-label="${t.projectNav}">
-          ${rooms(t).map(p=>t.projects.indexOf(p)).map(i=>`<a class="point point-${t.projects[i].scene.level}" href="#${t.projects[i].id}" aria-label="${num(i+1)} · ${t.projects[i].title}">
-            <span class="leader"></span><span class="point-index">${num(i+1)}</span><span class="tip">${t.projects[i].title}</span>
-          </a>`).join('')}
+          ${blocks(t).map(p=>signpost(p,t.projects.indexOf(p))).join('')}
+          ${signpost({id:'about',title:t.nav[2]})}
         </nav>
       </div>
-      ${t.projects.length < 8 ? `<nav class="floors" aria-label="${t.floorNav}">
-        ${[{id:'home',title:t.nav[0]},...t.projects].map((p,i)=>`<a href="#${p.id}"${i?'':' aria-current="location"'}><span class="floor-name">${p.title}</span><span>${num(i)}</span></a>`).join('')}
-      </nav>` : ''}
+      <nav class="route-nav" aria-label="${t.route}">
+        <button type="button" class="route-map" data-open-map aria-haspopup="dialog" aria-controls="city-map" aria-label="${t.directory}">${icon('map',20)}<span>${t.map}</span>${t.projects.length>3?`<strong>${t.allProjects.replace('{}',t.projects.length)}</strong>`:''}</button>
+        <div class="stops">
+          ${t.projects.map((p,i)=>`<a href="#${p.id}" data-stop="${i+1}" title="${p.title}"><span>${p.title}</span></a>`).join('')}
+        </div>
+      </nav>
       <a class="quick-next" href="#${first(t)}" data-next="${t.next}" data-end="${t.nav[2]}"><span>${icon('down',18)}</span><span>${t.explore}</span></a>
       <button class="inspect" type="button" data-inspect aria-haspopup="dialog">
         ${icon('cube',21)}<span>${t.view}</span>
@@ -168,10 +194,11 @@ function experiment(choice, t, id) {
 
 function chapter(t, base, p, i) {
   const next = t.projects[i+1]
-  const props = p.scene ? `data-from="${p.scene.from}" data-shadow="${p.scene.shadow}"` : 'data-editorial'
-  const illustration = p.scene ? picture(base,p.id,p.image) : plateFor(p,base)
+  const props = p.scene ? `data-from="${p.scene.from}"` : 'data-editorial'
+  const illustration = p.scene ? picture(base,p.id,p.image) :
+    p.art || p.diagram ? plateFor(p,base) : elevation(p,t)
   const closeup = p.scene ? ['day','night'].map(time=>`<img class="close-up ${time}" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="${base + BASE + (time==='night'?'night/':'') + p.id}-detail.webp">`).join('') :
-    `<div class="close-up custom-close-up" aria-hidden="true">${illustration.replaceAll('data-poster=', 'data-illustration=')}</div>`
+    `<div class="close-up custom-close-up" aria-hidden="true">${plateFor(p,base).replaceAll('data-poster=', 'data-illustration=')}</div>`
   const heading = p.title.length > 8 ? ' class="long-title"' : ''
   return `<article class="panel project" id="${p.id}" data-panel ${props} aria-labelledby="title-${p.id}" tabindex="-1">
     <div class="chapter">
@@ -240,9 +267,13 @@ function contact(t, base) {
 function dialogs(t,base) {
   const close = `<button type="button" class="dismiss" data-close-dialog aria-label="${t.close}" autofocus>${icon('close',23)}</button>`
   const v=t.viewer
-  const floors=[{id:'home',title:t.index}, ...rooms(t)]
+  const places=[{id:'home',title:t.index,block:0},
+    ...blocks(t).map(p=>({...p,block:p.scene.block})),
+    {id:'about',title:t.plaza,block:4},
+    ...t.projects.filter(p=>!p.scene).map((p,i)=>({...p,block:i+5}))]
   const tool=(id, symbol)=>`<button type="button" data-view="${id}" aria-label="${v[id]}" title="${v[id]}">${icon(symbol,19)}</button>`
-  return `<dialog id="case-dialog" class="case-dialog">
+  return `${atlas(t,blocks(t))}
+  <dialog id="case-dialog" class="case-dialog">
     <div class="dialog-shell">${close}<div data-slot></div></div>
   </dialog>
   <dialog id="viewer" class="viewer-dialog" aria-labelledby="view-title" data-model="${base}assets/world/model.js">
@@ -250,16 +281,17 @@ function dialogs(t,base) {
       ${close}
       <h2 id="view-title">${v.title}</h2>
       <div class="model-stage">
-        <img data-fallback alt="${t.modelAlt}" hidden>
-        <canvas tabindex="0" role="img" aria-label="${v.canvas}"></canvas>
-        <p class="view-status" role="status" data-ready="${v.rotate}" data-unavailable="${v.unavailable}">${v.loading}</p>
+        <div class="still-stage"><img data-fallback alt="${t.modelAlt}" hidden></div>
+        <canvas tabindex="0" role="img" aria-label="${v.canvas}" hidden></canvas>
+        <p class="view-status" role="status" data-ready="${v.rotate}" data-inspect-label="${v.inspect}" data-unavailable="${v.unavailable}">${v.loading}</p>
       </div>
       <div class="model-tools">
-        <div class="model-levels" role="group" aria-label="${t.projectNav}">
-          ${floors.map((p,i)=>`<button type="button" data-floor="${p.scene?.level || 0}" data-project="${p.id}" aria-pressed="${i===0}">${p.title}</button>`).join('')}
+        <div class="model-places" role="group" aria-label="${t.projectNav}">
+          ${places.map((p,i)=>`<button type="button" data-block="${p.block}" data-project="${p.id}"${p.block>4?` data-roofs="${JSON.stringify(layoutFor(p.id))}"`:''} aria-pressed="${i===0}">${p.title}</button>`).join('')}
         </div>
+        ${places.length>5?`<select class="place-select" aria-label="${t.projectNav}">${places.map(p=>`<option value="${p.block}">${p.title}</option>`).join('')}</select>`:''}
         <div class="orbit">${tool('left','left')}${tool('right','right')}${tool('up','up')}${tool('down','down')}${tool('zoomOut','minus')}${tool('zoomIn','plus')}${tool('reset','reset')}</div>
-        <a class="view-link" href="#home" data-label="${v.open}">${t.home} ${icon('right',17)}</a>
+        <a class="view-link" href="#home" data-label="${v.open}" data-about="${t.nav[2]}">${t.home} ${icon('right',17)}</a>
       </div>
     </div>
   </dialog>`
@@ -275,7 +307,7 @@ export function page(t,origin='') {
 <body>
   ${header(t,base)}
   <main>
-    <div class="journey" data-journey>
+    <div class="journey" data-journey${t.projects.length>3?' data-expanded':''}>
       ${world(t,base)}
       <div class="panels wrap">
         ${hero(t,base)}
