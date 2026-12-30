@@ -238,9 +238,15 @@
   function showFocusedCase(summary) {
     if (!world || summary !== document.activeElement || !summary.matches(':focus-visible')) return
     const bounds = summary.getBoundingClientRect()
+    const panel = summary.closest('[data-panel]')
+    const chapter = panel.getBoundingClientRect()
+    // The copy of a neighbouring chapter waits in place, still transparent.
+    if (summary.closest('.chapter').style.opacity < 1 && narrow.matches) {
+      window.scrollBy({top:chapter.top + (parseFloat(panel.style.getPropertyValue('--over')) || 0), behavior:'instant'})
+      return
+    }
     const bottom = (parseFloat(getComputedStyle(stage).top) || next.offsetTop) - 12
     if (bounds.bottom <= bottom && bounds.top >= header.getBoundingClientRect().bottom + 6) return
-    const chapter = summary.closest('[data-panel]').getBoundingClientRect()
     const top = Math.max(chapter.top, bounds.bottom - bottom)
     window.scrollBy({top, behavior:'instant'})
   }

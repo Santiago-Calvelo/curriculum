@@ -202,7 +202,9 @@ async function motion(browser) {
         if (this.canvas.closest('.sequence')) painted.push(image.timestamp)
       }
       const legs = []
-      let from = 0, drift = 0
+      let from = 0, drift = 0, covered = 0
+      const stage = document.querySelector('[data-world]')
+      const copies = [...document.querySelectorAll('.track > *')]
       for (const to of [1,2,3,2,1,0]) {
         await new Promise(r=>setTimeout(r,180))
         const videos = new Set()
@@ -216,6 +218,11 @@ async function motion(browser) {
           const plate = document.querySelector('.sequence :is(canvas,video).show')
           if (plate) sizes.add(plate.videoWidth || plate.width)
           drift = Math.max(drift,Math.abs(reading.getBoundingClientRect().top+scrollY-start))
+          // On a phone, copy that can be read never goes under the city.
+          const floor = stage.getBoundingClientRect().top
+          for (const copy of copies) if (copy.style.opacity > .02) {
+            covered = Math.max(covered,copy.getBoundingClientRect().bottom-floor)
+          }
         }
         await new Promise(r=>setTimeout(r,300))
         const list=painted.length ? painted : [...videos]
@@ -228,10 +235,11 @@ async function motion(browser) {
         jump(n*positions[1])
         await next()
       }
-      return {legs,drift}
+      return {legs,drift,covered}
     })
     console.log(mobile?'Phone 4x CPU slowdown':'Desktop',JSON.stringify(samples))
-    assert.ok(samples.drift<1,'text moved independently of scroll')
+    if (mobile) assert.ok(samples.covered<1,'text slides under the city '+samples.covered)
+    else assert.ok(samples.drift<1,'text moved independently of scroll')
     for (const [to,count,reversed,widths,stop] of samples.legs) {
       assert.ok(count>=9,'camera frames to '+to+': '+count)
       assert.equal(reversed,0,'camera reversed unexpectedly')

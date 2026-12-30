@@ -169,10 +169,10 @@ function location(t) {
 
 function hero(t,base) {
   return `<section id="home" class="panel introduction" data-panel aria-labelledby="name" tabindex="-1">
-    <div class="identity">
+    <div class="track"><div class="identity">
       <h1 id="name">Santiago<br>Calvelo<span class="name-break"> </span>Falduti</h1>
       <p class="profession" lang="en">${signal}<span>Backend Engineer<span class="sr-only"> | </span><span>DevOps &amp; Infrastructure</span></span></p>
-    </div>
+    </div></div>
     ${picture(base,'overview',t.modelAlt)}
     <a href="#${first(t)}" class="explore"><span>${icon('down',20)}</span>${t.explore}</a>
     ${location(t)}
@@ -201,7 +201,7 @@ function chapter(t, base, p, i) {
     `<div class="close-up custom-close-up" aria-hidden="true">${plateFor(p,base).replaceAll('data-poster=', 'data-illustration=')}</div>`
   const heading = p.title.length > 8 ? ' class="long-title"' : ''
   return `<article class="panel project" id="${p.id}" data-panel ${props} aria-labelledby="title-${p.id}" tabindex="-1">
-    <div class="chapter">
+    <div class="track"><div class="chapter">
       <div class="reference">${signal}${num(i+1)}<span>/</span>${p.category}</div>
       <h2 id="title-${p.id}"${heading}>${p.title}</h2>
       <h3>${p.subtitle}</h3>
@@ -222,7 +222,7 @@ function chapter(t, base, p, i) {
           <button class="return" type="button" data-close-dialog>${icon('left',18)} ${t.detailsEnd}</button>
         </div>
       </details>
-    </div>
+    </div></div>
     ${illustration}
     <a class="advance" href="#${next?.id || 'about'}">${icon('down',17)} ${t.next}<span>/</span>${next?.title || t.nav[2]}</a>
   </article>`

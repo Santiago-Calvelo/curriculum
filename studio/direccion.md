@@ -26,6 +26,8 @@ Los rótulos quedan fuera de los edificios y se unen a su manzana con una línea
 
 La página se desplaza de forma nativa y la cámara acompaña esa posición, sin retener la rueda ni saltar entre proyectos. Al acercarse, la manzana elegida se eleva y el resto de la ciudad se atenúa. Se puede entrar desde el edificio, el mapa, la línea de paradas o el visor 3D. Los enlaces `#cearca`, `#sage`, `#navi` y `#about` se pueden compartir.
 
+En celular el texto está arriba de la ciudad, no al lado. Por eso queda fijo y se funde con el siguiente, sin pasar por debajo de la maqueta. Mientras no hay texto, la ciudad crece y ocupa ese espacio.
+
 Hay un tramo por proyecto (`scroll-cearca.mp4`, `scroll-sage.mp4`, `scroll-navi.mp4`), de 91 cuadros y con un cuadro clave cada seis para poder retroceder. Cada uno tiene versión para celular (`-m`) y para la noche (`assets/world/night`). Cuando la cámara se detiene se muestra una imagen de mayor calidad.
 
 ### Sumar un proyecto

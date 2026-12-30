@@ -26,10 +26,13 @@
     const panels = Array.from(root.querySelectorAll('[data-panel]'))
     const posters = panels.map(el => Array.from(el.querySelectorAll(':scope > [data-poster]')))
     const last = panels.length - 1
+    const copies = panels.map(el => el.querySelector('.track > *'))
+    let overflow = panels.map(() => 0)
     const callouts = root.querySelector('.callouts')
     const route = Array.from(root.querySelectorAll('[data-stop]'))
     const next = root.querySelector('.quick-next')
     const explore = next.lastElementChild.textContent
+    const stage = root.querySelector('[data-world]')
     const plate = root.querySelector('.plate')
     const shadow = root.querySelector('.projection')
     const playable = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')
@@ -189,13 +192,51 @@
       callouts.classList.toggle('inactive', home < .4)
       callouts.style.opacity = String(home)
       shadow.style.opacity = String(home)
+      plate.style.setProperty('--flight', String(4 * t * (1 - t)))
+      // While there is no copy to read, the phone gives its space to the city.
+      const soar = ease(clamp((1 - Math.abs(2 * t - 1) - .35) / .65))
+      stage.style.setProperty('--soar', String(soar))
+    }
+    // On a phone the copy sits above the city instead of beside it. It stays
+    // pinned (position: sticky) and dissolves, so it never slides under the plate.
+    function pin() {
+      const floor = parseFloat(getComputedStyle(stage).top) || innerHeight
+      overflow = copies.map((copy, i) => {
+        const style = getComputedStyle(panels[i])
+        const top = parseFloat(style.paddingTop)
+        const spare = floor - top - parseFloat(style.paddingBottom) - copy.offsetHeight
+        const over = Math.max(0, -spare)
+        panels[i].classList.toggle('tall', over > 0)
+        panels[i].style.setProperty('--pin', top + spare / (spare > 0 ? 2 : 1) + 'px')
+        panels[i].style.setProperty('--slack', Math.max(0, spare / 2) + 'px')
+        panels[i].style.setProperty('--over', over + 'px')
+        return over
+      })
+    }
+    function dissolve() {
+      copies.forEach((copy, i) => {
+        if (!narrow.matches) {
+          copy.style.opacity = copy.style.translate = copy.style.pointerEvents = ''
+          return
+        }
+        const past = scrollY - stops[i]
+        const neighbour = stops[past < 0 ? i-1 : i+1]
+        const away = past < 0 ? -past : Math.max(0, past - overflow[i])
+        const gone = neighbour === undefined ? 0 :
+          ease(clamp((away / Math.max(1, Math.abs(neighbour - stops[i]) - (past < 0 ? 0 : overflow[i])) - .1) / .3))
+        copy.style.opacity = String(1 - gone)
+        copy.style.translate = still() ? '' : '0 ' + -Math.sign(past) * gone * 22 + 'px'
+        copy.style.pointerEvents = gone > .5 ? 'none' : ''
+      })
     }
     function measure() {
+      if (narrow.matches) pin()
       stops = panels.map(panel => panel.getBoundingClientRect().top + scrollY)
       scroll()
     }
     function read() {
       dirty = false
+      dissolve()
       let i = 0
       while (i < last - 1 && scrollY >= stops[i+1]) ++i
       const t = clamp((scrollY - stops[i]) / Math.max(1, stops[i+1] - stops[i]))
@@ -294,7 +335,7 @@
       if (still() || !films.size) reset()
     })
     const observer = new ResizeObserver(measure)
-    panels.forEach(p => observer.observe(p))
+    for (const el of [...panels, ...copies]) observer.observe(el)
     measure()
     read()
     poster(active)
