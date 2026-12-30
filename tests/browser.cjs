@@ -252,6 +252,7 @@ async function motion(browser) {
       await page.keyboard.press('Escape')
       await page.locator('#navigation').waitFor({state:'hidden'})
       await page.locator('.menu-toggle').click()
+      await page.locator('.directory-toggle').click()
       await page.locator('#project-index a[href="#navi"]').click()
       await landing(page,3)
       assert.ok(await page.locator('#navigation').isHidden())
@@ -288,8 +289,9 @@ async function scrolling(browser) {
   await page.keyboard.press('Home')
   await landing(page,0)
   await page.keyboard.press('ArrowDown')
+  await page.waitForFunction(()=>scrollY>0)
   await delay(500)
-  assert.ok(await page.evaluate(()=>scrollY>0 && scrollY<innerHeight*.25))
+  assert.ok(await page.evaluate(()=>scrollY<innerHeight*.25))
   await page.close()
   const phone=await open(browser,[390,844])
   const cdp=await phone.context().newCDPSession(phone)
@@ -381,6 +383,91 @@ async function keyboard(browser) {
   console.log('Tab and Shift+Tab, visible case controls, focus after Escape OK')
 }
 
+async function atlas(browser) {
+  for (const [width,height,lang] of [[1440,900,'es'],[1024,768,'en'],[390,844,'es'],[320,568,'en']]) {
+    const small=width<600
+    const page=await open(browser,[width,height],lang,{reducedMotion:'reduce',colorScheme:'dark'})
+    const follow=async selector=>{
+      if(small)await page.locator(selector).tap()
+      else await page.locator(selector).click()
+    }
+    for (const [i,id] of ['cearca','sage','navi','about'].entries()) {
+      await go(page,'home')
+      await page.locator('.callouts:not(.inactive)').waitFor()
+      const sign='.callouts a[href="#'+id+'"]'
+      const exposed=await page.locator(sign).evaluate(a=>['.sign','.plot'].every(cls=>{
+        const el=a.querySelector(cls),r=el.getBoundingClientRect()
+        return r.left>=0 && r.right<=innerWidth+1 && r.top>0 && r.bottom<innerHeight &&
+          a.contains(document.elementFromPoint(r.x+r.width/2,r.y+r.height/2))
+      }))
+      assert.ok(exposed,'unreachable on '+width+' / '+id)
+      await follow(sign+(i%2?' .sign':' .plot'))
+      await page.waitForFunction(id=>location.hash==='#'+id && document.querySelector('.utilities [data-locale]').hash==='#'+id,id)
+      if (id==='about') continue
+      await page.waitForFunction(id=>Math.abs(document.getElementById(id).getBoundingClientRect().top)<2,id)
+      assert.equal(await page.locator('.stops [aria-current]').getAttribute('href'),'#'+id)
+      await follow('.route-map')
+      await page.locator('#city-map[open]').waitFor()
+      assert.equal(await page.locator('.map-lot.marked').getAttribute('href'),'#'+id)
+      assert.equal(await page.locator('.address-list [aria-current]').getAttribute('href'),'#'+id)
+      await page.keyboard.press('Escape')
+      await page.locator('.route-map:focus').waitFor()
+    }
+    if (width<=930)await follow('.menu-toggle')
+    await follow('.directory-toggle')
+    await follow('[data-lot="sage"]')
+    await page.waitForFunction(()=>location.hash==='#sage' && document.querySelector('[data-journey]').dataset.active==='2')
+    assert.equal(await page.locator('dialog[open]').count(),0)
+    assert.equal(await page.locator('html.locked').count(),0)
+    if (!small) {
+      await follow('[data-stop="3"]')
+      await page.waitForFunction(()=>location.hash==='#navi' && document.querySelector('[data-journey]').dataset.at==='3')
+    }
+    assert.ok(!await page.evaluate(()=>performance.getEntriesByType('resource').some(e=>/\.mp4$|\/model\.js$/.test(e.name))))
+    await page.close()
+  }
+  console.log('City labels, plot hits, map/list synchronization, location, locale and route OK')
+}
+
+async function picking(browser) {
+  for(const [width,height,lang] of [[1440,900,'es'],[390,844,'en']]){
+    const mobile=width<600
+    const p=await open(browser,[width,height],lang,{reducedMotion:'reduce',colorScheme:mobile?'dark':'light'})
+    const canvas=p.locator('#viewer canvas')
+    await p.locator('.inspect').click()
+    await p.waitForFunction(()=>document.querySelector('#viewer canvas').width>320)
+    const box=await canvas.boundingBox()
+    const fit=Math.min(box.width/50.76,box.height/40.1)
+    const hit=mobile?p.touchscreen.tap.bind(p.touchscreen):p.mouse.click.bind(p.mouse)
+    const center=[box.x+box.width/2,box.y+box.height/2]
+    // Projection at the initial pose. The pixel sample uses the actual
+    // WebGL normals attachment, after rasterization and depth testing.
+    for (const [id,x,y] of [['cearca',-3.92,-6.01],['sage',10.36,-2.492],['navi',-9.72,1.214],['about',2.57,7.521]]) {
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+      await hit(center[0]+x*fit,center[1]+y*fit)
+      await p.locator('#viewer [data-project="'+id+'"][aria-pressed="true"]').waitFor()
+      assert.equal(await p.locator('#viewer .view-link').getAttribute('href'),'#'+id)
+      await p.locator('[data-block="0"]').click()
+    }
+    // After rotating, the picking buffer must follow the new projection.
+    for (const [id,wx,wy] of [['cearca',-7.35,6.1],['navi',-7.35,-6.1],['about',7.35,-6.1],['sage',7.35,6.1]]) {
+      await canvas.focus()
+      for(let n=0;n<6;n++)await p.keyboard.press('ArrowLeft')
+      await p.evaluate(()=>new Promise(r=>requestAnimationFrame(()=>requestAnimationFrame(r))))
+      const angle=-60*Math.PI/180
+      const x=wx*Math.cos(angle)+wy*Math.sin(angle)
+      const y=(-wx*Math.sin(angle)+wy*Math.cos(angle))*Math.sin(38*Math.PI/180)
+      await hit(center[0]+x*fit,center[1]-y*fit)
+      await p.locator('#viewer [data-project="'+id+'"][aria-pressed="true"]').waitFor()
+      if (id!=='sage') await p.locator('[data-block="0"]').click()
+    }
+    await p.locator('.view-link').click()
+    await p.waitForFunction(()=>location.hash==='#sage' && document.querySelector('[data-journey]').dataset.at==='2')
+    await p.close()
+  }
+  console.log('Desktop and touch select all four sites before and after camera rotation OK')
+}
+
 async function viewer(browser) {
   const page=await open(browser,[1366,768])
   await page.locator('.inspect').click()
@@ -410,7 +497,7 @@ async function viewer(browser) {
   assert.notEqual(await capture(),rotated)
   const views=new Set([home])
   for (const i of [1,2,3]) {
-    await page.locator('[data-floor="'+i+'"]').click()
+    await page.locator('[data-block="'+i+'"]').click()
     views.add(await capture())
   }
   assert.equal(views.size,4)
@@ -419,7 +506,7 @@ async function viewer(browser) {
   await page.locator('.inspect').click()
   await canvas.evaluate(el=>el.getContext('webgl2').getExtension('WEBGL_lose_context').loseContext())
   await page.locator('[data-fallback]').waitFor({state:'visible'})
-  await page.locator('[data-floor="1"]').click()
+  await page.locator('[data-block="1"]').click()
   assert.match(await page.locator('[data-fallback]').getAttribute('src'),/cearca/)
   await page.keyboard.press('Escape')
   await page.locator('.inspect').click()
@@ -429,14 +516,36 @@ async function viewer(browser) {
 }
 
 async function fallback(browser) {
-  const page=await open(browser,[390,844],'es',{javaScriptEnabled:false})
-  assert.equal(await page.locator('h1').isVisible(),true)
-  assert.equal(await page.locator('.panel picture:visible').count(),4)
-  assert.equal(await page.locator('video').count(),0)
-  await page.locator('#sage summary').click()
-  assert.equal(await page.locator('#sage .case-content').isVisible(),true)
-  await checkPdf(page,'es')
-  await page.close()
+  for (const [width,height,scheme,mode] of [[390,844,'light','day'],[1440,900,'dark','night']]) {
+    const page=await open(browser,[width,height],'es',{javaScriptEnabled:false,colorScheme:scheme})
+    assert.equal(await page.locator('h1').isVisible(),true)
+    const visible=page.locator('.panel picture:visible')
+    const posters=await page.locator('.panel:has(>picture)').count()
+    assert.equal(await visible.count(),posters)
+    assert.equal(await page.locator('.panel picture.'+mode+':visible').count(),posters)
+    assert.equal(await page.locator('html').evaluate(el=>getComputedStyle(el).colorScheme),scheme)
+    assert.equal(await page.locator('video').count(),0)
+    await page.locator('#sage summary').click()
+    assert.equal(await page.locator('#sage .case-content').isVisible(),true)
+    assert.equal(await page.locator('#sage .close-up.'+mode).isVisible(),true)
+    await checkPdf(page,'es')
+    await page.close()
+  }
+  // Deliberately stall the on-demand model. A visitor can still choose and
+  // open other projects, and sees an image instead of a blank canvas.
+  let release
+  const waitForModel=new Promise(resolve=>{release=resolve})
+  const pending=await open(browser,[1280,800],'es',{reducedMotion:'reduce'},p=>
+    p.route('**/world/model.js',async route=>{await waitForModel;await route.continue()}))
+  await pending.locator('.inspect').click()
+  await pending.locator('[data-fallback]').waitFor({state:'visible'})
+  await pending.locator('#viewer [data-project="sage"]').click()
+  assert.match(await pending.locator('[data-fallback]').getAttribute('src'),/sage\.webp$/)
+  assert.equal(await pending.locator('.view-link').getAttribute('href'),'#sage')
+  release()
+  await pending.waitForFunction(()=>document.querySelector('#viewer canvas').width>320)
+  assert.equal(await pending.locator('[data-fallback]').isVisible(),false)
+  await pending.close()
   const limited=await open(browser,[1280,800],'es',{},p=>p.addInitScript(()=>{
     Object.defineProperty(navigator,'connection',{value:{saveData:true}})
     const get=HTMLCanvasElement.prototype.getContext
@@ -461,8 +570,8 @@ async function fallback(browser) {
 // The fixtures live in this browser context only, never in the output tree.
 async function catalogue(browser) {
   const { page:renderPage }=await import('../src/template.mjs')
-  const { projectsFor, readProjects }=await import('../src/projects.mjs')
-  const items=readProjects()
+  const { projectsFor, readProjects, scenes }=await import('../src/projects.mjs')
+  const items=readProjects().filter(r=>Object.hasOwn(scenes,r.id)).sort((a,b)=>scenes[a.id].block-scenes[b.id].block)
   for (let i=4; i<=10; ++i) {
     items.push({
       id:'test-'+i, title:'Test '+i, order:i*10, stack:['Node.js','Redis','PostgreSQL'],
@@ -470,7 +579,11 @@ async function catalogue(browser) {
       en:{category:'Test project',role:'Backend',subtitle:'Order intake',intro:'Test case',story:'Test description',diagram:['Request','Validation','Storage']}
     })
   }
-  // The model levels retain their physical positions even if the reading order changes.
+  // Check both an explicit process diagram and the automatic elevation.
+  for (const record of items.slice(3,-1)) {
+    for (const lang of ['es','en']) delete record[lang].diagram
+  }
+  // The four modeled blocks retain their physical positions regardless of reading order.
   items.splice(1,0,items.splice(5,1)[0])
   for (const [lang,width,height] of [['es',1440,900],['en',390,844]]) {
     const {default:t}=await import('../src/'+lang+'.mjs')
@@ -478,11 +591,17 @@ async function catalogue(browser) {
     const page=await open(browser,[width,height],lang,{colorScheme:'dark'},p=>
       p.route(url(lang),route=>route.fulfill({body:html,contentType:'text/html; charset=utf-8'})))
     assert.equal(await page.locator('.panel.project').count(),10)
-    assert.equal(await page.locator('.callouts a').count(),3)
-    assert.equal(await page.locator('#project-index a').count(),10)
-    assert.equal(await page.locator('#viewer [data-floor]').count(),4)
-    await page.locator(width>930?'.directory-toggle':'.menu-toggle').click()
-    await page.locator('#project-index a[href="#test-10"]').click()
+    assert.equal(await page.locator('.callouts a').count(),4)
+    assert.equal(await page.locator('#project-index a').count(),11)
+    assert.equal(await page.locator('.map-lot').count(),11)
+    assert.equal(await page.locator('#viewer [data-block]').count(),12)
+    const homeMap=page.locator('.route-map')
+    await homeMap.waitFor({state:'visible'})
+    if(process.env.CAPTURE)await page.screenshot({path:'tmp/shots/expanded-home-'+lang+'.png'})
+    await homeMap.click()
+    await page.locator('#project-index a[href="#test-10"]').focus()
+    if(process.env.CAPTURE)await page.screenshot({path:'tmp/shots/expanded-map-'+lang+'.png'})
+    await page.keyboard.press('Enter')
     await page.waitForFunction(()=>Math.abs(document.getElementById('test-10').getBoundingClientRect().top)<1.5)
     const diagram=page.locator('.sequence .diagram.show')
     assert.equal(await diagram.locator('span').count(),3)
@@ -493,15 +612,36 @@ async function catalogue(browser) {
     await page.locator('#case-dialog').waitFor({state:'visible'})
     assert.equal(await page.locator('#case-dialog h3').textContent(),'Test 10')
     await page.keyboard.press('Escape')
+    await page.locator('.inspect').click()
+    await page.waitForFunction(()=>!document.querySelector('#viewer canvas').hidden && document.querySelector('#viewer canvas').width>320)
+    assert.equal(await page.locator('#viewer .view-link').getAttribute('href'),'#test-10')
+    const choose=page.locator('.place-select')
+    const current=await choose.inputValue()
+    assert.ok(Number(current)>4)
+    await choose.selectOption('0')
+    await delay(230)
+    if(process.env.CAPTURE)await page.screenshot({path:'tmp/shots/extended-'+lang+'.png'})
+    assert.equal(await page.locator('#viewer .view-link').getAttribute('href'),'#home')
+    const city=digest(await page.locator('#viewer canvas').screenshot())
+    await choose.selectOption(current)
+    await delay(240)
+    if(process.env.CAPTURE)await page.screenshot({path:'tmp/shots/extended-block-'+lang+'.png'})
+    assert.notEqual(digest(await page.locator('#viewer canvas').screenshot()),city)
+    assert.equal(await page.locator('#viewer .view-link').getAttribute('href'),'#test-10')
+    await page.keyboard.press('Escape')
+    await go(page,'test-8')
+    await page.locator('.elevation.show[data-poster="test-8"]').waitFor()
+    assert.ok(await page.locator('.elevation.show path').count()>24)
+    if(process.env.CAPTURE)await page.screenshot({path:'tmp/shots/expanded-elevation-'+lang+'.png'})
     await go(page,'sage')
     await page.locator('.inspect').click()
-    assert.equal(await page.locator('[data-floor="2"]').getAttribute('aria-pressed'),'true')
+    assert.equal(await page.locator('[data-block="2"]').getAttribute('aria-pressed'),'true')
     await page.keyboard.press('Escape')
     assert.ok(!/undefined/.test(html))
     assert.equal(await page.evaluate(()=>performance.getEntriesByType('resource').some(r=>r.name.includes('test-'))), false)
     await page.close()
   }
-  console.log('10 chapters, reordered, with 3 model levels, day/night artwork and diagrams OK')
+  console.log('10 chapters reordered, corresponding plots on the city map and 3D buildings OK')
 }
 
 async function resilience(browser) {
@@ -537,7 +677,7 @@ async function resilience(browser) {
 ;(async()=>{
   const browser=await chromium.launch({channel:browserName,headless:true})
   try {
-    const checks={layout,content:async b=>{await content(b,'es');await content(b,'en')},motion,scrolling,theme,keyboard,viewer,fallback,catalogue,resilience}
+    const checks={layout,content:async b=>{await content(b,'es');await content(b,'en')},motion,scrolling,theme,keyboard,atlas,picking,viewer,fallback,catalogue,resilience}
     const selected=process.argv.slice(2)
     for(const [name,check] of Object.entries(checks)){
       if (selected.length && !selected.includes(name)) continue

@@ -18,7 +18,7 @@ for (const t of [es,en]) {
   const html = page(t)
   const matches = regexp => [...html.matchAll(regexp)].map(m=>m[1])
   test(t.lang+' / generated page and navigation',()=>{
-    assert.equal(read(filename).toString().replaceAll('\r\n','\n'),page(t,compiled))
+    assert.ok(read(filename).toString().replaceAll('\r\n','\n')===page(t,compiled),'Regenerate '+filename+' with npm run build')
     assert.equal(matches(/<h1\b/g).length,1)
     assert.ok(html.includes('<html lang="'+t.lang+'">'))
     assert.doesNotMatch(html,/\b(?:undefined|NaN)\b/)
@@ -90,9 +90,13 @@ test('Additional projects need neither a new model layer nor a video',()=>{
   const projects=projectsFor('es',records)
   const html=page({...es,projects})
   assert.ok(html.includes('Example &amp; Test'))
-  assert.ok(html.includes('class="diagram" data-poster="example"'))
+  assert.ok(html.includes('class="elevation" data-poster="example"'))
+  assert.ok(html.includes('data-roofs="['))
+  assert.ok(html.includes('Ver los 4 proyectos'))
   assert.doesNotMatch(html,/example(-detail|-m)?\.(?:mp4|webp)/)
-  assert.equal([...html.matchAll(/data-floor="/g)].length,4)
+  assert.equal([...html.matchAll(/data-block="/g)].length,6)
+  assert.match(html,/data-lot="example"/)
+  assert.match(html,/data-address="example"/)
   assert.throws(()=>projectsFor('es',[...records,extra]),/duplicate/)
   assert.throws(()=>projectsFor('en',[{...extra,en:undefined}]),/en.category/)
 })
@@ -127,10 +131,10 @@ test('All 12 camera segments have 91 samples, 16 seek points and no audio track'
   }
 })
 
-test('The packed 3D model has three floors and two sets of conduits',()=>{
+test('The packed city has four selectable blocks and the street grid',()=>{
   const encoded=read('assets/world/model.js').toString().split('"')[1]
   const bytes=gunzipSync(Buffer.from(encoded,'base64'))
-  assert.equal(bytes.toString('ascii',0,4),'SCF1')
+  assert.equal(bytes.toString('ascii',0,4),'SCF2')
   const vertices=bytes.readUInt32LE(4)
   const layers=Array.from({length:5},(_,i)=>bytes.readUInt32LE(i*4+8))
   const offset=28+vertices*12

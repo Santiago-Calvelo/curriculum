@@ -70,7 +70,7 @@ test('Firefox scrolls natively while following the camera in both directions',
     await click('.inspect')
     await waitFor("document.querySelector('#viewer canvas').width>320 || document.querySelector('.view-status').textContent===document.querySelector('.view-status').dataset.unavailable")
     console.log('Firefox viewer',await f.run("document.querySelector('#viewer canvas').hidden?'static':'webgl'"))
-    await click('[data-floor="1"]')
+    await click('[data-block="1"]')
     await click('#viewer .view-link')
     await waitFor("location.hash==='#cearca' && document.querySelector('[data-journey]').dataset.at==='1'")
     assert.deepEqual(f.errors,[])
