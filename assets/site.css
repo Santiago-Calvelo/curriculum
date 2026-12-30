@@ -1,0 +1,703 @@
+@font-face {
+  font-family: "Space Grotesk";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 300 700;
+  src: url("./fonts/spacegrotesk.woff2") format("woff2");
+}
+@font-face {
+  font-family: "IBM Plex Mono";
+  font-style: normal;
+  font-display: swap;
+  font-weight: 500;
+  src: url("./fonts/ibmplexmono.woff2") format("woff2");
+}
+:root {
+  --paper: #f7f7f5;
+  --ink: #191a1a;
+  --soft: #565956;
+  --line: #c7c9c7;
+  --signal: #fc5119;
+  --rust: #ae3307;
+  --margin: max(5vw, (100% - 1760px) / 2);
+  --header: clamp(76px, 11.5svh, 112px);
+  --base: clamp(22px, 4.8svh, 60px);
+  --model-size: min(53vw, 80.5svh, 1040px);
+  --mono: "IBM Plex Mono", monospace;
+  --caps: 500 clamp(.73rem, .87vw, .94rem)/1.5 var(--mono);
+  --text: #424543;
+  --faint: #666a68;
+  --panel: #e8e9e6;
+  --rule: #a2a6a2;
+  --dots: #afb1ae;
+  --plate: multiply;
+  color-scheme: light;
+  font-family: "Space Grotesk", Arial, sans-serif;
+  color: var(--ink);
+  background-color: var(--paper);
+  font-synthesis: none;
+  -webkit-font-smoothing: antialiased;
+  scroll-padding-block-start: var(--header);
+}
+html[data-theme="dark"] {
+  --paper: #141517;
+  --ink: #f0f0ed;
+  --soft: #a9adaa;
+  --line: #3b3e40;
+  --rust: #ff8152;
+  --text: #c6c9c6;
+  --faint: #8d918f;
+  --panel: #1d1f21;
+  --rule: #4c5052;
+  --dots: #4a4e51;
+  --plate: screen;
+  color-scheme: dark;
+}
+html[data-theme="dark"] .day, html:not([data-theme="dark"]) .night {display: none}
+*, *::before, *::after {box-sizing: border-box}
+body, h1, h2, h3, h4, p, figure, dl, dd {margin: 0}
+button, a, summary {color: inherit; -webkit-tap-highlight-color: transparent; touch-action: manipulation}
+a {text-decoration: none}
+button, summary {
+  font: inherit;
+  font-weight: inherit;
+  letter-spacing: inherit;
+  appearance: none;
+  background: none;
+  border: none;
+  border-radius: 0;
+  padding: 0;
+  cursor: pointer;
+}
+summary {list-style: none}
+summary::-webkit-details-marker {display: none}
+img, video, svg {display: block; max-width: 100%}
+[hidden] {display: none !important}
+:focus-visible {outline: 3px solid var(--rust); outline-offset: 5px}
+[tabindex="-1"]:focus {outline: none}
+::selection {background: #ffd0bd; color: #111}
+.icon {flex-shrink: 0}
+.wrap {width: min(90%, 1760px); margin-inline: auto}
+.sr-only, .skip:not(:focus) {
+  position: absolute; width: 1px; height: 1px; overflow: hidden;
+  white-space: nowrap; clip-path: inset(50%);
+}
+.skip:focus {position: fixed; z-index: 100; inset: 8px auto auto 8px; padding: 16px; background: var(--paper)}
+
+/* Navigation */
+.masthead {
+  position: fixed;
+  inset: 0 0 auto;
+  z-index: 10;
+  background: var(--paper);
+}
+.masthead-layout {
+  height: var(--header);
+  display: grid;
+  grid-template-columns: 1fr auto 1fr;
+  align-items: center;
+  font-size: clamp(.94rem, 1.12vw, 1.16rem);
+  font-weight: 555;
+  letter-spacing: -.025em;
+}
+.brand {justify-self: start; display: grid; place-items: center; min-height: 44px}
+.mark {width: clamp(45px, 3.6vw, 64px); height: auto}
+#navigation, .utilities, .language, .download {display: flex; align-items: center}
+#navigation {--space: clamp(26px, 3vw, 64px); gap: var(--space)}
+#navigation a {position: relative; padding: 15px 0}
+#navigation a::before {
+  content: "";
+  position: absolute;
+  left: -13px; top: 50%;
+  width: 6px; height: 6px;
+  transform: translateY(-50%) scale(0);
+  background: var(--signal);
+  transition: transform .18s;
+}
+#navigation a:is([aria-current], :hover)::before {transform: translateY(-50%)}
+.directory {display: none}
+.has-js .directory {display: block}
+.directory-toggle {display: none}
+.menu-projects b {font-weight: 550}
+@media (min-width: 931px) {
+  .directory {margin-left: calc(-1 * var(--space)); margin-right: -16px}
+  .directory-toggle {display: grid; place-items: center; width: 30px; height: 44px}
+  .directory-toggle:is(:hover,[aria-expanded="true"]) {color: var(--rust)}
+  .directory-toggle[aria-expanded="true"] svg {transform: rotate(180deg)}
+  .directory.expanded .menu-projects {
+    display: grid; position: absolute; top: calc(100% - 3px); left: 0; width: 100%;
+    padding: 12px var(--margin) 32px; background: var(--paper);
+    border-bottom: 1px solid var(--line); box-shadow: 0 25px 28px -24px rgb(0 0 0 / .24);
+    max-height: calc(88svh - var(--header)); overflow: auto;
+  }
+  #navigation .menu-projects a {
+    display: grid; grid-template-columns: 7% 35% 1fr auto; align-items: center;
+    padding: 18px 0; border-top: 1px solid var(--line);
+  }
+  #navigation .menu-projects a:is(:hover,:focus-visible) {color: var(--rust)}
+  .menu-projects a span {font: var(--caps)}
+  .menu-projects b {font-size: clamp(1.6rem,2.2vw,2.6rem); letter-spacing: -.05em}
+  .menu-projects small {font-size: 1em; color: var(--soft)}
+  .menu-projects .icon {width: 20px; height: 20px}
+}
+.utilities {justify-self: end; gap: clamp(16px, 1.7vw, 32px)}
+.language {font: 500 clamp(.8rem, .94vw, 1rem)/1 var(--mono); letter-spacing: -.04em; gap: .4rem}
+.language i {font-style: normal; color: var(--faint)}
+.language a {color: var(--soft)}
+.language a:hover {color: var(--rust)}
+.language span, .language a {display: grid; height: 44px; min-width: 23px; place-items: center}
+.language span {text-decoration: underline; text-underline-offset: 4px; text-decoration-thickness: 1.5px}
+.download {gap: .7em; white-space: nowrap}
+.compact {padding: 0 1.12em; height: clamp(43px, 5.3svh, 53px); border: 1px solid; font-size: .94em}
+.compact:hover {color: var(--paper); background: var(--ink); border-color: var(--ink)}
+.compact span:nth-child(2), .menu-toggle, .menu-projects, .menu-language, .theme {display: none}
+.reach {display: flex; align-items: center; gap: 4px}
+.reach > a:not(.download), .has-js .theme {display: grid; place-items: center; width: 44px; height: 44px}
+.reach .compact {margin-left: 10px}
+.reach > a:not(.download):hover, .theme:hover {color: var(--rust)}
+.reach .icon-linkedin {stroke-width: 2.8; width: 19px; height: 19px}
+.theme {margin-inline: -12px}
+html[data-theme="dark"] .icon-moon, html:not([data-theme="dark"]) .icon-sun {display: none}
+
+/* The document owns the scrolling. The drawing uses the second half of the sheet. */
+.journey {display: grid; position: relative; isolation: isolate}
+.stage, .panels {grid-area: 1 / 1}
+.stage {display: none; pointer-events: none}
+.has-world .stage {
+  display: block; position: sticky; align-self: start;
+  top: 0; height: 100svh; z-index: 2;
+}
+.drawing {
+  position: relative; height: 100%; width: min(90%, 1760px); margin-inline: auto;
+}
+.drawing::before {
+  content: ""; position: absolute; left: -5%; bottom: 0; width: 65%;
+  height: calc(var(--base) + 75px);
+  background: linear-gradient(transparent, var(--paper) 22px);
+}
+.masthead::after {
+  content: ""; position: absolute; top: 100%; left: 0; width: 100%; height: 14px;
+  background: linear-gradient(var(--paper), transparent); pointer-events: none;
+}
+.plate {
+  position: absolute;
+  background-color: var(--paper);
+  left: 69%;
+  top: 50.6%;
+  transform: translate(-50%, -50%);
+  width: var(--model-size);
+  aspect-ratio: 1;
+}
+.plate::before {
+  content: ""; position: absolute; inset: -5% -9%;
+  background: radial-gradient(circle, var(--dots) 0 .72px, transparent .95px) center / 22px 22px;
+  mask-image: radial-gradient(ellipse at center, transparent 28%, black 48%, transparent 73%);
+  opacity: .48;
+}
+.projection {
+  position: absolute; inset: 73% 3% 0;
+  background: radial-gradient(ellipse closest-side, #39342d50, #59595420 57%, transparent);
+  filter: blur(9px);
+  will-change: transform;
+}
+.sequence {
+  position: absolute; inset: 0; mix-blend-mode: var(--plate);
+  clip-path: inset(1px);
+  mask-image: linear-gradient(to bottom, transparent, black 4.5%, black 93%, transparent);
+}
+.sequence picture, .sequence img, .sequence video, .sequence canvas {
+  position: absolute; display: block; width: 100%; height: 100%; inset: 0;
+}
+.sequence video, .sequence canvas, .sequence picture {opacity: 0}
+.sequence .show {opacity: 1}
+.sequence [data-poster]:not(.show) {display: none}
+.sequence > .diagram {position: absolute; inset: 0; opacity: 0}
+.sequence > .diagram.show {opacity: 1}
+.sequence:has(.diagram.show,.custom-art.show) {mix-blend-mode: normal; mask-image: none}
+.diagram {position: relative; width: 100%; aspect-ratio: 1; margin: auto; container-type: inline-size}
+.diagram svg {width: 100%; height: 100%}
+.diagram span {
+  position: absolute; top: calc(21.8% + var(--row) * 23.6%); left: 69%; max-width: 30%;
+  transform: translateY(-50%); font: 500 clamp(.73rem,3cqw,1.3rem)/1.35 var(--mono);
+  color: var(--ink); overflow-wrap: anywhere;
+}
+.custom-art img {width: 100%; height: 100%; object-fit: contain}
+.custom-close-up {display: grid; place-items: center; background-color: var(--panel)}
+.custom-close-up :is(.diagram,.custom-art) {width: min(100%, 82svh); margin: auto}
+.sequence video, .sequence canvas {z-index: 1; pointer-events: none}
+.callouts {position: absolute; inset: 0; pointer-events: none}
+.callouts.inactive {visibility: hidden}
+.point {
+  position: absolute;
+  right: -5%; transform: translateY(-50%);
+  height: 44px; display: flex; align-items: center;
+  font: 500 clamp(.78rem, .96vw, 1rem)/1 var(--mono);
+  pointer-events: auto;
+}
+.point-1 {top: 27%; width: 26%}
+.point-2 {top: 53%; width: 23%}
+.point-3 {top: 75%; width: 26%}
+.leader {position: relative; flex: 1; height: 1px; background: var(--faint)}
+.leader::before {
+  content: ""; position: absolute; left: -4px; top: -3.5px; width: 8px; height: 8px;
+  background: var(--signal); box-shadow: 0 0 0 2px var(--paper); border-radius: 50%;
+}
+.point-index {position: relative; padding: 12px 4px 12px 10px}
+.tip {
+  position: absolute; top: calc(50% - 30px); right: 0;
+  background: var(--ink); color: var(--paper); padding: 6px 8px; opacity: 0; transform: translateY(3px);
+}
+.point:is(:hover,:focus-visible) .tip {opacity: 1; transform: none}
+.point:is(:hover,:focus-visible) .leader {background: var(--signal)}
+.point:is(:hover,:focus-visible) .leader::before {box-shadow: 0 0 0 4px var(--paper)}
+.inspect {
+  position: absolute; bottom: var(--base); right: 0; height: 50px;
+  pointer-events: auto; font-size: clamp(.94rem, 1.1vw, 1.17rem);
+  font-weight: 550; letter-spacing: -.03em;
+  display: flex; align-items: center; gap: 11px;
+}
+.inspect:hover .icon, .advance:hover .icon {color: var(--rust)}
+.inspect:hover span, .advance:hover, .return:hover {text-decoration: underline; text-underline-offset: 5px}
+/* Keep the overview clear while the three callouts are on screen. */
+.journey[data-active="0"] .floors:not(:focus-within) {visibility: hidden}
+.floors {
+  position: absolute; right: calc(-1 * var(--gutter) + 6px); top: 50%; transform: translateY(-50%);
+  --gutter: max(5vw, (100vw - 1760px) / 2);
+  display: grid; justify-items: end; pointer-events: auto;
+  max-height: calc(100svh - 2 * var(--header)); overflow: hidden auto; scrollbar-width: none;
+  font: 500 .8rem/1 var(--mono); color: var(--soft);
+}
+.floors a {display: flex; align-items: center; gap: 10px; min-height: 38px; padding: 0 12px 0 14px; border-right: 2px solid var(--line)}
+.floors a[aria-current] {color: var(--ink); border-color: var(--signal)}
+.floors a:is(:hover,:focus-visible) {color: var(--rust); outline-offset: -3px}
+.floor-name {display: none}
+.floors:is(:hover,:focus-within) {background: var(--paper)}
+.floors:is(:hover,:focus-within) .floor-name {display: block}
+.panels {min-width: 0; pointer-events: none; position: relative}
+.panel {
+  position: relative;
+  display: flex; flex-direction: column; justify-content: center; align-items: flex-start;
+  min-height: 100svh;
+  padding: calc(var(--header) + 28px) 0 calc(var(--base) + 91px);
+  scroll-margin-block-start: calc(-1 * var(--header));
+}
+.panel > * {pointer-events: auto}
+/* Use the whitespace above and below the copy for the transition. The
+   panel tops remain the positions of the native in-page links. */
+@media (min-width: 761px) and (min-height: 511px) and (orientation: landscape) {
+  .has-world .panel + .panel {margin-block-start: max(-21svh,-196px)}
+}
+.identity {position: relative; padding-bottom: 1.1svh}
+h1 {
+  margin-left: -.047em; font-size: min(9.3vw, 15.8svh, 182px);
+  font-weight: 550; line-height: .925; letter-spacing: -.068em;
+}
+.name-break {display: block}
+.profession {
+  display: flex; align-items: baseline; gap: .57em;
+  margin-top: clamp(25px, 4.7svh, 57px);
+  font-weight: 535; line-height: 1.22; letter-spacing: -.045em;
+  font-size: clamp(1.34rem, min(2.02vw,3.42svh), 2.5rem);
+}
+.profession .signal {align-self: flex-start; width: .89em; height: auto; margin-top: .3em}
+.signal {color: var(--signal); flex-shrink: 0}
+.profession span > span:last-child {color: var(--soft); font-weight: 430; display: block}
+.explore, .location, .advance {display: flex; align-items: center}
+.explore, .advance {
+  position: absolute; bottom: var(--base); left: 0;
+  font-size: clamp(.98rem, 1.15vw, 1.25rem); letter-spacing: -.03em;
+  font-weight: 545; gap: 15px; min-height: 50px;
+}
+.explore > span {
+  height: 50px; width: 50px;
+  display: grid; place-items: center;
+  color: #171717; background: var(--signal); border-radius: 50%;
+}
+.explore:hover > span {color: var(--paper); background: var(--ink)}
+.explore:hover .icon {transform: translateY(2px)}
+.location {font: var(--caps); letter-spacing: -.035em; gap: .7em; color: var(--soft)}
+.location .icon {color: var(--ink)}
+.clock {display: inline-flex; gap: .7em; align-items: center; min-width: 6em; white-space: nowrap}
+.clock span {color: var(--faint)}
+.introduction .location, .drawing .location {
+  position: absolute; bottom: var(--base); left: 50%; transform: translateX(-50%); min-height: 50px;
+}
+.panel > picture {position: absolute; width: 55%; top: 50%; left: 42%; transform: translateY(-50%); background-color: var(--paper)}
+.panel > picture img {height: auto; mix-blend-mode: var(--plate)}
+
+/* Chapter entrances */
+.chapter {width: min(38.6%, 630px)}
+.reference {display: flex; align-items: center; flex-wrap: wrap; gap: 12px; font: var(--caps); letter-spacing: -.02em}
+.reference .signal {width: 21px; height: 13px; margin-right: 2px}
+.reference span, .advance span {color: var(--faint)}
+h2, .case-content > h3 {
+  font-size: clamp(3rem, min(7.8vw,13svh), 9.4rem); font-weight: 550;
+  line-height: .98; letter-spacing: -.057em; margin-left: -.045em;
+}
+.chapter h2, .case-content > h3 {margin-block: clamp(17px, 3.4svh, 35px) clamp(21px, 3.6svh, 41px)}
+.chapter h2.long-title, .case-content > h3.long-title {
+  font-size: clamp(2.5rem,4.3vw,5rem); text-wrap: balance; overflow-wrap: anywhere;
+}
+.chapter, .case-content, .menu-projects {overflow-wrap: anywhere}
+.chapter h3, .job {font-size: clamp(1.37rem, 1.85vw, 2.25rem); line-height: 1.18; font-weight: 555; letter-spacing: -.045em}
+.chapter > p, .case-content p:not(.job,.job-place) {
+  font-size: clamp(1.045rem, 1.32vw, 1.48rem); letter-spacing: -.023em;
+  line-height: 1.54; color: var(--text); margin-top: .88em; max-width: 48ch;
+}
+.case {margin-top: clamp(25px, 4.5svh, 49px)}
+.case > summary, .return {
+  display: inline-flex; align-items: center; gap: 1.25rem; min-height: 46px;
+  font-size: clamp(1rem, 1.15vw, 1.28rem); font-weight: 560; letter-spacing: -.035em;
+}
+.case > summary {border-bottom: 1px solid var(--ink)}
+.case > summary:hover {color: var(--rust); border-color: currentColor}
+.case[open] > summary .icon, .resume details[open] .icon {transform: rotate(45deg)}
+.advance {color: var(--soft); font: var(--caps); letter-spacing: -.03em}
+.advance .icon {color: var(--ink)}
+.case-content .return, .choices {display: none}
+.has-js .case-content .return, .has-js .choices {display: flex}
+
+/* Supporting material and direct links */
+.profile {padding-block: clamp(74px, 11vw, 210px); background-color: var(--panel); position: relative}
+.profile-inner {display: grid; grid-template-columns: 46% 51%; justify-content: space-between; align-items: start}
+.profile-heading {position: sticky; top: calc(var(--header) + 56px)}
+.profile-heading h2 {font-size: clamp(3.15rem, 7vw, 8.625rem)}
+.profile-heading .location {margin-top: 32px}
+.bio > p {letter-spacing: -.039em; font-size: clamp(1.24rem, 1.8vw, 2.26rem); line-height: 1.42; max-width: 43ch}
+.bio > p + p {margin-top: 1em; color: var(--text)}
+.resume {margin-top: clamp(45px, 6vw, 90px); border-top: 1px solid var(--rule)}
+.resume details {border-bottom: 1px solid var(--rule)}
+.resume summary {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: 1rem; padding: clamp(20px, 2vw, 34px) 0;
+  font-size: clamp(1.22rem, 1.65vw, 2rem); font-weight: 525; letter-spacing: -.048em;
+}
+.resume summary:hover {color: var(--rust)}
+.resume dl {padding-bottom: 1.4rem}
+.resume dl > div {
+  display: grid; grid-template-columns: 28% 69%; gap: 3%;
+  padding: .75rem 0; font-size: clamp(1rem, 1.16vw, 1.35rem);
+  line-height: 1.54; letter-spacing: -.022em;
+}
+.resume dt {font-weight: 590}
+.resume dd {color: var(--text)}
+footer {--ink: #191a1a; position: relative; color: #151515; background: var(--signal)}
+.contact-inner {padding-block: clamp(70px, 9vw, 143px) clamp(35px,4vw,70px)}
+.contact-inner h2 {font-size: clamp(1.5rem, 2.2vw, 2.7rem); letter-spacing: -.055em}
+.email-row {position: relative; display: flex; align-items: center; gap: 2vw; margin-block: clamp(30px, 3.4vw, 60px) clamp(70px, 9.2vw, 160px)}
+.email {display: inline-flex; align-items: center; gap: .32em; font-size: min(7vw, 136px); letter-spacing: -.054em; font-weight: 530; line-height: 1.2}
+.email .icon {height: .69em; width: .69em}
+.email:hover .icon {transform: translate(9%,-9%)}
+.email-row button {
+  display: grid; place-items: center; width: 48px; height: 48px; border: 1px solid #2f241fc9;
+  border-radius: 50%; flex-shrink: 0;
+}
+.email-row button:not(.copied) .icon-check, .email-row button.copied .icon-copy {display: none}
+.email-row button:hover {color: var(--signal); background: var(--ink)}
+.email-row [role="status"] {position: absolute; left: 0; top: 115%; font: var(--caps)}
+.footer-links {display: flex; gap: clamp(30px,4vw,86px); align-items: center; border-top: 1px solid #26221e73; padding-top: 26px}
+.footer-links a {display: flex; align-items: center; gap: .5em; min-height: 44px; font-size: clamp(1rem,1.2vw,1.42rem); font-weight: 565; letter-spacing: -.034em}
+.footer-links a:hover {text-decoration: underline; text-underline-offset: 5px}
+.back {margin-left: auto}
+footer :focus-visible {outline-color: #111}
+
+/* Case notes and interactive model */
+html.smooth {scroll-behavior: smooth}
+html.locked {overflow: hidden}
+dialog {border: 0; color: var(--ink); background: var(--paper); padding: 0; overscroll-behavior: contain}
+dialog::backdrop {background: rgb(23 25 27 / .48)}
+.dismiss {
+  z-index: 2; display: grid; place-items: center; width: 47px; height: 47px;
+  background: var(--paper); border: 1px solid var(--line); border-radius: 50%;
+}
+.dismiss:hover {background: var(--ink); color: var(--paper); border-color: var(--ink)}
+.dialog-shell {position: relative; padding: 0 clamp(26px, 5vw, 90px) 7vh; width: min(100%, 860px); margin: auto}
+.case-dialog {inset: 0; max-height: none; height: 100dvh; width: 100%; max-width: none; margin: 0}
+.case-dialog .dismiss {position: sticky; margin-left: auto; top: max(24px, env(safe-area-inset-top)); margin-right: -12px}
+.case-dialog .case-content {padding-top: 8px}
+.case-dialog .reference {
+  position: sticky; top: 0; z-index: 1; background: var(--paper);
+  padding: max(20px,env(safe-area-inset-top)) 50px 16px 0;
+  min-height: 88px; margin-top: -54px;
+}
+.case-dialog {scroll-padding-top: 94px}
+.close-up {height: auto; width: 100%; object-fit: cover; aspect-ratio: 16 / 9; margin-block: 24px}
+@media (min-width: 980px) and (orientation: landscape) {
+  .case-dialog {--art-width: 48%}
+  .dialog-shell {margin-left: 0; width: calc(100% - var(--art-width)); padding-top: 4px}
+  .case-dialog .case-content {max-width: 700px; margin-inline: auto}
+  .case-dialog .close-up {
+    position: fixed; inset: 0 0 0 auto; height: 100dvh; width: var(--art-width);
+    object-position: center; margin: 0; background: var(--panel);
+  }
+}
+.case-content > h3 {font-size: clamp(3.4rem, 6.6vw, 6.8rem); margin-bottom: 21px}
+.case-content h4 {margin-top: 1.8em; font-size: clamp(1.22rem,1.62vw,1.72rem); font-weight: 565; line-height: 1.22; letter-spacing: -.043em}
+.case-content p:not(.job,.job-place) {font-size: clamp(1rem, 1.18vw, 1.27rem); max-width: 64ch}
+.job {font-size: clamp(1.2rem, 1.42vw, 1.7rem)}
+.job-place {font: var(--caps); color: var(--soft); margin: .9rem 0 2rem}
+.experiment {border-block: 1px solid var(--line); margin-top: 2.4rem; padding: 28px 0}
+.experiment h4 {margin: 0 0 20px}
+.choices {gap: 4px; flex-wrap: wrap}
+.wayfinding {border-top: 0; margin-top: 0; padding-top: 32px}
+.case-content .wayfinding p.map-note {margin: 1.7em 0 1em; font: var(--caps); color: var(--soft)}
+.plan {width: 100%; margin-block: 1rem; background: var(--panel); font-family: var(--mono)}
+.plan .destination {fill: var(--signal); fill-opacity: .25; stroke: var(--rust); stroke-width: 1.5}
+.choices button {min-height: 42px; padding: 7px 16px; border: 1px solid var(--line); font-weight: 515; font-size: .98rem; letter-spacing: -.02em}
+.choices button[aria-pressed="true"] {background: var(--ink); color: var(--paper); border-color: var(--ink)}
+.choices button:hover {border-color: var(--ink)}
+.route {
+  display: flex; align-items: center; justify-content: space-between;
+  gap: .4rem; background: var(--panel); font: var(--caps); padding: 17px; margin-block: 22px;
+}
+.route .icon {color: var(--rust); flex-grow: 1}
+.return {margin-top: 2rem}
+.viewer-dialog {inset: 0; margin: auto; width: min(1480px, 94vw); max-width: none; height: min(91dvh, 1160px); max-height: none}
+.model-room {
+  display: grid; height: 100%; min-height: 355px;
+  grid-template-rows: auto minmax(200px, 1fr) auto; position: relative;
+  padding: 35px clamp(24px,3.6vw,64px) 24px;
+}
+.model-room .dismiss {position: absolute; top: 26px; right: 30px}
+.model-room h2 {font-size: clamp(1.62rem,2.7vw,3.2rem); line-height: 1.1; letter-spacing: -.06em; max-width: 82%}
+.model-stage {position: relative; min-height: 0; margin: 10px 0 16px; text-align: center}
+.model-stage canvas, .model-stage img {
+  width: 100%; height: calc(100% - 36px); object-fit: contain; display: block;
+  position: absolute; inset: 0; mix-blend-mode: var(--plate);
+}
+.model-stage canvas {touch-action: none; cursor: grab}
+.model-stage canvas:active {cursor: grabbing}
+.view-status {position: absolute; bottom: 2px; inset-inline: 0; font: var(--caps); color: var(--soft)}
+.model-tools, .model-levels, .orbit, .view-link {display: flex; align-items: center}
+.model-tools {gap: 16px; justify-content: space-between; border-top: 1px solid var(--line); padding-top: 16px}
+.model-levels, .orbit {gap: 6px; flex-wrap: wrap}
+.model-levels button, .orbit button {
+  height: 44px; display: grid; place-items: center; border: 1px solid var(--line);
+}
+.model-levels button {font-size: .94rem; font-weight: 555; letter-spacing: -.025em; padding: 0 16px}
+.orbit button {width: 42px}
+.model-tools button[aria-pressed="true"], .model-tools button:hover {background: var(--ink); border-color: var(--ink); color: var(--paper)}
+.view-link {gap: .65em; font-weight: 560; letter-spacing: -.03em; min-height: 44px}
+.view-link:hover {color: var(--rust)}
+.has-world :is(.advance,.explore) {display: none}
+.quick-next {
+  pointer-events: auto; display: flex; align-items: center;
+  position: absolute; left: 0; bottom: var(--base); height: 50px; gap: 15px;
+  font-size: clamp(.98rem, 1.15vw, 1.25rem); letter-spacing: -.03em; font-weight: 545;
+}
+.quick-next > span:first-child {
+  color: #171717; width: 50px; height: 50px; display: grid; place-items: center;
+  border-radius: 50%; background: var(--signal);
+}
+.quick-next:hover > span:first-child {background: var(--ink); color: var(--paper)}
+
+@media (prefers-reduced-motion: no-preference) {
+  .resume summary .icon, .case summary .icon, .email .icon, .explore .icon, .tip {transition: transform .24s, opacity .24s}
+  .compact, .explore > span, .dismiss {transition: color .18s, background-color .18s}
+  dialog[open].case-dialog {animation: dock .22s ease-out}
+  dialog[open].viewer-dialog {animation: enter .23s ease-out}
+}
+@keyframes dock {from {opacity: .1}}
+@keyframes enter {from {opacity: .3; transform: scale(.982)}}
+
+@media (max-width: 1100px) {
+  .compact span:first-child {display: none}
+  .compact span:nth-child(2) {display: block}
+  .model-tools {flex-wrap: wrap}
+  .model-tools .model-levels {order: -2}
+  .view-link {order: -1}
+  .orbit {justify-content: center; flex-basis: 100%}
+}
+@media (max-width: 930px) {
+  .has-js .masthead-layout {grid-template-columns: 1fr auto}
+  .has-js #navigation {
+    position: absolute; inset: calc(100% - 1px) 0 auto; background: var(--paper);
+    padding: 12px var(--margin) 27px; border-bottom: 1px solid var(--line); display: none;
+  }
+  .has-js .open #navigation {display: grid; gap: 0}
+  .has-js #navigation a {font-size: 1.6rem; letter-spacing: -.06em; padding: 12px 0}
+  .has-js .menu-projects {display: flex; flex-wrap: wrap; gap: 0 22px; padding: 2px 0 10px}
+  .menu-projects :is(small,svg) {display: none}
+  .has-js #navigation .menu-projects a {font-size: 1.05rem; letter-spacing: -.03em; padding: 11px 0}
+  .menu-projects span {font: 500 .75rem var(--mono); color: var(--faint); margin-right: 7px}
+  .has-js #navigation {max-height: calc(100svh - var(--header)); overflow-y: auto}
+  .floors {display: none}
+  .has-js .menu-toggle {display: grid; place-items: center; width: 44px; height: 44px; margin-right: -8px}
+  .menu-toggle[aria-expanded="true"] .icon-menu, .menu-toggle[aria-expanded="false"] .icon-close {display: none}
+  .introduction .location, .drawing .location {left: 57%}
+  .introduction .clock, .drawing .clock {display: none}
+  .utilities {gap: 22px}
+  .chapter {width: 40%}
+  .resume dl > div {grid-template-columns: 100%; gap: 4px}
+}
+@media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
+  :root {
+    --header: calc(65px + env(safe-area-inset-top));
+    --margin: 6%;
+    --base: max(14px, env(safe-area-inset-bottom));
+    --footer-space: calc(59px + var(--base));
+    --visual: min(55svh, 111vw + var(--footer-space));
+    --reading: calc(100svh - var(--visual));
+  }
+  .wrap, .drawing {width: 88%}
+  .masthead {padding-top: env(safe-area-inset-top)}
+  .masthead-layout {height: calc(var(--header) - env(safe-area-inset-top))}
+  .mark {width: 40px}
+  .utilities {gap: clamp(12px, 4vw, 24px)}
+  .compact {height: 38px; padding-inline: 10px}
+  .reach {gap: 0}
+  .reach .compact {margin-left: 6px}
+  .reach > a:not(.download), .has-js .theme {width: 40px}
+  .theme {margin-inline: -8px}
+  .language {gap: 4px}
+  .language span, .language a {min-width: 26px}
+  .has-world .stage {
+    top: var(--reading); height: var(--visual); background: var(--paper);
+    z-index: 2; pointer-events: auto;
+  }
+  .drawing::before {display: none}
+  .drawing::after {
+    content: ""; position: absolute; bottom: 100%; inset-inline: -6.8%; height: 12px;
+    background: linear-gradient(transparent,var(--paper)); pointer-events: none;
+  }
+  .plate {
+    left: 48.5%; top: calc((100% - var(--footer-space)) / 2);
+    aspect-ratio: 12 / 13;
+    width: min(91vw, (var(--visual) - var(--footer-space)) * 12 / 13);
+  }
+  .plate::before {inset: -3% -4%; background-size: 17px 17px}
+  .has-world .panels {padding-bottom: var(--visual)}
+  .panel {min-height: var(--reading); padding-block: calc(var(--header) + 18px) 14px}
+  .identity {width: 100%; padding: 0}
+  h1 {font-size: min(13.3vw, 8.5svh); line-height: .98; letter-spacing: -.062em}
+  .name-break {display: inline}
+  .profession {font-size: clamp(1.12rem,min(5vw,3.05svh),1.6rem); margin-top: clamp(17px,2.7svh,26px)}
+  .introduction .location, .drawing .location {display: none}
+  .inspect, .quick-next {height: 46px; bottom: var(--base); font-size: clamp(.875rem,3.7vw,1rem); gap: 8px}
+  .quick-next > span:first-child {width: 37px; height: 37px}
+  .point {right: -4%; font-size: .73rem}
+  .point-index {padding-left: 6px}
+  .point-1 {top: 29%}
+  .point-3 {top: 72%}
+  .leader::before {width: 7px; height: 7px; top: -3px}
+  .chapter {width: 100%}
+  .chapter .reference {font-size: .69rem; gap: 8px}
+  .chapter h2 {font-size: clamp(2.5rem, 10vw, 4rem); margin-block: 13px 10px}
+  .chapter h2.long-title {font-size: clamp(1.7rem,7.2vw,3.6rem)}
+  .chapter h3 {font-size: 1.22rem}
+  .chapter > p {font-size: 1rem; line-height: 1.38; margin-top: .58rem}
+  .case {margin-top: 13px}
+  .case > summary {min-height: 39px; font-size: .95rem; gap: 14px}
+  html:not(.has-world) .panel {padding-bottom: 85px}
+  html:not(.has-world) .panel picture {position: static; width: 100%; transform: none; margin-top: 14px}
+  html:not(.has-js) .masthead {position: sticky}
+  html:not(.has-js) .masthead-layout {grid-template-columns: 1fr auto; height: auto; padding-top: 9px}
+  html:not(.has-js) #navigation {grid-area: 2/1/3/3; justify-content: space-between; font-size: .9rem; gap: 0}
+  html:not(.has-js) .panel {scroll-margin-top: 40px}
+  html:not(.has-js) .introduction {padding-top: 30px}
+  .profile {padding-block: 66px}
+  .profile-inner {grid-template-columns: 100%; gap: 36px}
+  .profile-heading {position: static}
+  .profile-heading h2 {font-size: clamp(3.2rem, 12vw, 5.8rem)}
+  .profile-heading .location {margin-top: 18px}
+  .bio > p {font-size: clamp(1.19rem,4.2vw,1.6rem)}
+  .resume summary {font-size: 1.24rem}
+  .contact-inner {padding-block: 56px max(23px, env(safe-area-inset-bottom))}
+  .email-row {gap: 0; justify-content: space-between}
+  .email {font-size: min(6.9vw,3.55rem); gap: .24em}
+  .email-row button {height: 40px; width: 40px}
+  .email-row button .icon {height: 18px}
+  .footer-links {display: grid; grid-template-columns: 1fr auto; gap: 14px 0}
+  .footer-links a:nth-child(even) {justify-self: end}
+  .footer-links a {font-size: .975rem}
+  .dialog-shell {padding: 0 6% 6vh}
+  .case-dialog .dismiss {top: calc(14px + env(safe-area-inset-top)); margin-right: 0}
+  .case-dialog .case-content {padding-top: calc(20px + env(safe-area-inset-top))}
+  .case-dialog .reference {font-size: .68rem; gap: 8px; min-height: calc(76px + env(safe-area-inset-top)); margin-top: calc(-67px - env(safe-area-inset-top))}
+  .case-content h4 {font-size: 1.34rem}
+  .choices button {font-size: .88rem; min-height: 44px; padding: 6px 10px}
+  .route {padding: 14px 8px; font-size: .68rem; text-align: center}
+  .route .icon {flex-grow: 0}
+  .viewer-dialog {width: 100vw; height: 100dvh}
+  .model-room {padding: calc(24px + env(safe-area-inset-top)) 5% max(14px, env(safe-area-inset-bottom)); min-height: 560px}
+  .model-room .dismiss {right: 5%; top: calc(14px + env(safe-area-inset-top)); width: 42px; height: 42px}
+  .model-room h2 {font-size: 1.48rem}
+  .model-stage canvas, .model-stage img {height: calc(100% - 42px)}
+  .model-tools {flex-direction: column; flex-wrap: nowrap; justify-content: center; gap: 10px; padding-top: 12px}
+  .model-levels, .orbit {width: 100%; justify-content: center; flex-basis: auto; gap: 4px}
+  .model-levels button, .orbit button {padding-inline: 6px; font-size: clamp(.71rem, 3vw, .9rem); flex: 1 0 auto}
+  .orbit button {width: auto; padding-inline: 0}
+  .view-link {order: initial}
+}
+@media (max-width: 760px) and (max-height: 690px) {
+  :root {--visual: min(52svh, max(200px, 100svh - 316px)); --header: calc(58px + env(safe-area-inset-top)); --footer-space: 58px; --base: max(6px,env(safe-area-inset-bottom))}
+  .panel {padding-top: calc(var(--header) + 9px)}
+  .identity .profession {margin-top: 15px}
+  .chapter h2 {margin-block: 8px 6px; font-size: 2rem}
+  .chapter .reference {font-size: .65rem}
+  .chapter h3 {font-size: 1.09rem}
+  .chapter > p {font-size: .94rem; line-height: 1.34}
+  .case {margin-top: 5px}
+  .identity {transform: translateY(-12px)}
+}
+@media (max-width: 760px) and (min-height: 511px) and (max-height: 640px) and (orientation: portrait) {
+  .plate {
+    transform: translate(-50%,-50%) scale(calc(1 + var(--intro,1)*.21));
+    transform-origin: bottom center;
+  }
+}
+@media (min-width: 630px) and (max-width: 1024px) and (orientation: portrait) {
+  :root {--header: calc(80px + env(safe-area-inset-top))}
+  .has-world .stage {--footer-space: 90px}
+  .chapter {max-width: 91%}
+  .chapter h2 {font-size: 4.5rem}
+  .chapter h3 {font-size: 1.65rem}
+  .chapter > p {font-size: 1.24rem}
+  .profession {font-size: 1.75rem}
+}
+@media (max-height: 510px) and (orientation: landscape) {
+  :root {--header: 54px; --visual: 0px; --reading: 100svh; --base: 9px; --model-size: 69svh}
+  .has-world .stage {height: 100svh; top: 0; background: transparent; pointer-events: none}
+  .drawing::before {display: block; height: 64px}
+  .drawing::after {display: none}
+  .plate {left: 72.5%; width: var(--model-size); top: 50%; aspect-ratio: 1}
+  .sequence img, .sequence video, .sequence canvas {object-fit: contain}
+  .panel {padding-block: 65px 67px; min-height: 100svh}
+  .introduction .location, .drawing .location {display: none}
+  .identity, .chapter {width: 50%}
+  .name-break {display: block}
+  h1 {font-size: min(8vw,13svh)}
+  .profession {margin-top: 15px; font-size: 1rem}
+  .quick-next {height: 40px; font-size: .9rem}
+  .quick-next > span:first-child, .explore > span {width: 38px; height: 38px}
+  .inspect {height: 40px; font-size: .85rem}
+  .chapter h2 {margin: 10px 0; font-size: 2.3rem}
+  .chapter > p {font-size: .96rem}
+  .case {margin-top: 9px}
+  .chapter h3 {font-size: 1.12rem}
+  .model-room {height: auto; min-height: 480px}
+  .has-js #navigation {overflow: auto; max-height: calc(100svh - var(--header))}
+}
+@media (forced-colors: active) {
+  .sequence, .model-stage canvas, .model-stage img {mix-blend-mode: normal}
+  button, .point-index, .explore > span {border: 1px solid ButtonText}
+  #navigation [aria-current] {text-decoration: underline}
+}
+@media (max-width: 480px) {
+  .has-js .language :is(i,span) {display: none}
+  .has-js .language a {
+    min-width: 34px; color: var(--ink); text-decoration: underline;
+    text-underline-offset: 4px; text-decoration-thickness: 1px;
+  }
+  .has-js #navigation .menu-language {display: block; font-size: 1.05rem; letter-spacing: -.03em; color: var(--soft)}
+  .utilities {gap: clamp(6px, 4vw - 7px, 12px)}
+  .theme {margin-inline: -4px}
+  .reach .compact .icon {display: none}
+}
+@media (max-width: 350px) {
+  .utilities {gap: 4px}
+  .has-js .language a {min-width: 30px}
+  .reach > a:not(.download) {width: 36px}
+}
+/* The interactive model paints its own dark background. */
+html[data-theme="dark"] .model-stage canvas {mix-blend-mode: normal}
