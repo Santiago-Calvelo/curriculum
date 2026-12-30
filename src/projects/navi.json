@@ -1,0 +1,89 @@
+{
+  "id": "navi",
+  "title": "NAVI",
+  "order": 30,
+  "stack": [
+    "Rust",
+    "Win32",
+    "Direct2D",
+    "DirectWrite"
+  ],
+  "es": {
+    "category": "Proyecto personal",
+    "role": "Desarrollo nativo para Windows",
+    "context": "Programación de sistemas",
+    "date": "Proyecto personal",
+    "subtitle": "Un asistente en el escritorio",
+    "intro": "Con NAVI exploro la programación de sistemas en Rust. Es un asistente visual de escritorio para Windows. Mi objetivo es minimizar su consumo de recursos en reposo.",
+    "image": "Detalle de una placa con un procesador, módulos de memoria y disipadores.",
+    "story": "En el backend suelo pensar en lo que cuesta atender una solicitud. En el escritorio me pregunto cuántos recursos necesita una aplicación que queda abierta entre una interacción y la siguiente.",
+    "choice": {
+      "name": "Dos momentos de una aplicación nativa",
+      "options": [
+        "En uso",
+        "En reposo"
+      ],
+      "paths": [
+        [
+          "Acción",
+          "Asistente",
+          "Respuesta"
+        ],
+        [
+          "Sin actividad",
+          "Asistente",
+          "Reposo"
+        ]
+      ],
+      "text": [
+        "NAVI usa las bibliotecas nativas de Windows para dibujar el asistente y el texto directamente en el escritorio.",
+        "Mi objetivo es que NAVI pueda quedarse abierto entre interacciones y consuma pocos recursos mientras espera."
+      ]
+    },
+    "decisions": [
+      [
+        "Trabajar cerca de Windows",
+        "Elegí Rust y Win32 para explorar la relación entre la aplicación y el sistema operativo. Uso Direct2D y DirectWrite para el dibujo y el texto."
+      ]
+    ]
+  },
+  "en": {
+    "category": "Personal project",
+    "role": "Native Windows development",
+    "context": "Systems programming",
+    "date": "Personal project",
+    "subtitle": "A desktop companion",
+    "intro": "NAVI is a visual desktop assistant for Windows and my way of exploring systems programming in Rust. My goal is to keep resource use low while it’s idle.",
+    "image": "A close look at a circuit board with a processor, memory modules and heat sinks.",
+    "story": "On the backend I often think about the cost of handling a request. On the desktop I ask a different question. How many resources does an application need to stay open between interactions?",
+    "choice": {
+      "name": "Two states of a native application",
+      "options": [
+        "Active",
+        "Idle"
+      ],
+      "paths": [
+        [
+          "Action",
+          "Assistant",
+          "Response"
+        ],
+        [
+          "No activity",
+          "Assistant",
+          "Idle"
+        ]
+      ],
+      "text": [
+        "NAVI uses native Windows libraries to draw the assistant and its text directly on the desktop.",
+        "My goal is to keep NAVI available between interactions while using as few resources as possible when idle."
+      ]
+    },
+    "decisions": [
+      [
+        "Working close to Windows",
+        "I chose Rust and Win32 to explore the relationship between the application and the operating system. I use Direct2D for drawing and DirectWrite for text."
+      ]
+    ]
+  }
+}

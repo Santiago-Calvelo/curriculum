@@ -1,0 +1,110 @@
+{
+  "id": "cearca",
+  "title": "CEARCA",
+  "order": 10,
+  "stack": [
+    "Node.js",
+    "TypeScript",
+    "NestJS",
+    "TypeORM",
+    "SQL Server",
+    "Next.js",
+    "React",
+    "Podman",
+    "GitHub Actions"
+  ],
+  "es": {
+    "category": "Experiencia profesional",
+    "role": "Técnico IT · Desarrollo de software interno",
+    "context": "CEARCA S.A. · La Tablada, Buenos Aires",
+    "date": "Abril 2025 – Actualidad",
+    "subtitle": "Trazabilidad de producción",
+    "intro": "Integré el ERP y las bases heredadas en una plataforma web. Producción y contabilidad pueden seguir el avance de cada pedido con los mismos datos.",
+    "image": "Planta industrial en corte con bobinas y una zona de despacho.",
+    "story": "Soy el único responsable técnico de la plataforma. Diseñé y desarrollé el backend y la interfaz, y me ocupo de mantenerlos en producción. El laboratorio está incorporándose al sistema.",
+    "choice": {
+      "name": "¿Qué pasa si el ERP no devuelve datos?",
+      "options": [
+        "Con cambios",
+        "Respuesta vacía"
+      ],
+      "paths": [
+        [
+          "ERP",
+          "Diferencias",
+          "Base propia"
+        ],
+        [
+          "ERP",
+          "Detención",
+          "Datos intactos"
+        ]
+      ],
+      "text": [
+        "El proceso lee el ERP en modo de solo lectura, compara los registros y aplica únicamente las diferencias en una base propia.",
+        "Si el origen no devuelve registros, la sincronización se detiene. Así, una respuesta vacía nunca borra el último estado conocido de los pedidos."
+      ]
+    },
+    "decisions": [
+      [
+        "Un solo criterio de acceso",
+        "Unifiqué cuatro mecanismos de permisos en un modelo centralizado de roles. Cuando una persona necesita un permiso puntual, puedo asignárselo sin cambiar el acceso de todo su equipo."
+      ],
+      [
+        "Del cambio al despliegue",
+        "Configuré un pipeline de CI/CD en GitHub Actions con un runner propio y Podman. Antes de integrar un cambio, el pipeline busca secretos en el código, verifica tipos, compila y ejecuta las pruebas."
+      ],
+      [
+        "Operación diaria",
+        "También administro la red y doy soporte a los sistemas de la empresa. Ese contacto con los equipos me ayuda a entender cómo usan lo que desarrollo."
+      ]
+    ]
+  },
+  "en": {
+    "category": "Professional experience",
+    "role": "IT Technician · Internal software development",
+    "context": "CEARCA S.A. · La Tablada, Buenos Aires",
+    "date": "April 2025 – Present",
+    "subtitle": "Production traceability",
+    "intro": "I brought the ERP and legacy databases together in a web application. Production and accounting now track each order using the same data.",
+    "image": "A cutaway factory with cable reels and a shipping area.",
+    "story": "I’m the sole technical owner of the platform. I designed and built the backend and interface, and I keep both running in production. The lab is now joining the teams that use it.",
+    "choice": {
+      "name": "What if the ERP returns no records?",
+      "options": [
+        "Changes found",
+        "Empty result"
+      ],
+      "paths": [
+        [
+          "ERP",
+          "Differences",
+          "Local database"
+        ],
+        [
+          "ERP",
+          "Sync stops",
+          "Data intact"
+        ]
+      ],
+      "text": [
+        "The sync process has read-only access to the ERP. It compares the records and applies just the differences to a dedicated database.",
+        "If the source returns no records, the sync stops. An empty result can never wipe out the last known state of the orders."
+      ]
+    },
+    "decisions": [
+      [
+        "One access policy",
+        "I brought four permission systems together under one role-based model. I can grant an individual an exception without changing access for their entire team."
+      ],
+      [
+        "From pull request to production",
+        "I set up a CI/CD pipeline with GitHub Actions, a self-hosted runner and Podman. Before a change can be merged, the pipeline scans for secrets, checks types, builds the application and runs the tests."
+      ],
+      [
+        "Day-to-day operations",
+        "I also manage the company network and support its systems. Working directly with the teams helps me see how they use the software I build."
+      ]
+    ]
+  }
+}

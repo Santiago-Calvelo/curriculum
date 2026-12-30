@@ -1,0 +1,131 @@
+{
+  "id": "sage",
+  "title": "SAGE",
+  "order": 20,
+  "stack": [
+    "NestJS",
+    "Prisma",
+    "PostgreSQL",
+    "Redis",
+    "Auth0",
+    "zxing-cpp",
+    "Google Places",
+    "Docker",
+    "GitHub Actions",
+    "VPS"
+  ],
+  "es": {
+    "category": "Proyecto académico",
+    "role": "Líder de desarrollo backend",
+    "context": "Tecnicatura Superior en Sistemas IT",
+    "date": "6 meses · 4 personas a cargo",
+    "subtitle": "Del QR al mapa del evento",
+    "intro": "Lideré a cuatro desarrolladores de backend. Creé el recepcionista virtual, la acreditación por QR y los mapas que guían a los asistentes dentro del evento.",
+    "image": "Acceso a un evento con boletería, molinetes y escenario.",
+    "story": "SAGE reúne la planificación de eventos presenciales, la gestión de invitados y proveedores, un asistente con IA, métricas e informes. Durante seis meses diseñé la base de datos, distribuí tareas y revisé el código del equipo.",
+    "choice": {
+      "name": "¿Qué pasa si se escanea dos veces el mismo QR?",
+      "options": [
+        "Primer ingreso",
+        "QR repetido"
+      ],
+      "paths": [
+        [
+          "Lectura",
+          "Validación",
+          "Ingreso"
+        ],
+        [
+          "Lectura",
+          "Validación",
+          "Duplicado"
+        ]
+      ],
+      "text": [
+        "El recepcionista virtual detecta a la persona, la saluda y lee su QR con zxing-cpp. El sistema central valida el código y sincroniza la acreditación con el recepcionista.",
+        "El validador central reconoce que la entrada ya se usó. El recepcionista recibe ese resultado y se evita registrar un segundo ingreso."
+      ]
+    },
+    "decisions": [
+      [
+        "Búsqueda de proveedores",
+        "Guardé en Redis los resultados de Google Places. Cuando se repite una búsqueda y el resultado sigue vigente, el backend lo devuelve sin hacer otra consulta paga."
+      ],
+      [
+        "Despliegue de todos los repositorios",
+        "Configuré la infraestructura en un VPS y automaticé el despliegue continuo con Docker y GitHub Actions para todos los repositorios de SAGE."
+      ]
+    ],
+    "map": {
+      "title": "Cómo llegar dentro del evento",
+      "intro": "Modelé zonas y puntos de interés para que el asistente virtual pudiera dar indicaciones. El módulo de mapas genera la ruta y los pasos para llegar a destino.",
+      "label": "Ejemplo sobre la maqueta",
+      "entry": "Acceso",
+      "options": [
+        "Escenario",
+        "Terraza"
+      ],
+      "instructions": [
+        "Pasá por los molinetes y seguí de frente hasta la escalera del escenario.",
+        "Después de los molinetes, girá a la derecha y subí por la escalera lateral a la terraza."
+      ]
+    }
+  },
+  "en": {
+    "category": "Academic project",
+    "role": "Backend Development Lead",
+    "context": "IT Systems technical program",
+    "date": "6 months · Team of four",
+    "subtitle": "From QR check-in to wayfinding",
+    "intro": "I led four backend developers. I built the virtual receptionist, QR check-in and indoor maps that help guests find their way around the venue.",
+    "image": "An event entrance with a ticket booth, turnstiles and a stage.",
+    "story": "SAGE brings together in-person event planning, guest and vendor management, an AI assistant, metrics and reporting. Over six months, I designed the database, assigned tasks and reviewed the team’s code.",
+    "choice": {
+      "name": "What happens when someone scans the same QR code twice?",
+      "options": [
+        "First check-in",
+        "Repeat scan"
+      ],
+      "paths": [
+        [
+          "Scan",
+          "Validation",
+          "Admitted"
+        ],
+        [
+          "Scan",
+          "Validation",
+          "Duplicate"
+        ]
+      ],
+      "text": [
+        "The virtual receptionist detects a visitor, greets them and reads their QR code using zxing-cpp. A central service validates the code and syncs the check-in with the receptionist.",
+        "The central service recognizes that the ticket has already been used. It sends that result back to the receptionist, preventing a second check-in."
+      ]
+    },
+    "decisions": [
+      [
+        "Vendor search",
+        "I cached Google Places results in Redis. If a search is repeated while its results are still valid, the backend returns them without another paid API call."
+      ],
+      [
+        "Deploying every repository",
+        "I configured a VPS and set up continuous deployment with Docker and GitHub Actions for every SAGE repository."
+      ]
+    ],
+    "map": {
+      "title": "Finding a route inside the venue",
+      "intro": "I modeled zones and points of interest so the virtual assistant could give directions. The indoor mapping module generates the route and the steps to reach a destination.",
+      "label": "Example using the model",
+      "entry": "Entrance",
+      "options": [
+        "Stage",
+        "Terrace"
+      ],
+      "instructions": [
+        "Walk through the turnstiles and continue straight to the steps in front of the stage.",
+        "Turn right after the turnstiles and take the stairs on the side up to the terrace."
+      ]
+    }
+  }
+}
