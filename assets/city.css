@@ -42,14 +42,12 @@
   .plot {min-width: 38px; min-height: 36px}
 }
 
-/* The route replaces the local clock while the reader is in the district. */
+/* The route takes the local clock's place at the foot of the drawing. */
 .route-nav {
   position: absolute; left: 50%; transform: translateX(-50%); bottom: var(--base);
   display: flex; align-items: center; height: 50px; gap: 22px; pointer-events: auto;
 }
-.journey[data-active="0"] .route-nav:not(:focus-within),
-.journey:has(.route-nav:focus-within) .drawing .location,
-.journey:not([data-active="0"]) .drawing .location {visibility: hidden}
+.journey .drawing .location {visibility: hidden}
 .route-map {
   display: flex; align-items: center; gap: 8px; min-height: 44px;
   font-size: 1rem; font-weight: 555; letter-spacing: -.03em;
@@ -81,7 +79,8 @@
   .route-map {width: 44px; justify-content: center}
   .stops {display: none}
   .quick-next {max-width: 45vw}
-  .journey[data-active="0"] .quick-next {max-width: 60vw}
+  .journey[data-active="0"] .quick-next {max-width: 40vw}
+  .journey[data-active="0"] .quick-next > span:last-child {white-space: normal; line-height: 1.1}
 }
 @media (prefers-reduced-motion:no-preference) {
   .plot::before {transition: box-shadow .16s}
@@ -206,12 +205,10 @@
 
 /* A longer catalogue exposes its full map directly from the overview. */
 .route-map strong {display: none; font-weight: 550}
-.journey[data-expanded][data-active="0"] .route-nav {visibility: visible}
 .journey[data-expanded][data-active="0"] :is(.drawing .location,.stops,.route-map span) {display: none}
 .journey[data-expanded][data-active="0"] .route-map strong {display: inline}
 @media (max-width: 760px), (max-width: 1024px) and (orientation: portrait) {
   .journey[data-expanded][data-active="0"] .route-map strong {display: none}
-  .journey[data-expanded][data-active="0"] .quick-next {max-width: 45vw}
 }
 .elevation {aspect-ratio: 1; width: 100%; margin: auto}
 .elevation svg {width: 100%; height: 100%; stroke: var(--soft); stroke-width: .77}
