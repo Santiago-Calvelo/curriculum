@@ -204,9 +204,12 @@ html[data-theme="dark"] .icon-moon, html:not([data-theme="dark"]) .icon-sun {dis
 .sequence {
   position: absolute; inset: 0; mix-blend-mode: var(--plate);
   clip-path: inset(1px);
-  --fade: calc(2% + (1 - var(--intro,1)) * 6%);
-  mask-image: linear-gradient(90deg,transparent,black var(--fade),black calc(100% - var(--fade)),transparent),
-              linear-gradient(transparent,black 13%,black 87%,transparent);
+  --fade: calc(2% + (1 - var(--intro,1)) * 14%);
+  /* At a stop the neighbouring blocks fill the frame: dissolve them into the
+     page on every side. The overview island keeps almost the whole plate. */
+  mask-image: linear-gradient(90deg,transparent,#0006 calc(var(--fade) / 2),black var(--fade),black calc(100% - var(--fade)),#0006 calc(100% - var(--fade) / 2),transparent),
+              linear-gradient(transparent,#0006 9%,black 20%,black 76%,#0006 89%,transparent),
+              radial-gradient(closest-side,black calc(72% + var(--intro,1) * 28%),transparent calc(112% + var(--intro,1) * 28%));
   -webkit-mask-composite: source-in;
   mask-composite: intersect;
 }

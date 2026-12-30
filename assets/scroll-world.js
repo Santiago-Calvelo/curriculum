@@ -38,9 +38,12 @@
     const playable = !!document.createElement('video').canPlayType('video/mp4; codecs="avc1.640028"')
     const films = new Map()
     const night = () => html.dataset.theme === 'dark'
+    // `frame` is where the scroll asks the camera to be and `intent` where it is,
+    // both counted in frames along the whole tour, so it can cross a stop in motion.
     let active = -1, visible = -1, leg = 0, stops = [], frame = 0
     let scheduled = 0, dirty = true, previous = 0, warm = false
-    let player = null, currentFilm = null, reader = null, intent = 0, lastSeek = -1
+    let player = null, currentFilm = null, reader = null, intent = 0, velocity = 0, lastSeek = -1
+    const shown = () => Math.min(last - 1, Math.floor(intent / frames))
 
     posters.forEach(group => host.append(...group))
     root.querySelector('.drawing').append(root.querySelector('.introduction .location'))
@@ -84,9 +87,9 @@
     }
     function prepare(i) {
       const current = segment(i)
-      const adjacent = segment(i + (frame >= frames / 2 ? 1 : -1))
+      const adjacent = segment(i + (frame - i * frames >= frames / 2 ? 1 : -1))
       for (const key of films.keys()) {
-        if (key !== current && key !== adjacent) drop(key)
+        if (key !== current && key !== adjacent && key !== segment(shown())) drop(key)
       }
       if (warm && scrollY < stops.at(-1) + innerHeight * .5) {
         load(current)
@@ -244,18 +247,20 @@
       announce(i + Math.round(t))
       // The render already eases at the ends. Reserve a few pixels at
       // either side of the anchor for the higher-resolution still.
-      const target = frames * clamp((t - .028) / .944)
-      if (leg !== i || Math.abs(target - intent) > frames * .55) {
-        intent = target
-        poster(active)
-      }
-      if (leg !== i) dispose()
       const previousLeg = leg
       leg = i
-      frame = target
+      frame = i * frames + frames * clamp((t - .028) / .944)
+      // A jump across the tour (a map link, a restored position) is not flown.
+      if (Math.abs(frame - intent) > frames * 1.2) {
+        intent = frame
+        velocity = 0
+        poster(active)
+      }
       if (!warm && scrollY > 0) warm = true
       if (was !== active || previousLeg !== leg || (segment(i) && !films.has(segment(i)))) prepare(i)
       if (still() || !segment(leg)) {
+        intent = frame
+        velocity = 0
         poster(active)
         pose(leg, active - leg)
       }
@@ -263,41 +268,55 @@
     function tick(now) {
       scheduled = 0
       if (dirty) read()
-      const elapsed = Math.min(80, now - previous)
-      previous = now
+      const elapsed = previous ? Math.min(.08, (now - previous) / 1000) : 1/60
+      previous = 0
       if (document.hidden || still()) return
-      const film = films.get(segment(leg))
+      // A critically damped spring: wheel notches arrive as steps, the camera
+      // keeps its speed between them and still settles without overshooting.
+      if (intent !== frame) {
+        const omega = 16, decay = Math.exp(-omega * elapsed)
+        const offset = intent - frame, push = (velocity + omega * offset) * elapsed
+        velocity = (velocity - omega * push) * decay
+        intent = frame + (offset + push) * decay
+        if (Math.abs(intent - frame) < .5 && Math.abs(velocity) < 20) {
+          intent = frame
+          velocity = 0
+        } else {
+          previous = now
+          schedule()
+        }
+      }
+      const at = shown()
+      const position = Math.round(intent) - at * frames
+      const wanted = Math.max(0, Math.min(position, frames))
+      const film = films.get(segment(at))
       if (!film?.url || film.failed) {
         poster(active)
-        pose(leg, active - leg)
+        pose(at, active - at)
         return
       }
       // At most one decoder and one seek in flight. Discard stale targets
       // during a flick and never hold up scrolling or the article text.
       if (currentFilm !== film) {
-        poster(active)
+        poster(at + Math.round(wanted / frames))
         attach(film)
       }
-      const distance = frame - intent
-      intent = Math.abs(distance) < .5 ? frame : intent + distance * (1 - Math.exp(-elapsed / 36))
-      const wanted = Math.round(intent)
-      if (Math.abs(intent - frame) > .25) schedule()
       if (wanted === 0 || wanted === frames) {
-        poster(leg + Number(wanted === frames))
-        pose(leg,wanted / frames)
+        poster(at + Number(wanted === frames))
+        pose(at,wanted / frames)
         return
       }
       if (reader) {
         const painted = reader.draw(wanted)
         if (painted >= 0) {
-          pose(leg,painted / frames)
+          pose(at,painted / frames)
           revealFilm()
         }
         return
       }
       if (player.readyState < 2 || player.seeking || !Number.isFinite(player.duration)) return
       if (lastSeek > 0 && Math.abs(lastSeek - wanted) <= 18) {
-        pose(leg, lastSeek / frames)
+        pose(at, lastSeek / frames)
         revealFilm()
       }
       if (lastSeek === wanted) return

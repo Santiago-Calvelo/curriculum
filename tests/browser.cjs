@@ -17,7 +17,7 @@ const url = lang => base+(lang==='en'?'en/':'')
 
 async function open(browser, viewport, lang='es', options={}, setup, target=url(lang)) {
   const [width,height] = viewport
-  const page = await browser.newPage({viewport:{width,height},isMobile:width<760,hasTouch:width<760,...options})
+  const page = await browser.newPage({viewport:{width,height},isMobile:width<760,hasTouch:width<760,locale:'es-AR',...options})
   page.setDefaultTimeout(6000)
   page.on('pageerror',e=>errors.push(e.message))
   page.on('response',r=>{if (r.status()>=400) errors.push(r.status()+' '+r.url())})
@@ -337,6 +337,15 @@ async function theme(browser) {
   assert.equal(await page.locator('picture.day.show').count()+await page.locator('video.show').count()>0,true)
   await page.reload()
   assert.equal(await page.locator('html').getAttribute('data-theme'),'light')
+  // The pick holds until the system changes, live or between visits.
+  await page.emulateMedia({colorScheme:'light'})
+  await page.emulateMedia({colorScheme:'dark'})
+  await page.waitForFunction(()=>document.documentElement.dataset.theme==='dark')
+  for (const stale of ['light','light:light']) {
+    await page.evaluate(value=>localStorage.setItem('theme',value),stale)
+    await page.reload()
+    assert.equal(await page.locator('html').getAttribute('data-theme'),'dark','stale pick '+stale)
+  }
   await page.close()
   const problems=[]
   for (const width of [320,360,390,480,768,930,931,1024,1100,1280,1440,1920]) {

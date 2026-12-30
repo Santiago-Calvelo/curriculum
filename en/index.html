@@ -23,7 +23,8 @@
   <link rel="icon" href="../assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="../assets/fonts/spacegrotesk.woff2" type="font/woff2" crossorigin>
   <script>(function(){var d=document,t;try{t=localStorage.getItem('theme')}catch(e){}
-    if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    var s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',p=(t||'').split(':');
+    t=p[1]===s&&(p[0]==='dark'||p[0]==='light')?p[0]:s;
     d.documentElement.dataset.theme=t;
     if(t==='dark')d.querySelector('meta[name=theme-color]').content='#141517';
     var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';

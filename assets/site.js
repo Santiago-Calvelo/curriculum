@@ -54,7 +54,6 @@
 
   const lamp = one('[data-theme-toggle]')
   const system = matchMedia('(prefers-color-scheme: dark)')
-  const saved = () => { try { return localStorage.getItem('theme') } catch { return null } }
   function theme(name) {
     const changed = html.dataset.theme !== name
     html.dataset.theme = name
@@ -63,13 +62,20 @@
     if (changed) document.dispatchEvent(new Event('themechange'))
   }
   theme(html.dataset.theme)
+  const scheme = () => system.matches ? 'dark' : 'light'
+  const forget = () => { try { localStorage.removeItem('theme') } catch { /* nothing kept */ } }
   lamp.addEventListener('click',() => {
     const name = html.dataset.theme === 'dark' ? 'light' : 'dark'
-    try { localStorage.setItem('theme',name) } catch { /* the choice lasts for this page */ }
+    // A pick only lasts while the system stays as it was when it was made.
+    try { localStorage.setItem('theme',name + ':' + scheme()) } catch { /* the choice lasts for this page */ }
     theme(name)
   })
-  // Follow the system until the reader picks a theme.
-  system.addEventListener('change',() => { if (!saved()) theme(system.matches ? 'dark' : 'light') })
+  // Changing the system's mode always wins.
+  system.addEventListener('change',() => { forget(); theme(scheme()) })
+
+  languages.forEach(link => link.addEventListener('click',() => {
+    try { localStorage.setItem('lang',link.lang) } catch { /* the system decides again */ }
+  }))
 
   function pageState() {
     const y = innerHeight * .42

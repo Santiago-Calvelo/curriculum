@@ -17,8 +17,14 @@ const NARROW = '(max-width: 760px), (max-width: 1024px) and (orientation: portra
 
 // Runs before the first paint, so the page never flashes the other theme and
 // only the plate that will be seen is requested early.
-const boot = base => `(function(){var d=document,t;try{t=localStorage.getItem('theme')}catch(e){}
-    if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+// The root page is the default: it hands over to English unless the system (or
+// the reader's last pick) is Spanish. An explicit /en/ address is left alone.
+const speak = `var g;try{g=localStorage.getItem('lang')}catch(e){}
+    if(!/^es/i.test(g||navigator.language))location.replace('en/index.html'+location.search+location.hash);
+    `
+const boot = (base,lang) => `(function(){${lang==='es'?speak:''}var d=document,t;try{t=localStorage.getItem('theme')}catch(e){}
+    var s=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light',p=(t||'').split(':');
+    t=p[1]===s&&(p[0]==='dark'||p[0]==='light')?p[0]:s;
     d.documentElement.dataset.theme=t;
     if(t==='dark')d.querySelector('meta[name=theme-color]').content='#141517';
     var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
@@ -58,7 +64,7 @@ function meta(t, base, origin) {
   <link rel="alternate" hreflang="en" href="${origin ? url('en') : t.lang === 'es' ? other(t) : 'index.html'}">
   <link rel="icon" href="${base}assets/mark.svg" type="image/svg+xml">
   <link rel="preload" as="font" href="${base}assets/fonts/spacegrotesk.woff2" type="font/woff2" crossorigin>
-  <script>${boot(base)}</script>
+  <script>${boot(base,t.lang)}</script>
   <link rel="stylesheet" href="${base}assets/site.css">
   <link rel="stylesheet" href="${base}assets/city.css">
   <script type="application/ld+json">${JSON.stringify(person)}</script>

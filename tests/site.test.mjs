@@ -69,6 +69,23 @@ for (const t of [es,en]) {
   })
 }
 
+test('The root page follows the system language until the reader picks one',()=>{
+  const boot = page(es).match(/<script>(\(function[\s\S]+?)<\/script>/)[1]
+  const run = (language, saved) => {
+    let sent = null
+    const node = {dataset:{}, append(){}}
+    new Function('localStorage','navigator','location','matchMedia','document', boot)(
+      {getItem:key=>key==='lang' ? saved : null}, {language}, {search:'', hash:'#sage', replace:url=>{sent=url}},
+      ()=>({matches:false}), {documentElement:node, head:node, createElement:()=>({}), querySelector:()=>node})
+    return sent
+  }
+  assert.equal(run('es-AR',null),null)
+  assert.equal(run('en-US',null),'en/index.html#sage')
+  assert.equal(run('en-US','es'),null)
+  assert.equal(run('es-AR','en'),'en/index.html#sage')
+  assert.doesNotMatch(page(en),/location\.replace/)
+})
+
 test('Bilingual content, source attributions and project examples',()=>{
   assert.deepEqual(es.projects.map(p=>p.id),en.projects.map(p=>p.id))
   assert.deepEqual(es.sections.map(s=>s[1].length),en.sections.map(s=>s[1].length))
