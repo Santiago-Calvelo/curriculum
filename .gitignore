@@ -1,0 +1,6 @@
+tmp/
+dist/
+optix7cache.db
+.playwright-mcp/
+__pycache__/
+node_modules/

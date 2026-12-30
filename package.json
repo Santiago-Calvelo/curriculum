@@ -1,0 +1,17 @@
+{
+  "name": "santiago-calvelo-falduti",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "Santiago Calvelo Falduti · bilingual portfolio and Scroll World tour",
+  "scripts": {
+    "dev": "node tools/serve.mjs",
+    "start": "node tools/serve.mjs",
+    "generate": "node tools/build.mjs --pages-only",
+    "build": "node tools/build.mjs",
+    "test": "node --test tests/site.test.mjs",
+    "test:browser": "node tests/browser.cjs",
+    "test:firefox": "node --test tests/firefox.test.mjs"
+  },
+  "engines": {"node": ">=20"}
+}
