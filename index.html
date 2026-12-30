@@ -1,0 +1,383 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <title>Santiago Calvelo Falduti — Backend Engineer | DevOps & Infrastructure</title>
+  <meta name="description" content="Backend Engineer en Buenos Aires. Diseño servicios con Node.js y TypeScript, integro sistemas y automatizo despliegues para entornos industriales y eventos.">
+  <meta name="author" content="Santiago Calvelo Falduti">
+  <meta name="theme-color" content="#f7f7f5">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Santiago Calvelo Falduti — Backend Engineer | DevOps & Infrastructure">
+  <meta property="og:description" content="Backend Engineer en Buenos Aires. Diseño servicios con Node.js y TypeScript, integro sistemas y automatizo despliegues para entornos industriales y eventos.">
+  <meta property="og:locale" content="es_AR">
+  <meta property="og:image" content="./assets/share-es.png">
+  <meta property="og:image:type" content="image/png">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja.">
+  <meta name="twitter:card" content="summary_large_image">
+  
+  <link rel="alternate" hreflang="es" href="./index.html">
+  <link rel="alternate" hreflang="en" href="en/index.html">
+  <link rel="icon" href="./assets/mark.svg" type="image/svg+xml">
+  <link rel="preload" as="font" href="./assets/fonts/spacegrotesk.woff2" type="font/woff2" crossorigin>
+  <script>(function(){var d=document,t;try{t=localStorage.getItem('theme')}catch(e){}
+    if(t!=='dark'&&t!=='light')t=matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light';
+    d.documentElement.dataset.theme=t;
+    if(t==='dark')d.querySelector('meta[name=theme-color]').content='#141517';
+    var l=d.createElement('link');l.rel='preload';l.as='image';l.fetchPriority='high';
+    l.href='./assets/world/'+(t==='dark'?'night/':'')+(matchMedia('(max-width: 760px), (max-width: 1024px) and (orientation: portrait)').matches?'overview-m.webp':'overview.webp');
+    d.head.append(l)})()</script>
+  <link rel="stylesheet" href="./assets/site.css">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"Person","name":"Santiago Calvelo Falduti","jobTitle":"Backend Engineer","email":"mailto:scalvelo15@gmail.com","sameAs":["https://www.linkedin.com/in/santiago-calvelo-falduti-4a78913b3/","https://github.com/Santiago-Calvelo"],"homeLocation":{"@type":"City","name":"Buenos Aires, Argentina"},"knowsAbout":["Node.js","TypeScript","DevOps","SQL Server","PostgreSQL","Rust"],"worksFor":{"@type":"Organization","name":"CEARCA S.A."}}</script>
+  <script src="./assets/world/index.js" defer></script>
+  <script src="./assets/frames.js" defer></script>
+  <script src="./assets/scroll-world.js" defer></script>
+  <script src="./assets/site.js" defer></script>
+</head>
+<body>
+  <a href="#home" class="skip">Ir al contenido</a>
+  <header class="masthead" data-header>
+    <div class="wrap masthead-layout">
+      <a href="#home" class="brand" aria-label="Santiago Calvelo Falduti · Ir al inicio"><svg class="mark" aria-hidden="true" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 52 48" width="52" height="48" fill="currentColor">
+<path d="m1 14 24-13 24 13-8.6 4.7L25 10.3l-6.65 3.6L49 30.6 25 43.7l-24-13 8.65-4.72L25 34.36l6.67-3.65L1 14Z"/>
+<path d="m1 18.4 8.6 4.65L1 27.7Zm48 0-8.55 4.65L49 27.7Z"/>
+</svg></a>
+      <nav id="navigation" aria-label="Navegación principal">
+        <a href="#home" aria-current="location">Inicio</a><a href="#cearca">Proyectos</a>
+        <div class="directory">
+          <button class="directory-toggle" type="button" aria-controls="project-index" aria-expanded="false" aria-label="Índice de proyectos" title="Índice de proyectos"><svg class="icon icon-chevron" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="m5 9 7 7 7-7"/></svg></button>
+          <div class="menu-projects" id="project-index" role="group" aria-label="Índice de proyectos">
+            <a href="#cearca"><span>01</span><b>CEARCA</b><small>Trazabilidad de producción</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="#sage"><span>02</span><b>SAGE</b><small>Del QR al mapa del evento</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="#navi"><span>03</span><b>NAVI</b><small>Un asistente en el escritorio</small><svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+          </div>
+        </div><a href="#about">Sobre mí</a><a href="#contact">Contacto</a>
+        <a class="menu-language" lang="en" hreflang="en" data-locale href="en/index.html">Read in English</a>
+      </nav>
+      <div class="utilities">
+        <div class="language" role="group" aria-label="Idioma">
+          <span lang="es" aria-current="true">ES</span><i aria-hidden="true">/</i><a lang="en" aria-label="Read in English" hreflang="en" data-locale href="en/index.html">EN</a>
+        </div>
+        <div class="reach">
+          <a href="https://www.linkedin.com/in/santiago-calvelo-falduti-4a78913b3/" rel="me noopener" target="_blank" aria-label="LinkedIn" title="LinkedIn"><svg class="icon icon-linkedin" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 10v11M4 3.6v.2M10 21V10M10 15.2c0-3.4 2.2-5.2 5-5.2s5 1.8 5 5.2V21"/></svg></a><a href="https://github.com/Santiago-Calvelo" rel="me noopener" target="_blank" aria-label="GitHub" title="GitHub"><svg class="icon icon-github" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.9a3.4 3.4 0 0 0-1-2.6c3.200-.3 6.500-1.500 6.500-7A5.400 5.400 0 0 0 20 4.800 5 5 0 0 0 19.900 1S18.700.700 16 2.500a13.400 13.400 0 0 0-7 0C6.300.700 5.100 1 5.100 1A5 5 0 0 0 5 4.800a5.400 5.400 0 0 0-1.500 3.700c0 5.500 3.300 6.700 6.500 7A3.400 3.400 0 0 0 9 18.100V22"/></svg></a>
+          <a class="download compact" href="./assets/cv/santiago-calvelo-falduti-es.pdf" download
+    aria-label="Descargar CV en español, PDF"><span>Descargar CV</span><span aria-hidden="true">CV</span><svg class="icon icon-download" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v13M6.5 9.5 12 15l5.5-5.5M4 17v4h16v-4"/></svg></a>
+        </div>
+        <button type="button" class="theme" data-theme-toggle aria-pressed="false" aria-label="Modo oscuro" title="Modo oscuro"><svg class="icon icon-moon" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M20.500 14.500A9 9 0 1 1 9.500 3.500a7 7 0 0 0 11 11Z"/></svg><svg class="icon icon-sun" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M16.500 12a4.500 4.500 0 1 1-9 0 4.500 4.500 0 1 1 9 0ZM12 1.500v2M12 20.500v2M1.500 12h2M20.500 12h2M4.600 4.600 6 6M18 18l1.400 1.400M4.600 19.400 6 18M18 6l1.400-1.400"/></svg></button>
+        <button type="button" class="menu-toggle" aria-label="Menú" data-close="Cerrar menú" aria-controls="navigation" aria-expanded="false">
+          <svg class="icon icon-menu" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M1 8h22M1 16h22"/></svg><svg class="icon icon-close" aria-hidden="true" width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg>
+        </button>
+      </div>
+    </div>
+  </header>
+  <main>
+    <div class="journey" data-journey>
+      <div class="stage" data-world>
+    <div class="drawing">
+      <div class="plate">
+        <div class="projection" aria-hidden="true"></div>
+        <div class="sequence" data-sequence data-folder="./assets/world/" role="img" aria-label="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja."></div>
+        <nav class="callouts" aria-label="Niveles de la maqueta">
+          <a class="point point-1" href="#cearca" aria-label="01 · CEARCA">
+            <span class="leader"></span><span class="point-index">01</span><span class="tip">CEARCA</span>
+          </a><a class="point point-2" href="#sage" aria-label="02 · SAGE">
+            <span class="leader"></span><span class="point-index">02</span><span class="tip">SAGE</span>
+          </a><a class="point point-3" href="#navi" aria-label="03 · NAVI">
+            <span class="leader"></span><span class="point-index">03</span><span class="tip">NAVI</span>
+          </a>
+        </nav>
+      </div>
+      <nav class="floors" aria-label="Ir a un proyecto">
+        <a href="#home" aria-current="location"><span class="floor-name">Inicio</span><span>00</span></a><a href="#cearca"><span class="floor-name">CEARCA</span><span>01</span></a><a href="#sage"><span class="floor-name">SAGE</span><span>02</span></a><a href="#navi"><span class="floor-name">NAVI</span><span>03</span></a>
+      </nav>
+      <a class="quick-next" href="#cearca" data-next="Siguiente" data-end="Sobre mí"><span><svg class="icon icon-down" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span><span>Explorar proyectos</span></a>
+      <button class="inspect" type="button" data-inspect aria-haspopup="dialog">
+        <svg class="icon icon-cube" aria-hidden="true" width="21" height="21" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 1.6 22 7v10L12 22.4 2 17V7L12 1.6ZM2 7l10 5.4L22 7M12 12.4v10"/></svg><span>Ver en 3D</span>
+      </button>
+    </div>
+  </div>
+      <div class="panels wrap">
+        <section id="home" class="panel introduction" data-panel aria-labelledby="name" tabindex="-1">
+    <div class="identity">
+      <h1 id="name">Santiago<br>Calvelo<span class="name-break"> </span>Falduti</h1>
+      <p class="profession" lang="en"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg><span>Backend Engineer<span class="sr-only"> | </span><span>DevOps &amp; Infrastructure</span></span></p>
+    </div>
+    <picture class="day" data-poster="overview">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/overview-m.webp" width="768" height="832">
+    <img src="./assets/world/overview.webp" width="1664" height="1664" alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." loading="lazy" decoding="async">
+  </picture><picture class="night" data-poster="overview">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/overview-m.webp" width="768" height="832">
+    <img src="./assets/world/night/overview.webp" width="1664" height="1664" alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." loading="lazy" decoding="async">
+  </picture>
+    <a href="#cearca" class="explore"><span><svg class="icon icon-down" aria-hidden="true" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></span>Explorar proyectos</a>
+    <span class="location"><svg class="icon icon-globe" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.6 4.2 5.6 15.8 0 20-5.6-4.2-5.6-15.8 0-20Z"/></svg>Buenos Aires, Argentina<span class="clock" hidden><span aria-hidden="true">/</span>
+    <time aria-label="Hora local en Buenos Aires"></time></span></span>
+  </section>
+        <article class="panel project" id="cearca" data-panel data-from="home" data-shadow="-10" aria-labelledby="title-cearca" tabindex="-1">
+    <div class="chapter">
+      <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>01<span>/</span>Experiencia profesional</div>
+      <h2 id="title-cearca">CEARCA</h2>
+      <h3>Trazabilidad de producción</h3>
+      <p>Integré el ERP y las bases heredadas en una plataforma web. Producción y contabilidad pueden seguir el avance de cada pedido con los mismos datos.</p>
+      <details class="case">
+        <summary>Ver caso <svg class="icon icon-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+        <div class="case-content">
+          <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>01<span>/</span>Experiencia profesional</div>
+          <h3 id="detail-cearca">CEARCA</h3>
+          <p class="job">Técnico IT · Desarrollo de software interno</p>
+          <p class="job-place">CEARCA S.A. · La Tablada, Buenos Aires<br>Abril 2025 – Actualidad</p>
+          <img class="close-up day" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/cearca-detail.webp"><img class="close-up night" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/night/cearca-detail.webp">
+          <p>Soy el único responsable técnico de la plataforma. Diseñé y desarrollé el backend y la interfaz, y me ocupo de mantenerlos en producción. El laboratorio está incorporándose al sistema.</p>
+          <div class="experiment">
+    <h4>¿Qué pasa si el ERP no devuelve datos?</h4>
+    <div class="choices" role="group" aria-label="Ejemplo ilustrativo">
+      <button type="button" aria-pressed="true" aria-controls="cearca-option-0">Con cambios</button><button type="button" aria-pressed="false" aria-controls="cearca-option-1">Respuesta vacía</button>
+    </div>
+    <div aria-live="polite"><div class="outcome" id="cearca-option-0">
+      <div class="route" aria-hidden="true">ERP<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Diferencias<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Base propia</div>
+      <p>El proceso lee el ERP en modo de solo lectura, compara los registros y aplica únicamente las diferencias en una base propia.</p>
+    </div><div class="outcome" id="cearca-option-1">
+      <div class="route" aria-hidden="true">ERP<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Detención<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Datos intactos</div>
+      <p>Si el origen no devuelve registros, la sincronización se detiene. Así, una respuesta vacía nunca borra el último estado conocido de los pedidos.</p>
+    </div></div>
+  </div>
+          
+          <h4>Un solo criterio de acceso</h4><p>Unifiqué cuatro mecanismos de permisos en un modelo centralizado de roles. Cuando una persona necesita un permiso puntual, puedo asignárselo sin cambiar el acceso de todo su equipo.</p><h4>Del cambio al despliegue</h4><p>Configuré un pipeline de CI/CD en GitHub Actions con un runner propio y Podman. Antes de integrar un cambio, el pipeline busca secretos en el código, verifica tipos, compila y ejecuta las pruebas.</p><h4>Operación diaria</h4><p>También administro la red y doy soporte a los sistemas de la empresa. Ese contacto con los equipos me ayuda a entender cómo usan lo que desarrollo.</p>
+          <h4>Tecnologías</h4><p>Node.js, TypeScript, NestJS, TypeORM, SQL Server, Next.js, React, Podman, GitHub Actions</p>
+          <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Volver al recorrido</button>
+        </div>
+      </details>
+    </div>
+    <picture class="day" data-poster="cearca">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/cearca-m.webp" width="768" height="832">
+    <img src="./assets/world/cearca.webp" width="1664" height="1664" alt="Planta industrial en corte con bobinas y una zona de despacho." loading="lazy" decoding="async">
+  </picture><picture class="night" data-poster="cearca">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/cearca-m.webp" width="768" height="832">
+    <img src="./assets/world/night/cearca.webp" width="1664" height="1664" alt="Planta industrial en corte con bobinas y una zona de despacho." loading="lazy" decoding="async">
+  </picture>
+    <a class="advance" href="#sage"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>SAGE</a>
+  </article>
+<article class="panel project" id="sage" data-panel data-from="cearca" data-shadow="-12" aria-labelledby="title-sage" tabindex="-1">
+    <div class="chapter">
+      <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>02<span>/</span>Proyecto académico</div>
+      <h2 id="title-sage">SAGE</h2>
+      <h3>Del QR al mapa del evento</h3>
+      <p>Lideré a cuatro desarrolladores de backend. Creé el recepcionista virtual, la acreditación por QR y los mapas que guían a los asistentes dentro del evento.</p>
+      <details class="case">
+        <summary>Ver caso <svg class="icon icon-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+        <div class="case-content">
+          <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>02<span>/</span>Proyecto académico</div>
+          <h3 id="detail-sage">SAGE</h3>
+          <p class="job">Líder de desarrollo backend</p>
+          <p class="job-place">Tecnicatura Superior en Sistemas IT<br>6 meses · 4 personas a cargo</p>
+          <img class="close-up day" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/sage-detail.webp"><img class="close-up night" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/night/sage-detail.webp">
+          <p>SAGE reúne la planificación de eventos presenciales, la gestión de invitados y proveedores, un asistente con IA, métricas e informes. Durante seis meses diseñé la base de datos, distribuí tareas y revisé el código del equipo.</p>
+          <div class="experiment">
+    <h4>¿Qué pasa si se escanea dos veces el mismo QR?</h4>
+    <div class="choices" role="group" aria-label="Ejemplo ilustrativo">
+      <button type="button" aria-pressed="true" aria-controls="sage-option-0">Primer ingreso</button><button type="button" aria-pressed="false" aria-controls="sage-option-1">QR repetido</button>
+    </div>
+    <div aria-live="polite"><div class="outcome" id="sage-option-0">
+      <div class="route" aria-hidden="true">Lectura<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Validación<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Ingreso</div>
+      <p>El recepcionista virtual detecta a la persona, la saluda y lee su QR con zxing-cpp. El sistema central valida el código y sincroniza la acreditación con el recepcionista.</p>
+    </div><div class="outcome" id="sage-option-1">
+      <div class="route" aria-hidden="true">Lectura<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Validación<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Duplicado</div>
+      <p>El validador central reconoce que la entrada ya se usó. El recepcionista recibe ese resultado y se evita registrar un segundo ingreso.</p>
+    </div></div>
+  </div>
+          <section class="experiment wayfinding" aria-labelledby="sage-map">
+    <h4 id="sage-map">Cómo llegar dentro del evento</h4>
+    <p>Modelé zonas y puntos de interés para que el asistente virtual pudiera dar indicaciones. El módulo de mapas genera la ruta y los pasos para llegar a destino.</p>
+    <p class="map-note">Ejemplo sobre la maqueta</p>
+    <div class="choices" role="group" aria-label="Ejemplo sobre la maqueta">
+      <button type="button" aria-pressed="true" aria-controls="sage-route-0">Escenario</button><button type="button" aria-pressed="false" aria-controls="sage-route-1">Terraza</button>
+    </div>
+    <div aria-live="polite"><div class="outcome" id="sage-route-0">
+      <svg viewBox="0 0 520 260" class="plan" aria-hidden="true">
+    <g stroke="currentColor" fill="none">
+      <path stroke-width="3" d="M185 228H25V20H495V228H339M25 190H134V20M385 42V146H495M135 91H350"/>
+      <path d="M34 32H124V166H34ZM47 170H112V177H47ZM410 33H465V146M127 195V221M45 195V221M86 195V221"/>
+      <path d="M40 40h79M410 39h55" opacity=".5"/><path d="M40 50h79M410 48h55" opacity=".5"/><path d="M40 60h79M410 57h55" opacity=".5"/><path d="M40 70h79M410 66h55" opacity=".5"/><path d="M40 80h79M410 75h55" opacity=".5"/><path d="M40 90h79M410 84h55" opacity=".5"/><path d="M40 100h79M410 93h55" opacity=".5"/><path d="M40 110h79M410 102h55" opacity=".5"/><path d="M40 120h79M410 111h55" opacity=".5"/><path d="M40 130h79M410 120h55" opacity=".5"/><path d="M40 140h79M410 129h55" opacity=".5"/>
+      <path d="M218 95H302M218 100H302M218 105H302"/>
+      <g transform="translate(188 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(236 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(284 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(332 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g>
+      <rect x="137" y="22" width="211" height="66" class="destination"/>
+      <rect x="389" y="149" width="103" height="75" class=""/>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-size="15">
+      <text x="260" y="61">Escenario</text>
+      <text x="440" y="190">Terraza</text>
+      <text x="260" y="251">Acceso</text>
+    </g>
+    <path d="M260 224V92" fill="none" stroke="var(--rust)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="260" cy="224" r="6" fill="var(--paper)" stroke="var(--rust)" stroke-width="4"/>
+    <path fill="var(--rust)" d="M260 85l-9 14h18z"/>
+  </svg><p>Pasá por los molinetes y seguí de frente hasta la escalera del escenario.</p>
+    </div><div class="outcome" id="sage-route-1">
+      <svg viewBox="0 0 520 260" class="plan" aria-hidden="true">
+    <g stroke="currentColor" fill="none">
+      <path stroke-width="3" d="M185 228H25V20H495V228H339M25 190H134V20M385 42V146H495M135 91H350"/>
+      <path d="M34 32H124V166H34ZM47 170H112V177H47ZM410 33H465V146M127 195V221M45 195V221M86 195V221"/>
+      <path d="M40 40h79M410 39h55" opacity=".5"/><path d="M40 50h79M410 48h55" opacity=".5"/><path d="M40 60h79M410 57h55" opacity=".5"/><path d="M40 70h79M410 66h55" opacity=".5"/><path d="M40 80h79M410 75h55" opacity=".5"/><path d="M40 90h79M410 84h55" opacity=".5"/><path d="M40 100h79M410 93h55" opacity=".5"/><path d="M40 110h79M410 102h55" opacity=".5"/><path d="M40 120h79M410 111h55" opacity=".5"/><path d="M40 130h79M410 120h55" opacity=".5"/><path d="M40 140h79M410 129h55" opacity=".5"/>
+      <path d="M218 95H302M218 100H302M218 105H302"/>
+      <g transform="translate(188 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(236 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(284 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g><g transform="translate(332 166)">
+        <rect width="10" height="40" rx="1"/><path d="M18 20h14m-6-6 6 6-6 6" transform="rotate(-90 21 20)"/>
+        <rect x="3" y="28" width="4" height="6" fill="currentColor"/>
+      </g>
+      <rect x="137" y="22" width="211" height="66" class=""/>
+      <rect x="389" y="149" width="103" height="75" class="destination"/>
+    </g>
+    <g fill="currentColor" text-anchor="middle" font-size="15">
+      <text x="260" y="61">Escenario</text>
+      <text x="440" y="190">Terraza</text>
+      <text x="260" y="251">Acceso</text>
+    </g>
+    <path d="M260 224V135H367V31H436V148" fill="none" stroke="var(--rust)" stroke-width="4" stroke-linejoin="round"/>
+    <circle cx="260" cy="224" r="6" fill="var(--paper)" stroke="var(--rust)" stroke-width="4"/>
+    <path fill="var(--rust)" d="M436 154l-9-14h18z"/>
+  </svg><p>Después de los molinetes, girá a la derecha y subí por la escalera lateral a la terraza.</p>
+    </div></div>
+  </section>
+          <h4>Búsqueda de proveedores</h4><p>Guardé en Redis los resultados de Google Places. Cuando se repite una búsqueda y el resultado sigue vigente, el backend lo devuelve sin hacer otra consulta paga.</p><h4>Despliegue de todos los repositorios</h4><p>Configuré la infraestructura en un VPS y automaticé el despliegue continuo con Docker y GitHub Actions para todos los repositorios de SAGE.</p>
+          <h4>Tecnologías</h4><p>NestJS, Prisma, PostgreSQL, Redis, Auth0, zxing-cpp, Google Places, Docker, GitHub Actions, VPS</p>
+          <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Volver al recorrido</button>
+        </div>
+      </details>
+    </div>
+    <picture class="day" data-poster="sage">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/sage-m.webp" width="768" height="832">
+    <img src="./assets/world/sage.webp" width="1664" height="1664" alt="Acceso a un evento con boletería, molinetes y escenario." loading="lazy" decoding="async">
+  </picture><picture class="night" data-poster="sage">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/sage-m.webp" width="768" height="832">
+    <img src="./assets/world/night/sage.webp" width="1664" height="1664" alt="Acceso a un evento con boletería, molinetes y escenario." loading="lazy" decoding="async">
+  </picture>
+    <a class="advance" href="#navi"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>NAVI</a>
+  </article>
+<article class="panel project" id="navi" data-panel data-from="sage" data-shadow="-8" aria-labelledby="title-navi" tabindex="-1">
+    <div class="chapter">
+      <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>03<span>/</span>Proyecto personal</div>
+      <h2 id="title-navi">NAVI</h2>
+      <h3>Un asistente en el escritorio</h3>
+      <p>Con NAVI exploro la programación de sistemas en Rust. Es un asistente visual de escritorio para Windows. Mi objetivo es minimizar su consumo de recursos en reposo.</p>
+      <details class="case">
+        <summary>Ver caso <svg class="icon icon-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+        <div class="case-content">
+          <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>03<span>/</span>Proyecto personal</div>
+          <h3 id="detail-navi">NAVI</h3>
+          <p class="job">Desarrollo nativo para Windows</p>
+          <p class="job-place">Programación de sistemas<br>Proyecto personal</p>
+          <img class="close-up day" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/navi-detail.webp"><img class="close-up night" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="./assets/world/night/navi-detail.webp">
+          <p>En el backend suelo pensar en lo que cuesta atender una solicitud. En el escritorio me pregunto cuántos recursos necesita una aplicación que queda abierta entre una interacción y la siguiente.</p>
+          <div class="experiment">
+    <h4>Dos momentos de una aplicación nativa</h4>
+    <div class="choices" role="group" aria-label="Ejemplo ilustrativo">
+      <button type="button" aria-pressed="true" aria-controls="navi-option-0">En uso</button><button type="button" aria-pressed="false" aria-controls="navi-option-1">En reposo</button>
+    </div>
+    <div aria-live="polite"><div class="outcome" id="navi-option-0">
+      <div class="route" aria-hidden="true">Acción<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Asistente<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Respuesta</div>
+      <p>NAVI usa las bibliotecas nativas de Windows para dibujar el asistente y el texto directamente en el escritorio.</p>
+    </div><div class="outcome" id="navi-option-1">
+      <div class="route" aria-hidden="true">Sin actividad<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Asistente<svg class="icon icon-right" aria-hidden="true" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg>Reposo</div>
+      <p>Mi objetivo es que NAVI pueda quedarse abierto entre interacciones y consuma pocos recursos mientras espera.</p>
+    </div></div>
+  </div>
+          
+          <h4>Trabajar cerca de Windows</h4><p>Elegí Rust y Win32 para explorar la relación entre la aplicación y el sistema operativo. Uso Direct2D y DirectWrite para el dibujo y el texto.</p>
+          <h4>Tecnologías</h4><p>Rust, Win32, Direct2D, DirectWrite</p>
+          <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Volver al recorrido</button>
+        </div>
+      </details>
+    </div>
+    <picture class="day" data-poster="navi">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/navi-m.webp" width="768" height="832">
+    <img src="./assets/world/navi.webp" width="1664" height="1664" alt="Detalle de una placa con un procesador, módulos de memoria y disipadores." loading="lazy" decoding="async">
+  </picture><picture class="night" data-poster="navi">
+    <source media="(max-width: 760px), (max-width: 1024px) and (orientation: portrait)" srcset="./assets/world/night/navi-m.webp" width="768" height="832">
+    <img src="./assets/world/night/navi.webp" width="1664" height="1664" alt="Detalle de una placa con un procesador, módulos de memoria y disipadores." loading="lazy" decoding="async">
+  </picture>
+    <a class="advance" href="#about"><svg class="icon icon-down" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg> Siguiente<span>/</span>Sobre mí</a>
+  </article>
+      </div>
+    </div>
+    <section id="about" class="profile" aria-labelledby="profile" tabindex="-1">
+    <div class="wrap profile-inner">
+      <div class="profile-heading">
+        <h2 id="profile">Sobre mí</h2>
+        <span class="location"><svg class="icon icon-globe" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M22 12a10 10 0 1 1-20 0 10 10 0 1 1 20 0ZM2 12h20M12 2c5.6 4.2 5.6 15.8 0 20-5.6-4.2-5.6-15.8 0-20Z"/></svg>Buenos Aires, Argentina<span class="clock" hidden><span aria-hidden="true">/</span>
+    <time aria-label="Hora local en Buenos Aires"></time></span></span>
+      </div>
+      <div class="bio">
+        <p>Soy Santiago, de Buenos Aires. Me gusta empezar por una pregunta que alguien necesita responder en su trabajo. En la planta, esa pregunta era tan concreta como saber qué faltaba para entregar un pedido.</p><p>Desarrollo servicios con Node.js y TypeScript. También me ocupo de los datos y de la infraestructura para mantenerlos en producción. Hoy profundizo en DevOps y sistemas distribuidos.</p>
+        <div class="resume"><details>
+          <summary>Herramientas y prácticas<svg class="icon icon-plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <dl><div><dt>Lenguajes</dt><dd>TypeScript, JavaScript, SQL y Rust. Formación académica en Java y C++.</dd></div><div><dt>Desarrollo</dt><dd>Node.js, NestJS, TypeORM, Prisma, JWT, Auth0, React y Next.js.</dd></div><div><dt>Datos</dt><dd>SQL Server, PostgreSQL y Redis. Modelado, migraciones y sincronización.</dd></div><div><dt>Infraestructura</dt><dd>Docker, Podman, GitHub Actions, CI/CD, Linux, VPS y redes.</dd></div><div><dt>Método</dt><dd>Git, revisión de código, pruebas automatizadas y desarrollo asistido por IA.</dd></div></dl>
+        </details><details>
+          <summary>Formación<svg class="icon icon-plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <dl><div><dt>2025 – 2026</dt><dd>Tecnicatura Superior en Sistemas IT. Sistema dual AHK.</dd></div><div><dt>2026</dt><dd>Técnicas de Automatización y Control Industrial. UTN FRBA.</dd></div><div><dt>2019 – 2024</dt><dd>Técnico en Computación. Escuela Técnica N.º 35 Ing. Eduardo Latzina. Reconocimiento por proyecto destacado de Generación T, promoción 2024.</dd></div></dl>
+        </details><details>
+          <summary>Idiomas<svg class="icon icon-plus" aria-hidden="true" width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
+          <dl><div><dt>Español</dt><dd>Nativo.</dd></div><div><dt>Inglés</dt><dd>Lectura y comprensión fluidas. Expresión oral y escrita en desarrollo.</dd></div></dl>
+        </details></div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <footer id="contact" aria-labelledby="contact-title" tabindex="-1">
+    <div class="wrap contact-inner">
+      <h2 id="contact-title">Contacto</h2>
+      <div class="email-row">
+        <a class="email" href="mailto:scalvelo15@gmail.com" aria-label="Escribirme por correo · scalvelo15@gmail.com">scalvelo15@gmail.com<svg class="icon icon-external" aria-hidden="true" width="56" height="56" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <button data-copy type="button" aria-label="Copiar correo" title="Copiar correo" hidden><svg class="icon icon-copy" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M8 8h13v13H8zM16 5V3H3v13h2"/></svg><svg class="icon icon-check" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 13l5.5 5.5L21 6"/></svg></button>
+        <span role="status" data-copied="Correo copiado" data-error="Seleccioná el correo para copiarlo"></span>
+      </div>
+      <div class="footer-links">
+        <a href="https://www.linkedin.com/in/santiago-calvelo-falduti-4a78913b3/" rel="me noopener" target="_blank">LinkedIn <svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a><a href="https://github.com/Santiago-Calvelo" rel="me noopener" target="_blank">GitHub <svg class="icon icon-external" aria-hidden="true" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 20 20 4M5 4h15v15"/></svg></a>
+        <a class="download" href="./assets/cv/santiago-calvelo-falduti-es.pdf" download
+    aria-label="Descargar CV en español, PDF"><span>Descargar CV</span><svg class="icon icon-download" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 2v13M6.5 9.5 12 15l5.5-5.5M4 17v4h16v-4"/></svg></a>
+        <a class="back" href="#home">Volver arriba <svg class="icon icon-up" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></a>
+      </div>
+    </div>
+  </footer>
+  <dialog id="case-dialog" class="case-dialog">
+    <div class="dialog-shell"><button type="button" class="dismiss" data-close-dialog aria-label="Cerrar" autofocus><svg class="icon icon-close" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button><div data-slot></div></div>
+  </dialog>
+  <dialog id="viewer" class="viewer-dialog" aria-labelledby="view-title" data-model="./assets/world/model.js">
+    <div class="model-room">
+      <button type="button" class="dismiss" data-close-dialog aria-label="Cerrar" autofocus><svg class="icon icon-close" aria-hidden="true" width="23" height="23" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M4 4l16 16M20 4 4 20"/></svg></button>
+      <h2 id="view-title">Explorar la maqueta</h2>
+      <div class="model-stage">
+        <img data-fallback alt="Maqueta con una planta industrial, el acceso a un evento y una placa de computadora unidos por cables naranja." hidden>
+        <canvas tabindex="0" role="img" aria-label="Maqueta interactiva. Usá las flechas para girar y las teclas más y menos para cambiar el zoom."></canvas>
+        <p class="view-status" role="status" data-ready="Arrastrá para girar o usá las flechas del teclado." data-unavailable="Vista estática. Podés elegir un nivel para verlo en detalle.">Preparando la vista 3D…</p>
+      </div>
+      <div class="model-tools">
+        <div class="model-levels" role="group" aria-label="Niveles de la maqueta">
+          <button type="button" data-floor="0" data-project="home" aria-pressed="true">Vista general</button><button type="button" data-floor="1" data-project="cearca" aria-pressed="false">CEARCA</button><button type="button" data-floor="2" data-project="sage" aria-pressed="false">SAGE</button><button type="button" data-floor="3" data-project="navi" aria-pressed="false">NAVI</button>
+        </div>
+        <div class="orbit"><button type="button" data-view="left" aria-label="Girar a la izquierda" title="Girar a la izquierda"><svg class="icon icon-left" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg></button><button type="button" data-view="right" aria-label="Girar a la derecha" title="Girar a la derecha"><svg class="icon icon-right" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></button><button type="button" data-view="up" aria-label="Ver desde arriba" title="Ver desde arriba"><svg class="icon icon-up" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 21V3M4 11l8-8 8 8"/></svg></button><button type="button" data-view="down" aria-label="Bajar la cámara" title="Bajar la cámara"><svg class="icon icon-down" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18m-8-8 8 8 8-8"/></svg></button><button type="button" data-view="zoomOut" aria-label="Alejar" title="Alejar"><svg class="icon icon-minus" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18"/></svg></button><button type="button" data-view="zoomIn" aria-label="Acercar" title="Acercar"><svg class="icon icon-plus" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></button><button type="button" data-view="reset" aria-label="Restablecer vista" title="Restablecer vista"><svg class="icon icon-reset" aria-hidden="true" width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 4v6h6M3 10a9 9 0 1 1 1.6 7"/></svg></button></div>
+        <a class="view-link" href="#home" data-label="Ir al proyecto">Ir al inicio <svg class="icon icon-right" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M3 12h18m-8-8 8 8-8 8"/></svg></a>
+      </div>
+    </div>
+  </dialog>
+</body>
+</html>
