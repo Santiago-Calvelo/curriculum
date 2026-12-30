@@ -1,4 +1,4 @@
-"""Three close-ups for the project notes, shot in the original model."""
+"""Three close-ups for the project notes, shot in the city model."""
 import argparse
 import sys
 from math import radians, cos, sin
@@ -10,7 +10,7 @@ from mathutils import Vector
 STUDIO = Path(__file__).resolve().parent
 sys.path.insert(0, str(STUDIO))
 import geometry as g
-import model
+import city
 import render
 
 # name, focus in local coordinates, azimuth, elevation, lens-to-subject,
@@ -22,14 +22,20 @@ SHOTS = (
     ('navi', (-.19, -.97, 1.04), -34, 46, 8.8, 81, .22)
 )
 
+ROOF = 1.472  # as in city.lab
+
 
 def main(args):
     scene = g.clear()
     render.setup(scene, args)
     scene.cycles.adaptive_threshold = .012
-    model.build()
+    city.build()
     if args.night:
         render.night_lights()
+    # The board forms the roof of the lab, so its lamps rise with it.
+    for ob in g.groups['03_Desktop'].children:
+        if ob.type == 'LIGHT':
+            ob.location.z += ROOF
     camera = scene.camera
     camera.data.type = 'PERSP'
     camera.data.dof.use_dof = True
@@ -42,9 +48,12 @@ def main(args):
             continue
         for key, group in g.groups.items():
             for obj in group.children:
-                obj.hide_render = key != model.FLOORS[i]
+                obj.hide_render = key != city.SITES[i]
         center = Vector(focus)
-        center.z += model.HEIGHTS[i]
+        # Shoot each block at the origin, under the studio lights.
+        g.groups[city.SITES[i]].location = (0, 0, 0)
+        if name == 'navi':
+            center.z += ROOF
         yaw, pitch = radians(yaw), radians(pitch)
         delta = Vector((cos(pitch) * sin(yaw), -cos(pitch) * cos(yaw), sin(pitch)))
         camera.location = center + delta * distance
@@ -62,6 +71,5 @@ if __name__ == '__main__':
     parser.add_argument('--size', type=int, default=1280)
     parser.add_argument('--samples', type=int, default=80)
     parser.add_argument('--night', action='store_true')
-    parser.set_defaults(mobile=False)
     main(parser.parse_args(sys.argv[sys.argv.index('--')+1:] if '--' in sys.argv else []))
 

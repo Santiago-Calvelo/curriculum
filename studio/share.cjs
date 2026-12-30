@@ -15,12 +15,12 @@ const root = path.resolve(__dirname,'..')
       const file=path.join(root,lang==='es'?'':'en','index.html')
       await tab.goto(pathToFileURL(file).href)
       await tab.addStyleTag({content:`
-        :root {--header:124px;--model-size:606px}
+        :root {--header:124px;--model-size:635px}
         body {overflow:hidden}
         .masthead {background:transparent}
         .panels .project {visibility:hidden}
         .masthead::after, #navigation, .utilities, .quick-next, .inspect,
-        .drawing::before, .clock, .location svg, .floor-name, .floors {display:none}
+        .drawing::before, .clock, .location svg, .route-nav {display:none}
         .mark {width:57px}
         .masthead-layout {display:flex}
         .drawing .location {
@@ -31,17 +31,15 @@ const root = path.resolve(__dirname,'..')
         .identity {padding:0}
         h1 {font-size:112px}
         .profession {font-size:30px;margin-top:35px}
-        .plate {left:68%;top:49%}
-        .point {right:-9%;width:35%;font-size:14px}
-        .point-2 {width:32%}
-        .point-index {width:112px}
+        .plate {left:70.5%;top:50%}
+        .ordinal {font-size:12px}
+        .sign {font-size:15px}
       `})
-      await tab.evaluate(async labels=>{
+      await tab.evaluate(async()=>{
         await document.fonts.ready
         await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)))
         await document.querySelector('.sequence .day.show[data-poster="overview"] img').decode()
-        document.querySelectorAll('.point-index').forEach((el,i)=>el.textContent=labels[i])
-      },lang==='es'?['Producción','Eventos','Sistemas']:['Production','Events','Systems'])
+      })
       const png=await tab.screenshot({path:path.join(root,'assets','share-'+lang+'.png')})
       if (png.length < 180000) throw Error('Missing model on the '+lang+' share image')
       await tab.close()
