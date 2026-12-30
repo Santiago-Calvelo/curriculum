@@ -19,11 +19,11 @@
     "context": "CEARCA S.A. · La Tablada, Buenos Aires",
     "date": "Abril 2025 – Actualidad",
     "subtitle": "Trazabilidad de producción",
-    "intro": "Integré el ERP y las bases heredadas en una plataforma web. Producción y contabilidad pueden seguir el avance de cada pedido con los mismos datos.",
+    "intro": "Integré el ERP y las bases heredadas en una plataforma web. Producción, contabilidad y laboratorio siguen el avance de cada pedido con los mismos datos.",
     "image": "Fábrica de techos en dientes de sierra, con bobinas y una zona de despacho.",
-    "story": "Soy el único responsable técnico de la plataforma. Diseñé y desarrollé el backend y la interfaz, y me ocupo de mantenerlos en producción. El laboratorio está incorporándose al sistema.",
+    "story": "Soy el responsable técnico de la plataforma. Diseñé y desarrollé el backend y la interfaz, y me ocupo de mantenerlos en producción.",
     "choice": {
-      "name": "¿Qué pasa si el ERP no devuelve datos?",
+      "name": "¿Qué pasa al sincronizar con el ERP?",
       "options": [
         "Con cambios",
         "Respuesta vacía"
@@ -56,7 +56,7 @@
       ],
       [
         "Operación diaria",
-        "También administro la red y doy soporte a los sistemas de la empresa. Ese contacto con los equipos me ayuda a entender cómo usan lo que desarrollo."
+        "También administro la red, el correo y los usuarios, doy soporte a los sistemas y configuré VPN y reglas básicas de firewall. Ese contacto con los equipos me ayuda a entender cómo usan lo que desarrollo."
       ]
     ]
   },
@@ -66,11 +66,11 @@
     "context": "CEARCA S.A. · La Tablada, Buenos Aires",
     "date": "April 2025 – Present",
     "subtitle": "Production traceability",
-    "intro": "I brought the ERP and legacy databases together in a web application. Production and accounting now track each order using the same data.",
+    "intro": "I brought the ERP and legacy databases together in a web application. Production, accounting and the lab track each order using the same data.",
     "image": "A sawtooth-roof factory with cable reels and a shipping area.",
-    "story": "I’m the sole technical owner of the platform. I designed and built the backend and interface, and I keep both running in production. The lab is now joining the teams that use it.",
+    "story": "I’m the technical owner of the platform. I designed and built the backend and interface, and I keep both running in production.",
     "choice": {
-      "name": "What if the ERP returns no records?",
+      "name": "What happens when the ERP syncs?",
       "options": [
         "Changes found",
         "Empty result"
@@ -103,7 +103,7 @@
       ],
       [
         "Day-to-day operations",
-        "I also manage the company network and support its systems. Working directly with the teams helps me see how they use the software I build."
+        "I also manage the company network, email and user accounts, support its systems, and have set up VPNs and basic firewall rules. Working directly with the teams helps me see how they use the software I build."
       ]
     ]
   }

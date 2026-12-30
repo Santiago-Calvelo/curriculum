@@ -151,7 +151,7 @@
       <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>01<span>/</span>Professional experience</div>
       <h2 id="title-cearca">CEARCA</h2>
       <h3>Production traceability</h3>
-      <p>I brought the ERP and legacy databases together in a web application. Production and accounting now track each order using the same data.</p>
+      <p>I brought the ERP and legacy databases together in a web application. Production, accounting and the lab track each order using the same data.</p>
       <details class="case">
         <summary>View case <svg class="icon icon-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
         <div class="case-content">
@@ -160,9 +160,9 @@
           <p class="job">IT Technician · Internal software development</p>
           <p class="job-place">CEARCA S.A. · La Tablada, Buenos Aires<br>April 2025 – Present</p>
           <img class="close-up day" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="../assets/world/cearca-detail.webp"><img class="close-up night" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="../assets/world/night/cearca-detail.webp">
-          <p>I’m the sole technical owner of the platform. I designed and built the backend and interface, and I keep both running in production. The lab is now joining the teams that use it.</p>
+          <p>I’m the technical owner of the platform. I designed and built the backend and interface, and I keep both running in production.</p>
           <div class="experiment">
-    <h4>What if the ERP returns no records?</h4>
+    <h4>What happens when the ERP syncs?</h4>
     <div class="choices" role="group" aria-label="Illustrative example">
       <button type="button" aria-pressed="true" aria-controls="cearca-option-0">Changes found</button><button type="button" aria-pressed="false" aria-controls="cearca-option-1">Empty result</button>
     </div>
@@ -175,7 +175,7 @@
     </div></div>
   </div>
           
-          <h4>One access policy</h4><p>I brought four permission systems together under one role-based model. I can grant an individual an exception without changing access for their entire team.</p><h4>From pull request to production</h4><p>I set up a CI/CD pipeline with GitHub Actions, a self-hosted runner and Podman. Before a change can be merged, the pipeline scans for secrets, checks types, builds the application and runs the tests.</p><h4>Day-to-day operations</h4><p>I also manage the company network and support its systems. Working directly with the teams helps me see how they use the software I build.</p>
+          <h4>One access policy</h4><p>I brought four permission systems together under one role-based model. I can grant an individual an exception without changing access for their entire team.</p><h4>From pull request to production</h4><p>I set up a CI/CD pipeline with GitHub Actions, a self-hosted runner and Podman. Before a change can be merged, the pipeline scans for secrets, checks types, builds the application and runs the tests.</p><h4>Day-to-day operations</h4><p>I also manage the company network, email and user accounts, support its systems, and have set up VPNs and basic firewall rules. Working directly with the teams helps me see how they use the software I build.</p>
           <h4>Technologies</h4><p>Node.js, TypeScript, NestJS, TypeORM, SQL Server, Next.js, React, Podman, GitHub Actions</p>
           <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back to the tour</button>
         </div>
@@ -195,7 +195,7 @@
       <div class="reference"><svg width="24" height="15" viewBox="0 0 24 15" class="signal" aria-hidden="true"><path d="M4 0h5L5 15H0zm7.5 0h5l-4 15h-5zM19 0h5l-4 15h-5z" fill="currentColor"/></svg>02<span>/</span>Academic project</div>
       <h2 id="title-sage">SAGE</h2>
       <h3>From QR check-in to wayfinding</h3>
-      <p>I led four backend developers. I built the virtual receptionist, QR check-in and indoor maps that help guests find their way around the venue.</p>
+      <p>I led four backend developers. I defined how the virtual receptionist behaves and built QR check-in, invitation delivery and the indoor maps that help guests find their way around the venue.</p>
       <details class="case">
         <summary>View case <svg class="icon icon-plus" aria-hidden="true" width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M12 3v18M3 12h18"/></svg></summary>
         <div class="case-content">
@@ -206,7 +206,7 @@
           <img class="close-up day" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="../assets/world/sage-detail.webp"><img class="close-up night" alt="" width="1280" height="1600" loading="lazy" decoding="async" src="../assets/world/night/sage-detail.webp">
           <p>SAGE brings together in-person event planning, guest and vendor management, an AI assistant, metrics and reporting. Over six months, I designed the database, assigned tasks and reviewed the team’s code.</p>
           <div class="experiment">
-    <h4>What happens when someone scans the same QR code twice?</h4>
+    <h4>What happens when a QR code is scanned?</h4>
     <div class="choices" role="group" aria-label="Illustrative example">
       <button type="button" aria-pressed="true" aria-controls="sage-option-0">First check-in</button><button type="button" aria-pressed="false" aria-controls="sage-option-1">Repeat scan</button>
     </div>
@@ -291,8 +291,8 @@
   </svg><p>Turn right after the turnstiles and take the stairs on the side up to the terrace.</p>
     </div></div>
   </section>
-          <h4>Vendor search</h4><p>I cached Google Places results in Redis. If a search is repeated while its results are still valid, the backend returns them without another paid API call.</p><h4>Deploying every repository</h4><p>I configured a VPS and set up continuous deployment with Docker and GitHub Actions for every SAGE repository.</p>
-          <h4>Technologies</h4><p>NestJS, Prisma, PostgreSQL, Redis, Auth0, zxing-cpp, Google Places, Docker, GitHub Actions, VPS</p>
+          <h4>Virtual receptionist</h4><p>The AI was already in place. I defined how it behaves and how far its answers go, built the check-in state machine and its sync with the backend, and added body detection with MediaPipe.</p><h4>Email invitations</h4><p>I designed the connection to Microsoft Graph and Resend and built automatic QR delivery, without sending the same code twice.</p><h4>Vendor search</h4><p>I cached Google Places results in Redis. If a search is repeated while its results are still valid, the backend returns them without another paid API call.</p><h4>Server and domain</h4><p>I set up an Oracle VPS running Linux on ARM and automated the deployment of every repository with Docker and GitHub Actions on a self-hosted runner. I configured the domain and its subdomains in Cloudflare, with proxy and certificate, and nginx routes each service.</p><h4>I also worked with</h4><p>Python and FastAPI on the assistant and the analytics API. I also had my first hands-on experience with Auth0.</p><h4>The project also uses</h4><p>Ollama with Llama 3.2, embeddings, Pocket TTS, PyTorch, Konva, Chart.js, PostHog, OpenTelemetry, Spline and PDF and CSV export.</p>
+          <h4>Technologies</h4><p>NestJS, Prisma, PostgreSQL, Redis, Google Places, Microsoft Graph, Resend, MediaPipe, zxing-cpp, Next.js, React, Docker, GitHub Actions, Oracle Cloud (Linux ARM), nginx, Cloudflare</p>
           <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back to the tour</button>
         </div>
       </details>
@@ -335,7 +335,7 @@
     </div></div>
   </div>
           
-          <h4>Working close to Windows</h4><p>I chose Rust and Win32 to explore the relationship between the application and the operating system. I use Direct2D for drawing and DirectWrite for text.</p>
+          <h4>What it does today</h4><p>It has animations and you call it with a keyboard shortcut. Using a simple intent detector, it opens the calculator, takes screenshots, tells the time and shows the system status.</p><h4>Working close to Windows</h4><p>I chose Rust and Win32 to explore the relationship between the application and the operating system. I use Direct2D for drawing and DirectWrite for text.</p>
           <h4>Technologies</h4><p>Rust, Win32, Direct2D, DirectWrite</p>
           <button class="return" type="button" data-close-dialog><svg class="icon icon-left" aria-hidden="true" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linejoin="round" stroke-linecap="round"><path d="M21 12H3m8-8-8 8 8 8"/></svg> Back to the tour</button>
         </div>

@@ -7,12 +7,18 @@
     "Prisma",
     "PostgreSQL",
     "Redis",
-    "Auth0",
-    "zxing-cpp",
     "Google Places",
+    "Microsoft Graph",
+    "Resend",
+    "MediaPipe",
+    "zxing-cpp",
+    "Next.js",
+    "React",
     "Docker",
     "GitHub Actions",
-    "VPS"
+    "Oracle Cloud (Linux ARM)",
+    "nginx",
+    "Cloudflare"
   ],
   "es": {
     "category": "Proyecto académico",
@@ -20,11 +26,11 @@
     "context": "Tecnicatura Superior en Sistemas IT",
     "date": "6 meses · 4 personas a cargo",
     "subtitle": "Del QR al mapa del evento",
-    "intro": "Lideré a cuatro desarrolladores de backend. Creé el recepcionista virtual, la acreditación por QR y los mapas que guían a los asistentes dentro del evento.",
+    "intro": "Lideré a cuatro desarrolladores de backend. Definí el comportamiento del recepcionista virtual y construí la acreditación por QR, el envío de invitaciones y los mapas que guían a los asistentes dentro del evento.",
     "image": "Acceso a un evento con boletería, molinetes y escenario.",
     "story": "SAGE reúne la planificación de eventos presenciales, la gestión de invitados y proveedores, un asistente con IA, métricas e informes. Durante seis meses diseñé la base de datos, distribuí tareas y revisé el código del equipo.",
     "choice": {
-      "name": "¿Qué pasa si se escanea dos veces el mismo QR?",
+      "name": "¿Qué pasa al escanear un QR?",
       "options": [
         "Primer ingreso",
         "QR repetido"
@@ -48,12 +54,28 @@
     },
     "decisions": [
       [
+        "Recepcionista virtual",
+        "La IA ya estaba resuelta. Definí cómo se comporta y hasta dónde responde, armé la máquina de estados de acreditación y su sincronización con el backend, y sumé detección de cuerpos con MediaPipe."
+      ],
+      [
+        "Invitaciones por correo",
+        "Diseñé la conexión con Microsoft Graph y Resend e hice el envío automático de QR, sin mandar dos veces el mismo."
+      ],
+      [
         "Búsqueda de proveedores",
         "Guardé en Redis los resultados de Google Places. Cuando se repite una búsqueda y el resultado sigue vigente, el backend lo devuelve sin hacer otra consulta paga."
       ],
       [
-        "Despliegue de todos los repositorios",
-        "Configuré la infraestructura en un VPS y automaticé el despliegue continuo con Docker y GitHub Actions para todos los repositorios de SAGE."
+        "Servidor y dominio",
+        "Monté una VPS de Oracle con Linux ARM y automaticé el despliegue de todos los repositorios con Docker y GitHub Actions en un runner propio. Configuré el dominio y sus subdominios en Cloudflare, con proxy y certificado, y nginx enruta cada servicio."
+      ],
+      [
+        "También trabajé con",
+        "Python y FastAPI en el asistente y en la API de analítica. Además, tuve mis primeros acercamientos con Auth0."
+      ],
+      [
+        "El proyecto además usa",
+        "Ollama con Llama 3.2, embeddings, Pocket TTS, PyTorch, Konva, Chart.js, PostHog, OpenTelemetry, Spline y exportación a PDF y CSV."
       ]
     ],
     "map": {
@@ -77,11 +99,11 @@
     "context": "IT Systems technical program",
     "date": "6 months · Team of four",
     "subtitle": "From QR check-in to wayfinding",
-    "intro": "I led four backend developers. I built the virtual receptionist, QR check-in and indoor maps that help guests find their way around the venue.",
+    "intro": "I led four backend developers. I defined how the virtual receptionist behaves and built QR check-in, invitation delivery and the indoor maps that help guests find their way around the venue.",
     "image": "An event entrance with a ticket booth, turnstiles and a stage.",
     "story": "SAGE brings together in-person event planning, guest and vendor management, an AI assistant, metrics and reporting. Over six months, I designed the database, assigned tasks and reviewed the team’s code.",
     "choice": {
-      "name": "What happens when someone scans the same QR code twice?",
+      "name": "What happens when a QR code is scanned?",
       "options": [
         "First check-in",
         "Repeat scan"
@@ -105,12 +127,28 @@
     },
     "decisions": [
       [
+        "Virtual receptionist",
+        "The AI was already in place. I defined how it behaves and how far its answers go, built the check-in state machine and its sync with the backend, and added body detection with MediaPipe."
+      ],
+      [
+        "Email invitations",
+        "I designed the connection to Microsoft Graph and Resend and built automatic QR delivery, without sending the same code twice."
+      ],
+      [
         "Vendor search",
         "I cached Google Places results in Redis. If a search is repeated while its results are still valid, the backend returns them without another paid API call."
       ],
       [
-        "Deploying every repository",
-        "I configured a VPS and set up continuous deployment with Docker and GitHub Actions for every SAGE repository."
+        "Server and domain",
+        "I set up an Oracle VPS running Linux on ARM and automated the deployment of every repository with Docker and GitHub Actions on a self-hosted runner. I configured the domain and its subdomains in Cloudflare, with proxy and certificate, and nginx routes each service."
+      ],
+      [
+        "I also worked with",
+        "Python and FastAPI on the assistant and the analytics API. I also had my first hands-on experience with Auth0."
+      ],
+      [
+        "The project also uses",
+        "Ollama with Llama 3.2, embeddings, Pocket TTS, PyTorch, Konva, Chart.js, PostHog, OpenTelemetry, Spline and PDF and CSV export."
       ]
     ],
     "map": {

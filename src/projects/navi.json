@@ -14,7 +14,7 @@
     "context": "Programación de sistemas",
     "date": "Proyecto personal",
     "subtitle": "Un asistente en el escritorio",
-    "intro": "Con NAVI exploro la programación de sistemas en Rust. Es un asistente visual de escritorio para Windows. Mi objetivo es minimizar su consumo de recursos en reposo.",
+    "intro": "NAVI es un asistente visual de escritorio para Windows con el que exploro la programación de sistemas en Rust. Mi objetivo es minimizar su consumo en reposo.",
     "image": "Laboratorio con un procesador, módulos de memoria y disipadores en el techo.",
     "story": "En el backend suelo pensar en lo que cuesta atender una solicitud. En el escritorio me pregunto cuántos recursos necesita una aplicación que queda abierta entre una interacción y la siguiente.",
     "choice": {
@@ -41,6 +41,10 @@
       ]
     },
     "decisions": [
+      [
+        "Qué hace hoy",
+        "Tiene animaciones y se invoca con un atajo de teclado. Con un detector de intención simple, abre la calculadora, saca capturas, dice la hora y muestra el estado del sistema."
+      ],
       [
         "Trabajar cerca de Windows",
         "Elegí Rust y Win32 para explorar la relación entre la aplicación y el sistema operativo. Uso Direct2D y DirectWrite para el dibujo y el texto."
@@ -80,6 +84,10 @@
       ]
     },
     "decisions": [
+      [
+        "What it does today",
+        "It has animations and you call it with a keyboard shortcut. Using a simple intent detector, it opens the calculator, takes screenshots, tells the time and shows the system status."
+      ],
       [
         "Working close to Windows",
         "I chose Rust and Win32 to explore the relationship between the application and the operating system. I use Direct2D for drawing and DirectWrite for text."
